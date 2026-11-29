@@ -4,6 +4,16 @@
 
 Team: Maya, Evan, Jack.
 
+**Completion pass (2026-11-29):** the [final report draft](docs/final/final_paper.pdf) is in
+`docs/final/`, with a [source for every number](docs/final/README.md). The same pass merged the
+research branches into one tree, reconciled the two capital-cost figures
+([doc 38](docs/analysis/38_capital_cost_reconciliation.md)), checked docs 35-37
+([doc 39](docs/analysis/39_fact_check_docs_35_37.md)), and tested Kalshi's new point-settled
+rain contracts against the farm's PRF grid
+([doc 40](docs/analysis/40_point_settled_rain_contracts.md)): settling at the farm lifts hedge
+effectiveness from 0.47 to 0.71 on 2020-2026 rainfall. That is six years at eight sites and a
+comparison of settlement sources, not a traded contract.
+
 **Paper-evidence branch (2026-11-22):** start with
 [the paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) for the branch map, offline
 commands, actual PRF curves, matched-budget and PRF-kept comparisons, direct risk

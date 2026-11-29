@@ -2,6 +2,28 @@
 
 Read this first, then [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) (index of every doc, headline numbers, next steps).
 
+**Completion pass (2026-11-29).** Branch `claude/kalshi-research-completion-iuglq8` merges
+`maya-paper-evidence` (docs 25, 26, 30-34) and `research/capital-cost-and-outdoor-cover`
+(docs 35-37) into one tree and adds:
+- **Final report draft** in `docs/final/` (`final_paper.tex` / `.pdf`; `README.md` maps every
+  number to its source and lists four decisions for the team). Farming is the core; New York
+  restaurants are a short contrast case.
+- **Doc 38:** the two capital-cost figures reconciled. Doc 35's 0.6% is the lock-up alone on the
+  Companion hedges; doc 26's 12% is a stand-alone maker's season capital, 60% of it loss
+  reserve. Quote them as different quantities.
+- **Doc 39:** independent check of docs 35-37. Computed numbers hold. The "69% against 24%"
+  comparison is withdrawn. Outside facts were checked against search summaries only, except
+  Kalshi's own filings and data, so docs 35-37 stay DRAFT.
+- **Doc 40:** since 2026-11-20 Kalshi lists rain contracts settled on NOAA MRMS at any point over
+  any window of hours (none longer than 25 hours so far). Settling a PRF-style payout at the farm
+  lifts HE from 0.47 to 0.71 on 2020-2026 (0.21 to 0.58 in June to September). Six years, eight
+  sites, a rainfall comparison and not a traded contract.
+- **Doc 12:** a third order-book snapshot (2026-11-29). The saved 2026-11-02 book that docs
+  22-24 use was deliberately not replaced.
+- New scripts: `run_capital_reconciliation.py` (doc 38), `run_mrms_basis.py` (doc 40),
+  `track_kalshi_weather.py` (dated Kalshi snapshots; run weekly), `pull_mrms_points.py` (needs
+  `pip install eccodes`; the committed `mrms_daily_points.csv` is enough for doc 40).
+
 **Paper evidence branch (2026-11-22):** `maya-paper-evidence` is based on PR 12 (`492c274`),
 in a separate worktree. Read [docs/PAPER_EVIDENCE_GUIDE.md](docs/PAPER_EVIDENCE_GUIDE.md).
 It fixes double-counted taker fees, adds exploratory matched-premium diagnostics (doc 30)
@@ -47,13 +69,16 @@ ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall i
 | 2026-11-12 | Milestone II write-up and update | `docs/milestone2/milestone2.tex` / `.pdf`, `milestone2_update.tex` / `.pdf` |
 | 2026-11-16 11:59pm | Slides due | Deck linked from [docs/DEMO.md](docs/DEMO.md) |
 | From 2026-11-17 | Presentations | 10-minute talk plus 5-minute Q&A |
-| 2026-12-15 | Final paper | not started; roadmap in DEMO.md |
+| 2026-12-15 | Final paper | complete draft in `docs/final/` (2026-11-29); decisions for the team in `docs/final/README.md` |
 
 ## Where things are
 
 - `docs/DEMO.md`: demo guide, presentation links, roadmap, and key numbers to quote.
 - `docs/MILESTONE_2.md`: Milestone II summary table and reproduce commands with run times.
-- `docs/research/` (sourced background, docs 01-10), `docs/analysis/` (our results, docs 04b-24, numbered in the order they were done).
+- `docs/research/` (sourced background, docs 01-10, 35, 36), `docs/analysis/` (our results, docs 04b-40, numbered in the order they were done; 27-29 are unused here because another branch uses them).
+- `docs/final/`: the final report draft, its figures and its source table.
+- `docs/research/factcheck_notes/` and `scripts/experiments/nyc_factcheck/`: the reports and code of the 2026-11-29 check (doc 39).
+- `research_notes/`: working notes behind docs 35-37.
 - `archive/`: alternative-topic research kept for provenance, outside the current TA reading path.
 - `src/agri_hedge/`: the package. The app's single entry point is `platform.quote` (custom hedge) and `platform.companion` (PRF Companion). Fitting is in `optimizer.py` + `hedge_builder.py`.
 - `scripts/run_*.py` regenerate each analysis doc's numbers, CSVs and figures. `scripts/pull_*.py` download raw data into `data/raw/` (gitignored, currently empty; committed `data/processed/` is enough for tests, the app and the Milestone 2 scripts).
@@ -68,7 +93,7 @@ ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall i
 ## Run it
 
 ```bash
-.venv/bin/python -m pytest              # 420 passed on paper-evidence branch, 2026-11-22
+.venv/bin/python -m pytest              # 440 passed, 2026-11-29 (~30 s)
 .venv/bin/python scripts/run_app.py     # http://localhost:8473/?demo  (PRF Companion, Dallas hay farm); ?demo=exotic, ?demo=advisor
 ```
 
@@ -82,6 +107,7 @@ In the Claude desktop app, `.claude/launch.json` defines the `agrihedge` preview
 
 - `main` contains Milestone II through merged PR 3 and the exotic payout study, corrected update, presentation, and archive through merged PR 9. PRs 4-8 are parallel work; see [archive/README.md](archive/README.md).
 - `main` is shared: never commit to it directly. Branch per piece of work and open a PR; CI runs pytest.
+- `claude/kalshi-research-completion-iuglq8` (2026-11-29) is `main` plus `maya-paper-evidence` plus `research/capital-cost-and-outdoor-cover` plus the completion pass. It supersedes none of them: PRs 11 and 12 and the two research branches are still open for the team to merge or close. The push from the session that built it was refused (the Claude GitHub App had no write access), so it was delivered as a git bundle.
 - Local branches `run/datafix-2`, `run/factcheck-1`, `run/lossmodel-2`, `run/rowcrop-2` are the losing alternates of reviewed two-run comparisons (see doc 11 and the 2026-11-01 merge commits). Kept only for reference.
 
 ## Conventions
@@ -96,10 +122,14 @@ In the Claude desktop app, `.claude/launch.json` defines the `agrihedge` preview
 - Analysis scripts rewrite the AUTO tables in their doc; edit prose around them, not the tables.
 - Use the project `.venv` explicitly; don't touch shared environments.
 - Live Kalshi prices need internet; everything else falls back to the committed snapshots and is marked "estimated".
+- `kalshi_rain_orderbook_summary.csv` is the 2026-11-02 book that docs 22-24 are computed on. `pull_kalshi.py --orderbooks-only` overwrites it; restore it from git after taking a new dated snapshot unless you mean to recompute those docs.
+- State how a fact was checked. "Read" means the page was opened. A search-result summary is not a confirmation (doc 39).
 
 ## Good first tasks for a new agent
 
-1. Pick up a roadmap item from DEMO.md. Most direct: the liquidity plan (simulate a market maker / pooled orders across ranches) and the two-month contract mock market.
-2. Take a second post-rewards order-book snapshot and refresh doc 12 / doc 22 depth numbers.
-3. Start the final-paper outline from the Milestone II tex, framed as problem, Milestone I "no", diagnosis, companion, liquidity limit.
+1. Ask Kalshi for a quote on a month of rain at a study farm (doc 40, "What to do next"). It needs a funded account and is the one-step test of whether the point-settled class can carry drought cover. Then rerun the Companion on MRMS.
+1b. Pick up a roadmap item from DEMO.md. Most direct: the liquidity plan (simulate a market maker / pooled orders across ranches) and the two-month contract mock market.
+2. Take a fourth order-book snapshot a day or more after 2026-11-29 05:00 UTC (doc 12 explains why), and run `scripts/track_kalshi_weather.py` weekly.
+2b. Open the source pages behind docs 35-36 from a machine with web access (doc 39 lists them) and move those docs from DRAFT.
+3. Review and finish the final report in `docs/final/`: settle the four decisions in its README, and have someone who did not write it check Section 7 against doc 40.
 4. Run the advisor (doc 24) against the live API with a key, read a dozen transcripts for real farmer phrasings, and tune `advisor.SYSTEM_PROMPT` and the crop table (`advisor.CROPS`, rough values, unverified). Then add a second month and the wet side to what it can design.
