@@ -66,6 +66,7 @@ for the evidence index; [docs/MILESTONE_2.md](docs/MILESTONE_2.md) and the
 | `docs/00_OVERVIEW.md` | Milestone overview, status, headline findings |
 | `docs/DEMO.md`, `docs/MILESTONE_2.md` | Demo script + roadmap; Milestone II summary |
 | `docs/milestone2/` | Milestone II write-up, November 12 update, and PDFs |
+| `docs/final/` | Final report draft (TeX and PDF), its figures, and a source for every number |
 | `docs/presentation/` | Ten-minute presentation and handoff |
 | `docs/research/` | Sourced research documents, one topic each |
 | `docs/analysis/` | Results produced by our own code |
