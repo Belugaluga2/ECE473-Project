@@ -60,7 +60,8 @@ We find five things.
     asks for, and a first test supports it.} Since 20 November 2026 Kalshi
     lists rain contracts settled at any point in the country. On 2020 to 2026
     rainfall, settling a PRF-style payout at the farm lifts fit from 0.47 to
-    0.71. No such contract longer than 25 hours has been listed.
+    0.71 with nothing fitted, and from 0.58 to 0.73 when each hedge gets a
+    fitted ratio. No such contract longer than 25 hours has been listed.
 \end{enumerate}
 Every result measures how well a payout tracks a rainfall-index payout. None
 shows that a farm's income would have been steadier.
@@ -75,15 +76,16 @@ Copy the producer's own PRF intervals, best portfolio & 0.37 (0.23 holdout) & 19
 Same, if two-month contracts were listed & 0.48, from 0.34 & 1951--2025 & 17 \\
 PRF Companion: months left out of PRF & 0.66 (0.61 holdout) & 1951--2025 & 21 \\
 PRF Companion at the saved order-book depth & 0.18 & 2 Nov 2026 book & 22 \\
-PRF-style payout settled on the airport gauge & 0.47 & 2020--2026 & 40 \\
-Same payout settled on MRMS at the farm & 0.71 & 2020--2026 & 40 \\
+PRF-style payout settled on the airport gauge & 0.47 (0.58 fitted) & 2020--2026 & 40 \\
+Same payout settled on MRMS at the farm & 0.71 (0.73 fitted) & 2020--2026 & 40 \\
 New York daily rain contract against seated diners & 0.06 & 2021--2023 & 37 \\
 New York daily temperature contract against diners & none detected & 2023 & 37 \\
 \bottomrule
 \end{tabularx}
 \caption{Hedge effectiveness (HE, defined in Section~2) under each arrangement
 studied. Rows scored on different years or targets are not comparable level
-for level; the comparisons that hold are within each pair of adjacent rows.}
+for level; the comparisons that hold are within each pair of adjacent rows.
+``Fitted'' gives each site a hedge ratio estimated on its other years.}
 \end{table}
 
 \head{2. Setting, data and measure}
@@ -99,7 +101,7 @@ published payment factor we checked\doc{1}. PRF's rain index is rebuilt from
 NOAA gridded data for 1951 to 2025; station records reproduce all 922 settled
 Kalshi monthly-rain outcomes we checked\doc{6c}. Prices come from Kalshi's
 public order books, saved on 29 October, 2 November and 29 November 2026.
-A web prototype quotes each hedge from live books where they exist, and 440
+A web prototype quotes each hedge from live books where they exist, and 442
 automated tests cover the code.
 
 \textbf{Measure.} Hedge effectiveness (HE) is $1-\mathrm{Var}(\text{target} -
@@ -226,10 +228,18 @@ for November 2020 to September 2026~\cite{mrms} and settled PRF's payout formula
 on it, with the hedge ratio fixed at one so that nothing is fitted. Pooled over
 eight sites and 568 site-months, HE against the farm's PRF-grid payout is 0.47
 (90\% interval 0.38 to 0.57) when settled on the airport gauge and 0.71 (0.65
-to 0.76) when settled on MRMS at the farm (Figure~2). The gain is largest where
-the airport is worst: in June to September HE rises from 0.21 to 0.58. In
-November to February, where the Companion already works, it rises from 0.59 to
-0.74. Two-month windows give 0.48 and 0.68\doc{40}.
+to 0.76) when settled on MRMS at the farm (Figure~2). Part of that gap is the
+airport payout being the wrong size at some sites. When each site's hedge gets
+a ratio fitted on its other years, the scores are 0.58 and 0.73, so the gain
+is between 0.15 and 0.23 depending on the treatment. It appears at all eight
+sites and survives leaving out any one site or year. In November to February,
+where the Companion already works, HE rises from 0.59 to 0.74. In June to
+September it rises from 0.21 to 0.58 with nothing fitted but only from 0.56 to
+0.60 with fitted ratios: in storm season a single one-kilometre cell is itself
+a noisy stand-in for a 17-mile grid cell, and averaging MRMS over the cell
+does better (0.70). Two-month windows give 0.48 and 0.68. An independent
+recomputation reproduced these figures and supplied the fitted-ratio
+comparison\doc{40}.
 
 This is six years at eight sites, so the levels cannot be set beside our
 75-year figures; the comparison on the same months is what holds. MRMS also
@@ -240,8 +250,8 @@ at Albuquerque, so strikes would need calibrating by site from a short record.
 
 Four changes to the market would matter, and we can put a number on each.
 \begin{itemize}
-  \item \textbf{Settle at the farm.} Worth about $+0.23$ of HE for a one-month
-    payout on 2020 to 2026 data (Section 7). The contract class exists; a
+  \item \textbf{Settle at the farm.} Worth $+0.15$ to $+0.23$ of HE for a
+    one-month payout on 2020 to 2026 data (Section 7). The contract class exists; a
     month-long listing does not.
   \item \textbf{List two-month contracts.} They raise HE for PRF's own
     intervals from 0.34 to 0.48\doc{17}. Half-inch strikes add little for
@@ -340,7 +350,9 @@ PRF rules are from~\cite{rma}.
   that Kalshi's monthly contracts use and on NOAA's MRMS rainfall at the farm,
   scored against the same payout on the farm's PRF grid cell. Eight sites,
   November 2020 to September 2026; hedge ratio fixed at one; bars show 90\%
-  intervals from resampling whole years. Kalshi has listed point-settled
+  intervals from resampling whole years. With a ratio fitted for each site the
+  gap narrows to 0.58 against 0.73 over all months, and to 0.56 against 0.60
+  in June to September. Kalshi has listed point-settled
   contracts since 20 November 2026 but none longer than 25 hours, so this is a
   test of the settlement source, not of a traded contract. Source: doc 40.}
 \end{figure}

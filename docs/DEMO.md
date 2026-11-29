@@ -85,7 +85,7 @@ HE below measures fit to a rain-index payout, not observed farm-income protectio
 | US PRF grids within 50 miles of a Kalshi station | 7.4% | 07 |
 | Seller's cost of locked collateral on the Companion hedges: sold monthly; sold a year ahead (8% to 15% required return) | 0.6% to 1.6% of premium; 3.9% to 9.3% | 35 |
 | A stand-alone market maker's season capital on ranch puts; share that is loss reserve | 12.4% of premium at a 12% return; 60% | 26, 38 |
-| PRF-style payout settled on the airport gauge vs on MRMS at the farm, 2020-2026, eight sites | HE 0.47 [0.38, 0.57] vs 0.71 [0.65, 0.76]; June to September 0.21 vs 0.58 | 40 |
+| PRF-style payout settled on the airport gauge vs on MRMS at the farm, 2020-2026, eight sites | HE 0.47 [0.38, 0.57] vs 0.71 [0.65, 0.76] with nothing fitted; 0.58 vs 0.73 with a hedge ratio fitted per site; June to September 0.21 vs 0.58 unfitted, 0.56 vs 0.60 fitted | 40 |
 | Kalshi's point-settled rain class after ten days: markets; traded; contracts; longest window | 148,746; 2,755; 385,496; 25 hours | 40 |
 | Drought cover at $0.95 or less, median city, whole ladder: 2026-11-02; 2026-11-29 | $1,418; $3,746 | 12 |
 | New York: seated diners on a rain day; daily rain contract HE; daily temperature contract HE | -4.7% [-6.1, -3.3]; 0.063 [0.039, 0.094]; not different from zero | 37 |

@@ -1,6 +1,6 @@
-# 40: Kalshi now lists rain contracts that settle at any point, and settling at the farm lifts fit from 0.47 to 0.71
+# 40: Kalshi now lists rain contracts that settle at any point, and settling at the farm lifts fit by 0.15 to 0.23
 
-**Proposal cell:** none (follow-up for the final paper, team)  |  **Status:** first look, 2026-11-29. Contract terms read in Kalshi's own filing; market data pulled from Kalshi's API on 2026-11-29; the rainfall test runs from committed data (`scripts/run_mrms_basis.py`). Not independently fact-checked.  |  **Last updated:** 2026-11-29
+**Proposal cell:** none (follow-up for the final paper, team)  |  **Status:** first look, 2026-11-29. Contract terms read in Kalshi's own filing; market data pulled from Kalshi's API on 2026-11-29; the rainfall test runs from committed data (`scripts/run_mrms_basis.py`) and was recomputed independently on 2026-11-29 ("Independent check" below).  |  **Last updated:** 2026-11-29
 
 **Short answer.** The project's largest measured loss of hedge fit was distance: Kalshi's monthly
 rain contracts settle on an airport gauge 26 to 55 miles from the farm
@@ -14,8 +14,12 @@ drought. The terms set no maximum window. To see what a month-long version would
 doc settles a PRF-style payout on MRMS at each study farm for November 2020 to September 2026 and
 compares it with the same payout settled on the airport gauge. With nothing fitted, hedge
 effectiveness against the farm's PRF-grid payout rises from 0.47 to 0.71 (0.75 if MRMS is averaged
-over the farm's PRF cell). In June to September, where the airport gauge fails, it rises from 0.21
-to 0.58. This is six years of data at eight sites. It compares settlement sources and says nothing
+over the farm's PRF cell). Part of that gap is the airport payout being the wrong size at some
+sites: when each source gets a hedge ratio fitted on other years, the scores are 0.58 and 0.73, a
+gain of 0.15. The gain holds at all eight sites and with any one site or year left out. In June
+to September it depends on the treatment: 0.21 to 0.58 with nothing fitted, but only 0.56 to 0.60
+with fitted ratios, because a single one-kilometre cell is itself a noisy stand-in for a 17-mile
+grid cell in storm season. This is six years of data at eight sites. It compares settlement sources and says nothing
 about price, depth or whether anyone would quote a month-long window.
 
 **Terms.**
@@ -54,12 +58,25 @@ about price, depth or whether anyone would quote a month-long window.
   for the airport gauge, 0.71 [0.65, 0.76] for MRMS at the farm point and 0.75 [0.71, 0.80] for
   MRMS averaged over the farm's PRF cell (90% intervals). The gain is +0.23 [+0.13, +0.34] for
   the point and +0.28 [+0.18, +0.38] for the cell.
-- **The gain is largest where the airport is worst.** In June to September the airport gauge
-  scores 0.21 [-0.12, 0.41] and MRMS at the farm 0.58 [0.42, 0.69], a gain of +0.38 [+0.21,
-  +0.59]. In November to February, where the PRF Companion already works, the gain is +0.15
-  [+0.06, +0.24].
+- **A fitted hedge ratio narrows the gain to about +0.15, and it stays positive.** The airport's
+  payout is the wrong size at several sites, so fitting a ratio helps it more than it helps MRMS.
+  With one ratio fitted on the other years the scores are 0.57 and 0.74 (+0.16); with a ratio for
+  each site, 0.58 and 0.73 (+0.15). MRMS with nothing fitted still beats the airport's best
+  out-of-sample treatment by 0.12.
+- **The summer gain depends on the treatment.** In June to September the airport gauge scores
+  0.21 [-0.12, 0.41] and MRMS at the farm 0.58 [0.42, 0.69] with nothing fitted, a gain of +0.38
+  [+0.21, +0.59]. With a ratio fitted for each site the airport reaches 0.56 and the farm point
+  0.60, a gain of +0.05. Averaging MRMS over the PRF cell keeps a gain of +0.15 (0.70). A single
+  one-kilometre cell is a noisy stand-in for a 17-mile grid cell when rain comes in storms.
+- **In the Companion's months the gain is steady.** In November to February it is +0.15
+  [+0.06, +0.24] with nothing fitted and +0.21 with a ratio for each site.
+- **No one site or year carries it.** MRMS at the farm beats the airport at all eight sites.
+  Leaving out any one site the gain is +0.20 to +0.27, and leaving out any one year +0.18 to
+  +0.27. In the nine months of 2026 alone there is no gain (0.69 against 0.68).
 - **Two-month windows give the same picture.** For PRF's two-month intervals HE is 0.48 for the
-  airport, 0.68 for MRMS at the farm and 0.74 for the cell mean.
+  airport, 0.68 for MRMS at the farm and 0.74 for the cell mean with nothing fitted, and 0.59,
+  0.70 and 0.75 with a ratio for each site. For November-to-February two-month windows the gain
+  is not distinguishable from zero (+0.09 [-0.03, +0.22]).
 - **Strikes would need calibrating by site.** At six farms MRMS reads 0% to 8% wetter than the PRF
   grid over the six years. At Denver it reads 35% to 37% wetter and at Albuquerque 19% to 36%.
   A strike copied from the PRF grid's normal would pay too rarely there, and MRMS Pass 2 has only
@@ -84,47 +101,47 @@ about price, depth or whether anyone would quote a month-long window.
 | TPA | 71 | 0.99 | 1.02 | 2,175 | 0.98 | 9% | 1.11 | 1.08 |
 | ORD | 71 | 0.98 | 1.02 | 2,175 | 0.98 | 9% | 1.01 | 1.00 |
 
-**Table B. Tracking the farm's PRF-grid rain, all eight sites pooled.** Index = rain as a share of normal. Payout = PRF's factor at 90% coverage. HE at a hedge ratio of one fits nothing; the leave-one-year-out column fits one ratio on the other years. Brackets are 90% intervals from resampling whole years.
+**Table B. Tracking the farm's PRF-grid rain, all eight sites pooled.** Index = rain as a share of normal. Payout = PRF's factor at 90% coverage. HE at a hedge ratio of one fits nothing; the next column fits one ratio for all sites on the other years; the one after fits a ratio for each site on that site's other years. Brackets are 90% intervals from resampling whole years.
 
-| Window | Season | Source | n | Correlation of the index | Gap (index points, RMS) | HE, ratio of one | HE, leave one year out | Target pays, hedge pays nothing | Hedge pays, target does not |
-|---|---|---|---|---|---|---|---|---|---|
-| one month | all months | Airport gauge (today's contract) | 568 | 0.77 [0.74, 0.81] | 50 | 0.47 [0.38, 0.57] | 0.57 | 16% | 19% |
-| one month | all months | MRMS at the farm point | 568 | 0.81 [0.77, 0.87] | 55 | 0.71 [0.65, 0.76] | 0.74 | 17% | 11% |
-| one month | all months | MRMS averaged over the farm's PRF cell | 568 | 0.90 [0.88, 0.92] | 35 | 0.75 [0.71, 0.80] | 0.77 | 17% | 7% |
-| one month | Nov-Feb | Airport gauge (today's contract) | 192 | 0.84 [0.79, 0.87] | 43 | 0.59 [0.52, 0.64] | 0.62 | 10% | 16% |
-| one month | Nov-Feb | MRMS at the farm point | 192 | 0.89 [0.87, 0.90] | 36 | 0.74 [0.67, 0.79] | 0.76 | 12% | 14% |
-| one month | Nov-Feb | MRMS averaged over the farm's PRF cell | 192 | 0.90 [0.87, 0.91] | 35 | 0.75 [0.69, 0.79] | 0.77 | 9% | 11% |
-| one month | Mar-May | Airport gauge (today's contract) | 144 | 0.74 [0.68, 0.81] | 50 | 0.56 [0.32, 0.75] | 0.61 | 26% | 23% |
-| one month | Mar-May | MRMS at the farm point | 144 | 0.84 [0.76, 0.92] | 40 | 0.78 [0.74, 0.82] | 0.79 | 19% | 12% |
-| one month | Mar-May | MRMS averaged over the farm's PRF cell | 144 | 0.90 [0.85, 0.94] | 32 | 0.80 [0.74, 0.86] | 0.81 | 19% | 3% |
-| one month | Jun-Sep | Airport gauge (today's contract) | 192 | 0.75 [0.67, 0.83] | 52 | 0.21 [-0.12, 0.41] | 0.46 | 17% | 19% |
-| one month | Jun-Sep | MRMS at the farm point | 192 | 0.78 [0.71, 0.87] | 79 | 0.58 [0.42, 0.69] | 0.64 | 23% | 7% |
-| one month | Jun-Sep | MRMS averaged over the farm's PRF cell | 192 | 0.90 [0.87, 0.93] | 40 | 0.72 [0.58, 0.81] | 0.72 | 25% | 4% |
-| two months | all months | Airport gauge (today's contract) | 512 | 0.76 [0.72, 0.81] | 35 | 0.48 [0.39, 0.56] | 0.58 | 15% | 16% |
-| two months | all months | MRMS at the farm point | 512 | 0.80 [0.75, 0.86] | 38 | 0.68 [0.65, 0.73] | 0.72 | 23% | 9% |
-| two months | all months | MRMS averaged over the farm's PRF cell | 512 | 0.89 [0.86, 0.90] | 27 | 0.74 [0.72, 0.77] | 0.76 | 22% | 7% |
-| two months | Nov-Feb | Airport gauge (today's contract) | 144 | 0.87 [0.83, 0.89] | 27 | 0.63 [0.53, 0.69] | 0.65 | 9% | 9% |
-| two months | Nov-Feb | MRMS at the farm point | 144 | 0.88 [0.86, 0.89] | 25 | 0.72 [0.64, 0.78] | 0.74 | 14% | 5% |
-| two months | Nov-Feb | MRMS averaged over the farm's PRF cell | 144 | 0.89 [0.87, 0.91] | 25 | 0.73 [0.64, 0.80] | 0.75 | 14% | 6% |
-| two months | Mar-May | Airport gauge (today's contract) | 144 | 0.78 [0.72, 0.83] | 34 | 0.52 [0.25, 0.70] | 0.57 | 25% | 19% |
-| two months | Mar-May | MRMS at the farm point | 144 | 0.77 [0.68, 0.89] | 50 | 0.72 [0.63, 0.79] | 0.73 | 28% | 9% |
-| two months | Mar-May | MRMS averaged over the farm's PRF cell | 144 | 0.90 [0.84, 0.94] | 28 | 0.78 [0.75, 0.81] | 0.78 | 27% | 4% |
-| two months | Jun-Sep | Airport gauge (today's contract) | 184 | 0.69 [0.58, 0.80] | 37 | 0.25 [-0.01, 0.44] | 0.50 | 13% | 19% |
-| two months | Jun-Sep | MRMS at the farm point | 184 | 0.78 [0.72, 0.83] | 38 | 0.59 [0.42, 0.71] | 0.64 | 28% | 13% |
-| two months | Jun-Sep | MRMS averaged over the farm's PRF cell | 184 | 0.86 [0.82, 0.89] | 28 | 0.72 [0.61, 0.80] | 0.72 | 28% | 11% |
+| Window | Season | Source | n | Correlation of the index | Gap (index points, RMS) | HE, ratio of one | HE, one fitted ratio, leave one year out | HE, a fitted ratio per site, leave one year out | Target pays, hedge pays nothing | Hedge pays, target does not |
+|---|---|---|---|---|---|---|---|---|---|---|
+| one month | all months | Airport gauge (today's contract) | 568 | 0.77 [0.74, 0.81] | 50 | 0.47 [0.38, 0.57] | 0.57 | 0.58 | 16% | 19% |
+| one month | all months | MRMS at the farm point | 568 | 0.81 [0.77, 0.87] | 55 | 0.71 [0.65, 0.76] | 0.74 | 0.73 | 17% | 11% |
+| one month | all months | MRMS averaged over the farm's PRF cell | 568 | 0.90 [0.88, 0.92] | 35 | 0.75 [0.71, 0.80] | 0.77 | 0.78 | 17% | 7% |
+| one month | Nov-Feb | Airport gauge (today's contract) | 192 | 0.84 [0.79, 0.87] | 43 | 0.59 [0.52, 0.64] | 0.62 | 0.56 | 10% | 16% |
+| one month | Nov-Feb | MRMS at the farm point | 192 | 0.89 [0.87, 0.90] | 36 | 0.74 [0.67, 0.79] | 0.76 | 0.78 | 12% | 14% |
+| one month | Nov-Feb | MRMS averaged over the farm's PRF cell | 192 | 0.90 [0.87, 0.91] | 35 | 0.75 [0.69, 0.79] | 0.77 | 0.79 | 9% | 11% |
+| one month | Mar-May | Airport gauge (today's contract) | 144 | 0.74 [0.68, 0.81] | 50 | 0.56 [0.32, 0.75] | 0.61 | 0.53 | 26% | 23% |
+| one month | Mar-May | MRMS at the farm point | 144 | 0.84 [0.76, 0.92] | 40 | 0.78 [0.74, 0.82] | 0.79 | 0.79 | 19% | 12% |
+| one month | Mar-May | MRMS averaged over the farm's PRF cell | 144 | 0.90 [0.85, 0.94] | 32 | 0.80 [0.74, 0.86] | 0.81 | 0.78 | 19% | 3% |
+| one month | Jun-Sep | Airport gauge (today's contract) | 192 | 0.75 [0.67, 0.83] | 52 | 0.21 [-0.12, 0.41] | 0.46 | 0.56 | 17% | 19% |
+| one month | Jun-Sep | MRMS at the farm point | 192 | 0.78 [0.71, 0.87] | 79 | 0.58 [0.42, 0.69] | 0.64 | 0.60 | 23% | 7% |
+| one month | Jun-Sep | MRMS averaged over the farm's PRF cell | 192 | 0.90 [0.87, 0.93] | 40 | 0.72 [0.58, 0.81] | 0.72 | 0.70 | 25% | 4% |
+| two months | all months | Airport gauge (today's contract) | 512 | 0.76 [0.72, 0.81] | 35 | 0.48 [0.39, 0.56] | 0.58 | 0.59 | 15% | 16% |
+| two months | all months | MRMS at the farm point | 512 | 0.80 [0.75, 0.86] | 38 | 0.68 [0.65, 0.73] | 0.72 | 0.70 | 23% | 9% |
+| two months | all months | MRMS averaged over the farm's PRF cell | 512 | 0.89 [0.86, 0.90] | 27 | 0.74 [0.72, 0.77] | 0.76 | 0.75 | 22% | 7% |
+| two months | Nov-Feb | Airport gauge (today's contract) | 144 | 0.87 [0.83, 0.89] | 27 | 0.63 [0.53, 0.69] | 0.65 | 0.61 | 9% | 9% |
+| two months | Nov-Feb | MRMS at the farm point | 144 | 0.88 [0.86, 0.89] | 25 | 0.72 [0.64, 0.78] | 0.74 | 0.75 | 14% | 5% |
+| two months | Nov-Feb | MRMS averaged over the farm's PRF cell | 144 | 0.89 [0.87, 0.91] | 25 | 0.73 [0.64, 0.80] | 0.75 | 0.77 | 14% | 6% |
+| two months | Mar-May | Airport gauge (today's contract) | 144 | 0.78 [0.72, 0.83] | 34 | 0.52 [0.25, 0.70] | 0.57 | 0.30 | 25% | 19% |
+| two months | Mar-May | MRMS at the farm point | 144 | 0.77 [0.68, 0.89] | 50 | 0.72 [0.63, 0.79] | 0.73 | 0.64 | 28% | 9% |
+| two months | Mar-May | MRMS averaged over the farm's PRF cell | 144 | 0.90 [0.84, 0.94] | 28 | 0.78 [0.75, 0.81] | 0.78 | 0.78 | 27% | 4% |
+| two months | Jun-Sep | Airport gauge (today's contract) | 184 | 0.69 [0.58, 0.80] | 37 | 0.25 [-0.01, 0.44] | 0.50 | 0.53 | 13% | 19% |
+| two months | Jun-Sep | MRMS at the farm point | 184 | 0.78 [0.72, 0.83] | 38 | 0.59 [0.42, 0.71] | 0.64 | 0.57 | 28% | 13% |
+| two months | Jun-Sep | MRMS averaged over the farm's PRF cell | 184 | 0.86 [0.82, 0.89] | 28 | 0.72 [0.61, 0.80] | 0.72 | 0.62 | 28% | 11% |
 
-**Table C. Gain from settling at the farm.** HE at a ratio of one, MRMS minus the airport gauge, with a 90% interval from resampling whole years.
+**Table C. Gain from settling at the farm, under three treatments of the hedge ratio.** MRMS minus the airport gauge. At a ratio of one, with a 90% interval from resampling whole years; then with one fitted ratio, and with a fitted ratio per site, both leave one year out and applied to both sources. The airport's payout is mis-scaled at several sites, so fitting helps it more than it helps MRMS.
 
-| Window | Season | MRMS at the farm point minus airport | MRMS over the PRF cell minus airport |
-|---|---|---|---|
-| one month | all months | +0.23 [+0.13, +0.34] | +0.28 [+0.18, +0.38] |
-| one month | Nov-Feb | +0.15 [+0.06, +0.24] | +0.16 [+0.06, +0.26] |
-| one month | Mar-May | +0.22 [+0.05, +0.46] | +0.24 [+0.07, +0.49] |
-| one month | Jun-Sep | +0.38 [+0.21, +0.59] | +0.51 [+0.34, +0.72] |
-| two months | all months | +0.21 [+0.10, +0.33] | +0.27 [+0.17, +0.37] |
-| two months | Nov-Feb | +0.09 [-0.03, +0.22] | +0.10 [-0.03, +0.23] |
-| two months | Mar-May | +0.20 [+0.05, +0.41] | +0.26 [+0.10, +0.51] |
-| two months | Jun-Sep | +0.34 [+0.21, +0.52] | +0.47 [+0.34, +0.64] |
+| Window | Season | Farm point, ratio of one | PRF cell, ratio of one | Farm point, one fitted ratio | PRF cell, one fitted ratio | Farm point, ratio per site | PRF cell, ratio per site |
+|---|---|---|---|---|---|---|---|
+| one month | all months | +0.23 [+0.13, +0.34] | +0.28 [+0.18, +0.38] | +0.16 | +0.20 | +0.15 | +0.19 |
+| one month | Nov-Feb | +0.15 [+0.06, +0.24] | +0.16 [+0.06, +0.26] | +0.14 | +0.15 | +0.21 | +0.22 |
+| one month | Mar-May | +0.22 [+0.05, +0.46] | +0.24 [+0.07, +0.49] | +0.18 | +0.20 | +0.26 | +0.25 |
+| one month | Jun-Sep | +0.38 [+0.21, +0.59] | +0.51 [+0.34, +0.72] | +0.18 | +0.27 | +0.05 | +0.15 |
+| two months | all months | +0.21 [+0.10, +0.33] | +0.27 [+0.17, +0.37] | +0.13 | +0.17 | +0.12 | +0.17 |
+| two months | Nov-Feb | +0.09 [-0.03, +0.22] | +0.10 [-0.03, +0.23] | +0.09 | +0.10 | +0.13 | +0.15 |
+| two months | Mar-May | +0.20 [+0.05, +0.41] | +0.26 [+0.10, +0.51] | +0.16 | +0.21 | +0.34 | +0.48 |
+| two months | Jun-Sep | +0.34 [+0.21, +0.52] | +0.47 [+0.34, +0.64] | +0.14 | +0.22 | +0.04 | +0.09 |
 
 **Table D. By site, all months.** HE at a ratio of one.
 
@@ -146,9 +163,61 @@ about price, depth or whether anyone would quote a month-long window.
 | ABQ | two months | 64 | 0.45 | 0.62 | 0.68 | 0.80 | 0.73 | 0.85 |
 | TPA | two months | 64 | 0.56 | 0.73 | 0.86 | 0.68 | 0.87 | 0.91 |
 | ORD | two months | 64 | 0.72 | 0.72 | 0.87 | 0.90 | 0.85 | 0.94 |
+
+**Table E. Does one site or one year carry it?** One-month HE at a ratio of one with each site, and then each calendar year, left out.
+
+| Left out | n | Airport gauge | MRMS at the farm point | MRMS over the PRF cell | Gain, farm point |
+|---|---|---|---|---|---|
+| site ABQ | 497 | 0.52 | 0.72 | 0.78 | +0.20 |
+| site DEN | 497 | 0.51 | 0.71 | 0.76 | +0.21 |
+| site DFW | 497 | 0.48 | 0.71 | 0.75 | +0.22 |
+| site OKC | 497 | 0.43 | 0.68 | 0.74 | +0.25 |
+| site ORD | 497 | 0.45 | 0.70 | 0.74 | +0.25 |
+| site SAT | 497 | 0.47 | 0.74 | 0.79 | +0.27 |
+| site SGF | 497 | 0.45 | 0.69 | 0.74 | +0.24 |
+| site TPA | 497 | 0.48 | 0.69 | 0.74 | +0.22 |
+| year 2020 | 552 | 0.47 | 0.70 | 0.75 | +0.23 |
+| year 2021 | 472 | 0.51 | 0.74 | 0.78 | +0.22 |
+| year 2022 | 472 | 0.46 | 0.71 | 0.76 | +0.25 |
+| year 2023 | 472 | 0.47 | 0.70 | 0.74 | +0.23 |
+| year 2024 | 472 | 0.50 | 0.68 | 0.74 | +0.18 |
+| year 2025 | 472 | 0.46 | 0.70 | 0.74 | +0.24 |
+| year 2026 | 496 | 0.44 | 0.71 | 0.76 | +0.27 |
 <!-- END AUTO: mrms basis (scripts/run_mrms_basis.py) -->
 
 ![HE of a PRF-style payout settled on the airport gauge, on MRMS at the farm point and on MRMS averaged over the farm's PRF cell, by season, for one-month and two-month windows](../figures/mrms_basis.png)
+
+## Independent check (2026-11-29)
+
+A separate pass recomputed this analysis with its own code, without importing
+`scripts/run_mrms_basis.py`, and tried to break it. It ran out of usage before writing a report;
+its code and saved outputs are in
+[`scripts/experiments/mrms_check/`](../../scripts/experiments/mrms_check/), and this section was
+written from them by the analysis's author.
+
+- **The numbers reproduce.** The pooled, seasonal, two-month and per-site scores came out the same
+  to three decimals (0.473, 0.705 and 0.754 for one month, all months).
+- **The day alignment is right.** Daily MRMS at each station correlates 0.91 to 0.99 with the
+  gauge when the file is assigned to the previous local day, and about 0.15 at any other lag.
+- **The geometry is right.** Every farm and station point lies inside the grid cell it is paired
+  with, the farm points equal those in `farms.yaml`, and the station distances match
+  `study_grids.csv`.
+- **The result survives a different target.** Against USDA's official two-month index the scores
+  are 0.43 and 0.68. Against the CPC index that PRF paid on through 2026 they are 0.39 and 0.65.
+  With 1951-2025 normals in place of 1991-2020 they are 0.46 and 0.70.
+- **The result survives giving the airport every advantage.** The check tried the airport's inches
+  over the PRF cell's normal, a pooled fitted ratio, a ratio per site, a ratio and intercept per
+  site, an index rescaled to the target's mean, and a trigger and ratio chosen in sample. The
+  airport's best out-of-sample score is 0.58, against 0.71 for MRMS with nothing fitted. This is
+  the origin of the fitted-ratio columns now in Tables B and C.
+- **The intervals are not an artefact of seven calendar years.** Resampling site-years, sites, or
+  years, and a jackknife over years, all give a gain of roughly +0.10 to +0.36 for one month.
+- **The month boundary matters a little.** Moving the airport's month window by a day changes its
+  score from 0.47 to 0.43 or 0.50. Assigning MRMS files to the same day instead of the previous
+  one raises the farm score from 0.71 to 0.73. Neither changes the comparison.
+- **What the check changed in this document.** The first draft said the gain is largest where the
+  airport is worst and quoted the summer figures with nothing fitted. That is true only at a hedge
+  ratio of one. The key findings now give all three treatments.
 
 ## Method
 
@@ -183,7 +252,7 @@ season by its first month.
 
 | The project's diagnosis | What Kalshi's point-settled class does | What is still missing |
 |---|---|---|
-| Distance from the airport to the farm is the largest loss (doc 16: -0.35, plus -0.13 for the settlement source) | Settles on the cell containing the farm. On 2020-2026 that is worth +0.23 of HE for one month | A month-long window has not been listed; the test here is on rainfall, not on a traded contract |
+| Distance from the airport to the farm is the largest loss (doc 16: -0.35, plus -0.13 for the settlement source) | Settles on the cell containing the farm. On 2020-2026 that is worth +0.15 to +0.23 of HE for one month, depending on whether a hedge ratio is fitted | A month-long window has not been listed; the test here is on rainfall, not on a traded contract |
 | Monthly contracts against PRF's two-month intervals (doc 16: -0.19; doc 17 proposes two-month contracts) | Any window of whole hours is allowed by the terms | Every listed window is 25 hours or shorter |
 | Whole-inch strikes; no strike below 1 inch (docs 05, 08, 17) | The strike is any value in hundredths of an inch | 86% of traded contracts are on "any rain" |
 | Thin order books (docs 12, 22) | Quotes on request from a market maker, with a position accountability level of $25,000 per strike per member | No public depth to measure; the price a maker would quote for a month of drought cover is unknown |
@@ -197,6 +266,9 @@ good enough to be worth testing as a product. It does not say the product exists
 
 ## Limits
 
+- **The size of the gain depends on the hedge ratio.** It is +0.23 with nothing fitted and
+  about +0.15 when each source gets a ratio fitted on other years. In summer the range is +0.38
+  to +0.05 for a single farm point. Quote the treatment with the number.
 - **Six years.** MRMS Pass 2 is archived from October 2020. Every other HE in the project uses
   1951-2025 with a holdout. The levels here cannot be set beside those; only the airport-against-
   MRMS comparison on the same months holds. The six years include the 2022 southern Plains
@@ -265,10 +337,22 @@ good enough to be worth testing as a product. It does not say the product exists
 | MRMS against the gauge in the gauge's cell | monthly correlation 0.96 to 0.99; total ratio 0.88 to 1.28 | Table A; `mrms_basis_check.csv` | computed |
 | MRMS against the PRF grid at the farm, total ratio | 1.00 to 1.08 at six sites; 1.35 to 1.37 at Denver; 1.19 to 1.36 at Albuquerque | Table A, last two columns | computed |
 | HE at a ratio of one, one month, all months | airport 0.47 [0.38, 0.57]; MRMS at farm 0.71 [0.65, 0.76]; MRMS cell 0.75 [0.71, 0.80] | Table B; `mrms_basis_scores.csv`, `he_unit` | computed |
-| Same, leave one year out | 0.57; 0.74; 0.77 | Table B, `he_loyo` | computed |
+| Same, one fitted ratio, leave one year out | 0.57; 0.74; 0.77 | Table B, `he_loyo` | computed |
+| Same, a fitted ratio per site, leave one year out | 0.58; 0.73; 0.78 | Table B, `he_site_loyo` | computed; matches the independent recomputation |
+| June to September, a fitted ratio per site | 0.56; 0.60; 0.70 | Table B | computed |
+| November to February, a fitted ratio per site | 0.56; 0.78; 0.79 | Table B | computed |
+| Two months, a fitted ratio per site | 0.59; 0.70; 0.75 | Table B | computed |
+| Gain under a fitted ratio: one ratio; a ratio per site | +0.16; +0.15 (farm point, one month, all months) | Table C | computed |
+| MRMS with nothing fitted against the airport's best out-of-sample treatment | 0.705 against 0.583, +0.12 | `scripts/experiments/mrms_check/output_robust.txt` | computed by the independent check |
+| Sites where MRMS at the farm beats the airport, one month | 8 of 8 | Table D | computed |
+| Gain with one site left out; with one year left out | +0.20 to +0.27; +0.18 to +0.27 | Table E; `mrms_basis_leave_out.csv` | computed |
+| 2026 alone (January to September) | airport 0.69, MRMS at farm 0.68 | `scripts/experiments/mrms_check/output_robust.txt` | computed by the independent check |
+| Other targets, ratio of one: official two-month index; CPC index; 1951-2025 normals | 0.43 and 0.68; 0.39 and 0.65; 0.46 and 0.70 | `scripts/experiments/mrms_check/output_target.txt` | computed by the independent check |
+| Daily MRMS against the gauge by lag | 0.91 to 0.99 at the previous local day; about 0.15 at other lags | `scripts/experiments/mrms_check/dayshift.py` | computed by the independent check |
 | Same, June to September | airport 0.21 [-0.12, 0.41]; MRMS at farm 0.58 [0.42, 0.69]; cell 0.72 [0.58, 0.81] | Table B | computed |
 | Same, November to February | 0.59; 0.74; 0.75 | Table B | computed |
-| Two months, all months | 0.48; 0.68; 0.74 | Table B | computed |
+| Two months, all months, ratio of one | 0.48; 0.68; 0.74 | Table B | computed |
+| Two months, November to February, gain at a ratio of one | +0.09 [-0.03, +0.22] | Table C | computed |
 | Gain, MRMS at farm minus airport | +0.23 [+0.13, +0.34] all months; +0.38 [+0.21, +0.59] June to September; +0.15 [+0.06, +0.24] November to February | Table C; `mrms_basis_gain.csv` | computed |
 | Gain, MRMS cell minus airport, all months | +0.28 [+0.18, +0.38] | Table C | computed |
 | Doc 16's losses for geography and settlement source | -0.35 and -0.13 | [doc 16](16_error_budget.md) | repo doc |
@@ -281,6 +365,7 @@ good enough to be worth testing as a product. It does not say the product exists
 pip install eccodes                                    # only to redo the MRMS download
 python scripts/pull_mrms_points.py                     # about 5 minutes with 8 workers, 6.5 GB of transfer
 .venv/bin/python -m pytest tests/test_mrms_basis.py tests/test_kalshi_tracker.py
+.venv/bin/python scripts/experiments/mrms_check/recompute.py   # the independent recomputation
 ```
 
 ## Sources

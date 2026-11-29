@@ -174,6 +174,22 @@ def he_loyo(df: pd.DataFrame, source: str) -> float:
     return float(1.0 - np.var(resid) / np.var(t)) if np.var(t) > 0 else float("nan")
 
 
+def he_site_loyo(df: pd.DataFrame, source: str) -> float:
+    """HE with a hedge ratio fitted for each site on that site's other years, applied to the held-out year.
+
+    This is the most favourable out-of-sample treatment of a source whose payout is mis-scaled at
+    some sites: each site gets its own ratio, and no ratio sees the year it is scored on."""
+    t, h = payout(df["target"]), payout(df[source])
+    years, sites = df["year"].to_numpy(), df["site"].to_numpy()
+    resid = np.empty(len(df))
+    for s in np.unique(sites):
+        at = sites == s
+        for y in np.unique(years[at]):
+            test, train = at & (years == y), at & (years != y)
+            resid[test] = t[test] - fit_ratio(t[train], h[train]) * h[test]
+    return float(1.0 - np.var(resid) / np.var(t)) if np.var(t) > 0 else float("nan")
+
+
 def score(df: pd.DataFrame, source: str) -> dict:
     t, h = payout(df["target"]), payout(df[source])
     pays = t > 0
@@ -181,6 +197,7 @@ def score(df: pd.DataFrame, source: str) -> dict:
             "corr_index": float(np.corrcoef(df["target"], df[source])[0, 1]),
             "rmse_index_points": float(100 * np.sqrt(np.mean((df["target"] - df[source]) ** 2))),
             "he_unit": he(t, h), "he_loyo": he_loyo(df, source),
+            "he_site_loyo": he_site_loyo(df, source) if df["site"].nunique() > 1 else float("nan"),
             "miss_share": float((pays & (h == 0)).sum() / max(pays.sum(), 1)),          # target pays, hedge pays nothing
             "false_share": float(((~pays) & (h > 0)).sum() / max((h > 0).sum(), 1))}    # hedge pays, target does not
 
@@ -229,6 +246,19 @@ def all_scores(monthly: pd.DataFrame, bimonthly: pd.DataFrame, rng) -> pd.DataFr
                         r["he_unit_lo"], r["he_unit_hi"] = boot(x, src, "he_unit", rng)
                         r["corr_lo"], r["corr_hi"] = boot(x, src, "corr", rng)
                     rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def leave_out(p: pd.DataFrame) -> pd.DataFrame:
+    """One-month HE at a ratio of one with each site, and then each calendar year, left out."""
+    rows = []
+    for kind, col in (("site", "site"), ("year", "year")):
+        for v in sorted(p[col].unique()):
+            d = p[p[col] != v]
+            t = payout(d["target"])
+            r = {"left_out": kind, "value": str(v), "n": len(d)}
+            r.update({src: he(t, payout(d[src])) for src in SOURCES})
+            rows.append(r)
     return pd.DataFrame(rows)
 
 
@@ -301,7 +331,7 @@ def pct(x: float, nd: int = 0) -> str:
     return "n/a" if not np.isfinite(x) else f"{100 * x:.{nd}f}%"
 
 
-def auto_block(p: pd.DataFrame, sc: pd.DataFrame, chk: pd.DataFrame, diffs: list[dict]) -> str:
+def auto_block(p: pd.DataFrame, sc: pd.DataFrame, chk: pd.DataFrame, diffs: list[dict], lo: pd.DataFrame) -> str:
     L = [f"**Table A. MRMS against the gauge in the gauge's own cell.** {START} to {END}. A check that MRMS "
          "measures rain where a gauge can confirm it. \"Wet gauge days MRMS calls dry\" counts days with at least "
          "0.01 inch at the gauge and under 0.01 inch in MRMS. The last two columns are at the farm: total MRMS "
@@ -315,22 +345,31 @@ def auto_block(p: pd.DataFrame, sc: pd.DataFrame, chk: pd.DataFrame, diffs: list
                  f"{r.farm_point_over_prf_grid:.2f} |")
     L += ["", f"**Table B. Tracking the farm's PRF-grid rain, all eight sites pooled.** Index = rain as a share of "
           f"normal. Payout = PRF's factor at {COVERAGE:.0%} coverage. HE at a hedge ratio of one fits nothing; the "
-          "leave-one-year-out column fits one ratio on the other years. Brackets are 90% intervals from resampling "
-          "whole years.", "",
+          "next column fits one ratio for all sites on the other years; the one after fits a ratio for each "
+          "site on that site's other years. Brackets are 90% intervals from resampling whole years.", "",
           "| Window | Season | Source | n | Correlation of the index | Gap (index points, RMS) | HE, ratio of one | "
-          "HE, leave one year out | Target pays, hedge pays nothing | Hedge pays, target does not |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "HE, one fitted ratio, leave one year out | HE, a fitted ratio per site, leave one year out | "
+          "Target pays, hedge pays nothing | Hedge pays, target does not |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     pooled = sc[sc["site"] == "all sites"]
     for r in pooled.itertuples():
         L.append(f"| {r.horizon} | {r.season} | {SOURCES[r.source]} | {r.n} | {r.corr_index:.2f} [{r.corr_lo:.2f}, {r.corr_hi:.2f}] | "
                  f"{r.rmse_index_points:.0f} | {r.he_unit:.2f} [{r.he_unit_lo:.2f}, {r.he_unit_hi:.2f}] | {r.he_loyo:.2f} | "
-                 f"{pct(r.miss_share)} | {pct(r.false_share)} |")
-    L += ["", "**Table C. Gain from settling at the farm.** HE at a ratio of one, MRMS minus the airport gauge, "
-          "with a 90% interval from resampling whole years.", "",
-          "| Window | Season | MRMS at the farm point minus airport | MRMS over the PRF cell minus airport |", "|---|---|---|---|"]
+                 f"{r.he_site_loyo:.2f} | {pct(r.miss_share)} | {pct(r.false_share)} |")
+    L += ["", "**Table C. Gain from settling at the farm, under three treatments of the hedge ratio.** MRMS minus "
+          "the airport gauge. At a ratio of one, with a 90% interval from resampling whole years; then with one "
+          "fitted ratio, and with a fitted ratio per site, both leave one year out and applied to both sources. "
+          "The airport's payout is mis-scaled at several sites, so fitting helps it more than it helps MRMS.", "",
+          "| Window | Season | Farm point, ratio of one | PRF cell, ratio of one | Farm point, one fitted ratio | "
+          "PRF cell, one fitted ratio | Farm point, ratio per site | PRF cell, ratio per site |",
+          "|---|---|---|---|---|---|---|---|"]
     for d in diffs:
+        x = pooled[(pooled["horizon"] == d["horizon"]) & (pooled["season"] == d["season"])].set_index("source")
+        g = lambda col, src: x.loc[src, col] - x.loc["airport", col]                       # noqa: E731
         L.append(f"| {d['horizon']} | {d['season']} | {d['farm'][0]:+.2f} [{d['farm'][1]:+.2f}, {d['farm'][2]:+.2f}] | "
-                 f"{d['cell'][0]:+.2f} [{d['cell'][1]:+.2f}, {d['cell'][2]:+.2f}] |")
+                 f"{d['cell'][0]:+.2f} [{d['cell'][1]:+.2f}, {d['cell'][2]:+.2f}] | "
+                 f"{g('he_loyo', 'mrms_farm'):+.2f} | {g('he_loyo', 'mrms_cell'):+.2f} | "
+                 f"{g('he_site_loyo', 'mrms_farm'):+.2f} | {g('he_site_loyo', 'mrms_cell'):+.2f} |")
     L += ["", "**Table D. By site, all months.** HE at a ratio of one.", "",
           "| Site | Window | n | Airport gauge | MRMS at the farm point | MRMS over the PRF cell | Correlation: airport | "
           "Correlation: MRMS at farm | Correlation: MRMS cell |", "|---|---|---|---|---|---|---|---|---|"]
@@ -341,6 +380,13 @@ def auto_block(p: pd.DataFrame, sc: pd.DataFrame, chk: pd.DataFrame, diffs: list
                  f"{x.loc['mrms_farm', 'he_unit']:.2f} | {x.loc['mrms_cell', 'he_unit']:.2f} | "
                  f"{x.loc['airport', 'corr_index']:.2f} | {x.loc['mrms_farm', 'corr_index']:.2f} | "
                  f"{x.loc['mrms_cell', 'corr_index']:.2f} |")
+    L += ["", "**Table E. Does one site or one year carry it?** One-month HE at a ratio of one with each site, and "
+          "then each calendar year, left out.", "",
+          "| Left out | n | Airport gauge | MRMS at the farm point | MRMS over the PRF cell | Gain, farm point |",
+          "|---|---|---|---|---|---|"]
+    for r in lo.itertuples():
+        L.append(f"| {r.left_out} {r.value} | {r.n} | {r.airport:.2f} | {r.mrms_farm:.2f} | {r.mrms_cell:.2f} | "
+                 f"{r.mrms_farm - r.airport:+.2f} |")
     return "\n".join(L)
 
 
@@ -354,6 +400,7 @@ def main(argv=None) -> int:
     b = two_month(p)
     sc = all_scores(p, b, rng)
     chk = mrms_check(p)
+    lo = leave_out(p)
     diffs = []
     for horizon, df in (("one month", p), ("two months", b)):
         for season, months in SEASONS.items():
@@ -367,7 +414,8 @@ def main(argv=None) -> int:
                    "farm_lo": d["farm"][1], "farm_hi": d["farm"][2], "cell_minus_airport": d["cell"][0],
                    "cell_lo": d["cell"][1], "cell_hi": d["cell"][2]} for d in diffs]).to_csv(
         PROCESSED / "mrms_basis_gain.csv", index=False, float_format="%.4f")
-    block = auto_block(p, sc, chk, diffs)
+    lo.to_csv(PROCESSED / "mrms_basis_leave_out.csv", index=False, float_format="%.4f")
+    block = auto_block(p, sc, chk, diffs, lo)
     print(f"{len(p)} site-months, {p['site'].nunique()} sites, {p['year'].min()}-{p['year'].max()}; "
           f"{len(b)} two-month intervals")
     print(block)

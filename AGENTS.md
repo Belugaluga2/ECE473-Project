@@ -16,8 +16,11 @@ Read this first, then [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) (index of every
   Kalshi's own filings and data, so docs 35-37 stay DRAFT.
 - **Doc 40:** since 2026-11-20 Kalshi lists rain contracts settled on NOAA MRMS at any point over
   any window of hours (none longer than 25 hours so far). Settling a PRF-style payout at the farm
-  lifts HE from 0.47 to 0.71 on 2020-2026 (0.21 to 0.58 in June to September). Six years, eight
-  sites, a rainfall comparison and not a traded contract.
+  lifts HE from 0.47 to 0.71 on 2020-2026 with nothing fitted, and from 0.58 to 0.73 with a hedge
+  ratio fitted per site: quote the gain as +0.15 to +0.23 and name the treatment. In June to
+  September the fitted gain is only +0.05 for a single farm point. Six years, eight sites, a
+  rainfall comparison and not a traded contract. Independently recomputed
+  (`scripts/experiments/mrms_check/`).
 - **Doc 12:** a third order-book snapshot (2026-11-29). The saved 2026-11-02 book that docs
   22-24 use was deliberately not replaced.
 - New scripts: `run_capital_reconciliation.py` (doc 38), `run_mrms_basis.py` (doc 40),
@@ -93,7 +96,7 @@ ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall i
 ## Run it
 
 ```bash
-.venv/bin/python -m pytest              # 440 passed, 2026-11-29 (~30 s)
+.venv/bin/python -m pytest              # 442 passed, 2026-11-29 (~30 s)
 .venv/bin/python scripts/run_app.py     # http://localhost:8473/?demo  (PRF Companion, Dallas hay farm); ?demo=exotic, ?demo=advisor
 ```
 

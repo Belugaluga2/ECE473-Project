@@ -80,3 +80,28 @@ def test_mrms_url_and_points():
     pts = pm.points()
     assert pts["point_id"].is_unique and "NYC_central_park" in set(pts["point_id"])
     assert {"DFW_farm", "DFW_station", "DFW_hay"} <= set(pts["point_id"])
+
+
+def test_per_site_ratio_is_fitted_within_each_site_and_never_on_the_test_year():
+    # site A's hedge is twice the target's payout, site B's is exact: a per-site ratio fixes A, one pooled ratio cannot
+    rng = np.random.default_rng(0)
+    rows = []
+    for site, scale in (("A", 2.0), ("B", 1.0)):
+        for year in range(2019, 2025):
+            for idx in rng.uniform(0.2, 1.2, 12):
+                shortfall = max(0.9 - idx, 0.0) * scale
+                rows.append({"site": site, "year": year, "target": idx, "src": 0.9 - shortfall})
+    df = pd.DataFrame(rows)
+    assert mb.he_site_loyo(df, "src") > 0.99
+    assert mb.he_site_loyo(df, "src") > mb.he_loyo(df, "src") > mb.he(mb.payout(df["target"]), mb.payout(df["src"]))
+
+
+def test_committed_scores_carry_the_fitted_ratio_treatment_and_leave_out_table():
+    s = pd.read_csv(mb.PROCESSED / "mrms_basis_scores.csv")
+    x = s[(s["site"] == "all sites") & (s["horizon"] == "one month")].set_index(["season", "source"])
+    assert abs(x.loc[("all months", "airport"), "he_site_loyo"] - 0.58) < 0.01
+    assert abs(x.loc[("all months", "mrms_farm"), "he_site_loyo"] - 0.73) < 0.01
+    # the summer gain for a single farm point nearly vanishes once ratios are fitted (doc 40)
+    assert x.loc[("Jun-Sep", "mrms_farm"), "he_site_loyo"] - x.loc[("Jun-Sep", "airport"), "he_site_loyo"] < 0.10
+    lo = pd.read_csv(mb.PROCESSED / "mrms_basis_leave_out.csv")
+    assert ((lo["mrms_farm"] - lo["airport"]) > 0.15).all() and len(lo) == 15

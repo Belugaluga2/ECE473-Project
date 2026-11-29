@@ -1,0 +1,26 @@
+== one month
+T0 doc target (nClimGrid / 1991-2020 normal)                   n= 568 | ratio 1: airport 0.473 farm 0.705 cell 0.754 | per-site ratio LOYO: airport 0.583 farm 0.733 | corr idx: 0.77 0.81 0.90
+T2 nClimGrid / 1951-2025 normal (MRMS over same)               n= 568 | ratio 1: airport 0.458 farm 0.701 cell 0.755 | per-site ratio LOYO: airport 0.576 farm 0.729 | corr idx: 0.78 0.81 0.90
+   CPC months missing: 0 | duplicates per grid-month in CPC file: 0
+T3 CPC target / CPC 1991-2020 normal (MRMS over CPC normal)    n= 568 | ratio 1: airport 0.389 farm 0.647 cell 0.687 | per-site ratio LOYO: airport 0.498 farm 0.673 | corr idx: 0.71 0.81 0.88
+T3b CPC target; MRMS over nClimGrid normal as in doc           n= 568 | ratio 1: airport 0.389 farm 0.652 cell 0.687 | per-site ratio LOYO: airport 0.498 farm 0.674 | corr idx: 0.71 0.79 0.88
+   corr(CPC index, nClimGrid index) = 0.922 | HE of nClimGrid payout as hedge of CPC payout: 0.829
+   T3 CPC target, Jun-Sep                                      n= 192 | ratio 1: airport 0.103 farm 0.520 cell 0.661 | per-site ratio LOYO: airport 0.462 farm 0.555 | corr idx: 0.68 0.78 0.88
+   T3 CPC target, Nov-Feb                                      n= 192 | ratio 1: airport 0.501 farm 0.662 cell 0.667 | per-site ratio LOYO: airport 0.483 farm 0.678 | corr idx: 0.76 0.88 0.88
+
+== two months
+T0 doc target (nClimGrid sums / 1991-2020 normals)             n= 512 | ratio 1: airport 0.478 farm 0.685 cell 0.745 | per-site ratio LOYO: airport 0.586 farm 0.703 | corr idx: 0.76 0.80 0.89
+   official index missing for 16 of 512 intervals: {(2026, 7): 8, (2026, 8): 8}
+   doc two-month target vs official DST index: corr 0.9908 mean abs diff (index points) 4.94 | doc inches vs DST mm/25.4: max abs diff 2.861 in; mean abs 0.0252
+T1 official DST index target; MRMS / DST expected precip       n= 496 | ratio 1: airport 0.426 farm 0.678 cell 0.736 | per-site ratio LOYO: airport 0.566 farm 0.701 | corr idx: 0.76 0.80 0.88
+T1b official DST index target; MRMS / 1991-2020 normal as doc  n= 496 | ratio 1: airport 0.426 farm 0.686 cell 0.738 | per-site ratio LOYO: airport 0.566 farm 0.712 | corr idx: 0.76 0.80 0.88
+   same rows, doc target                                       n= 496 | ratio 1: airport 0.459 farm 0.678 cell 0.737 | per-site ratio LOYO: airport 0.575 farm 0.700 | corr idx: 0.76 0.80 0.88
+   T1 official target, Jun-Sep                                 n= 168 | ratio 1: airport 0.070 farm 0.561 cell 0.707 | per-site ratio LOYO: airport 0.436 farm 0.544 | corr idx: 0.67 0.77 0.86
+   T1 official target, Nov-Feb                                 n= 144 | ratio 1: airport 0.607 farm 0.716 cell 0.719 | per-site ratio LOYO: airport 0.573 farm 0.736 | corr idx: 0.86 0.88 0.89
+
+== time-of-observation: build the airport month from daily gauge data with the month window moved k days (k=-1: one day earlier)
+k=+0: airport HE ratio 1 0.4731 (monthly-file airport 0.4731); max |daily-sum - monthly file| 0.000 in
+k=-1: airport HE ratio 1 0.4964 (monthly-file airport 0.4731); max |daily-sum - monthly file| nan in
+k=+1: airport HE ratio 1 0.4288 (monthly-file airport 0.4731); max |daily-sum - monthly file| nan in
+MRMS with file date shifted -1 (doc uses -1): farm 0.7051 cell 0.7542
+MRMS with file date shifted +0 (doc uses -1): farm 0.7291 cell 0.7728

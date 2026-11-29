@@ -1,0 +1,74 @@
+
+### one month, all months: n=568; distinct calendar years=7 {2020: 16, 2021: 96, 2022: 96, 2023: 96, 2024: 96, 2025: 96, 2026: 72}; site-years=56
+   point       {'airport': np.float64(0.473), 'farm': np.float64(0.705), 'cell': np.float64(0.754), 'farm-airport': np.float64(0.232), 'cell-airport': np.float64(0.281)}
+   year blocks (doc's method)   k= 7: airport [+0.38,+0.57]  farm [+0.65,+0.76]  cell [+0.71,+0.80]  farm-airport [+0.13,+0.34]  cell-airport [+0.18,+0.38]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site-year blocks             k=56: airport [+0.39,+0.56]  farm [+0.65,+0.76]  cell [+0.71,+0.80]  farm-airport [+0.15,+0.31]  cell-airport [+0.21,+0.35]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site blocks                  k= 8: airport [+0.36,+0.60]  farm [+0.63,+0.79]  cell [+0.69,+0.83]  farm-airport [+0.14,+0.32]  cell-airport [+0.19,+0.37]   share of draws with gain<=0: farm 0.000 cell 0.000
+   jackknife years, t(6)        k= 7: airport [+0.35,+0.59]  farm [+0.63,+0.78]  cell [+0.69,+0.82]  farm-airport [+0.10,+0.36]  cell-airport [+0.16,+0.41]
+   doc: farm-airport +0.23 [+0.13,+0.34]  cell-airport +0.28 [+0.18,+0.38]
+
+### one month, Nov-Feb: n=192; distinct calendar years=7 {2020: 16, 2021: 32, 2022: 32, 2023: 32, 2024: 32, 2025: 32, 2026: 16}; site-years=56
+   point       {'airport': np.float64(0.587), 'farm': np.float64(0.737), 'cell': np.float64(0.745), 'farm-airport': np.float64(0.15), 'cell-airport': np.float64(0.158)}
+   year blocks (doc's method)   k= 7: airport [+0.52,+0.64]  farm [+0.67,+0.79]  cell [+0.69,+0.79]  farm-airport [+0.06,+0.25]  cell-airport [+0.06,+0.26]   share of draws with gain<=0: farm 0.004 cell 0.006
+   site-year blocks             k=56: airport [+0.44,+0.71]  farm [+0.64,+0.82]  cell [+0.66,+0.82]  farm-airport [+0.04,+0.28]  cell-airport [+0.05,+0.28]   share of draws with gain<=0: farm 0.015 cell 0.004
+   site blocks                  k= 8: airport [+0.51,+0.67]  farm [+0.64,+0.85]  cell [+0.66,+0.86]  farm-airport [+0.03,+0.29]  cell-airport [+0.05,+0.29]   share of draws with gain<=0: farm 0.018 cell 0.010
+   jackknife years, t(6)        k= 7: airport [+0.52,+0.66]  farm [+0.66,+0.81]  cell [+0.68,+0.81]  farm-airport [+0.03,+0.27]  cell-airport [+0.04,+0.28]
+   doc: farm-airport +0.15 [+0.06,+0.24]  cell-airport +0.16 [+0.06,+0.26]
+
+### one month, Mar-May: n=144; distinct calendar years=6 {2021: 24, 2022: 24, 2023: 24, 2024: 24, 2025: 24, 2026: 24}; site-years=48
+   point       {'airport': np.float64(0.558), 'farm': np.float64(0.782), 'cell': np.float64(0.797), 'farm-airport': np.float64(0.224), 'cell-airport': np.float64(0.239)}
+   year blocks (doc's method)   k= 6: airport [+0.32,+0.75]  farm [+0.74,+0.82]  cell [+0.74,+0.86]  farm-airport [+0.05,+0.46]  cell-airport [+0.06,+0.51]   share of draws with gain<=0: farm 0.007 cell 0.002
+   site-year blocks             k=48: airport [+0.37,+0.71]  farm [+0.70,+0.85]  cell [+0.70,+0.87]  farm-airport [+0.09,+0.40]  cell-airport [+0.08,+0.43]   share of draws with gain<=0: farm 0.002 cell 0.006
+   site blocks                  k= 8: airport [+0.46,+0.66]  farm [+0.68,+0.87]  cell [+0.69,+0.89]  farm-airport [+0.10,+0.32]  cell-airport [+0.11,+0.35]   share of draws with gain<=0: farm 0.000 cell 0.000
+   jackknife years, t(5)        k= 6: airport [+0.28,+0.84]  farm [+0.73,+0.84]  cell [+0.72,+0.88]  farm-airport [-0.03,+0.48]  cell-airport [-0.04,+0.52]
+   doc: farm-airport +0.22 [+0.05,+0.46]  cell-airport +0.24 [+0.07,+0.49]
+
+### one month, Jun-Sep: n=192; distinct calendar years=6 {2021: 32, 2022: 32, 2023: 32, 2024: 32, 2025: 32, 2026: 32}; site-years=48
+   point       {'airport': np.float64(0.207), 'farm': np.float64(0.584), 'cell': np.float64(0.717), 'farm-airport': np.float64(0.377), 'cell-airport': np.float64(0.51)}
+   year blocks (doc's method)   k= 6: airport [-0.10,+0.41]  farm [+0.41,+0.69]  cell [+0.58,+0.81]  farm-airport [+0.21,+0.57]  cell-airport [+0.34,+0.72]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site-year blocks             k=48: airport [-0.07,+0.43]  farm [+0.45,+0.70]  cell [+0.61,+0.80]  farm-airport [+0.22,+0.58]  cell-airport [+0.33,+0.73]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site blocks                  k= 8: airport [-0.27,+0.50]  farm [+0.43,+0.70]  cell [+0.62,+0.79]  farm-airport [+0.16,+0.73]  cell-airport [+0.26,+0.94]   share of draws with gain<=0: farm 0.000 cell 0.000
+   jackknife years, t(5)        k= 6: airport [-0.13,+0.54]  farm [+0.41,+0.76]  cell [+0.58,+0.86]  farm-airport [+0.13,+0.62]  cell-airport [+0.26,+0.76]
+   doc: farm-airport +0.38 [+0.21,+0.59]  cell-airport +0.51 [+0.34,+0.72]
+
+### two months, all months: n=512; distinct calendar years=7 {2020: 8, 2021: 88, 2022: 88, 2023: 88, 2024: 88, 2025: 88, 2026: 64}; site-years=56
+   point       {'airport': np.float64(0.478), 'farm': np.float64(0.685), 'cell': np.float64(0.745), 'farm-airport': np.float64(0.206), 'cell-airport': np.float64(0.266)}
+   year blocks (doc's method)   k= 7: airport [+0.38,+0.56]  farm [+0.65,+0.73]  cell [+0.72,+0.77]  farm-airport [+0.10,+0.33]  cell-airport [+0.17,+0.37]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site-year blocks             k=56: airport [+0.39,+0.57]  farm [+0.62,+0.74]  cell [+0.69,+0.80]  farm-airport [+0.13,+0.28]  cell-airport [+0.19,+0.34]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site blocks                  k= 8: airport [+0.36,+0.62]  farm [+0.61,+0.76]  cell [+0.66,+0.83]  farm-airport [+0.12,+0.28]  cell-airport [+0.18,+0.34]   share of draws with gain<=0: farm 0.000 cell 0.000
+   jackknife years, t(6)        k= 7: airport [+0.36,+0.59]  farm [+0.63,+0.74]  cell [+0.72,+0.77]  farm-airport [+0.07,+0.34]  cell-airport [+0.14,+0.39]
+   doc: farm-airport +0.21 [+0.10,+0.33]  cell-airport +0.27 [+0.17,+0.37]
+
+### two months, Nov-Feb: n=144; distinct calendar years=7 {2020: 8, 2021: 24, 2022: 24, 2023: 24, 2024: 24, 2025: 24, 2026: 16}; site-years=56
+   point       {'airport': np.float64(0.632), 'farm': np.float64(0.719), 'cell': np.float64(0.733), 'farm-airport': np.float64(0.087), 'cell-airport': np.float64(0.101)}
+   year blocks (doc's method)   k= 7: airport [+0.53,+0.69]  farm [+0.63,+0.78]  cell [+0.63,+0.81]  farm-airport [-0.02,+0.22]  cell-airport [-0.03,+0.23]   share of draws with gain<=0: farm 0.094 cell 0.084
+   site-year blocks             k=56: airport [+0.48,+0.75]  farm [+0.60,+0.81]  cell [+0.64,+0.81]  farm-airport [-0.02,+0.21]  cell-airport [-0.01,+0.23]   share of draws with gain<=0: farm 0.080 cell 0.067
+   site blocks                  k= 8: airport [+0.54,+0.74]  farm [+0.66,+0.80]  cell [+0.67,+0.82]  farm-airport [+0.00,+0.19]  cell-airport [+0.00,+0.23]   share of draws with gain<=0: farm 0.045 cell 0.045
+   jackknife years, t(6)        k= 7: airport [+0.55,+0.71]  farm [+0.62,+0.82]  cell [+0.62,+0.84]  farm-airport [-0.05,+0.23]  cell-airport [-0.06,+0.26]
+   doc: farm-airport +0.09 [-0.03,+0.22]  cell-airport +0.10 [-0.03,+0.23]
+
+### two months, Mar-May: n=144; distinct calendar years=6 {2021: 24, 2022: 24, 2023: 24, 2024: 24, 2025: 24, 2026: 24}; site-years=48
+   point       {'airport': np.float64(0.521), 'farm': np.float64(0.718), 'cell': np.float64(0.784), 'farm-airport': np.float64(0.197), 'cell-airport': np.float64(0.263)}
+   year blocks (doc's method)   k= 6: airport [+0.25,+0.70]  farm [+0.62,+0.78]  cell [+0.75,+0.81]  farm-airport [+0.06,+0.40]  cell-airport [+0.10,+0.51]   share of draws with gain<=0: farm 0.001 cell 0.001
+   site-year blocks             k=48: airport [+0.28,+0.69]  farm [+0.59,+0.81]  cell [+0.69,+0.85]  farm-airport [+0.07,+0.37]  cell-airport [+0.12,+0.46]   share of draws with gain<=0: farm 0.004 cell 0.001
+   site blocks                  k= 8: airport [+0.37,+0.64]  farm [+0.59,+0.80]  cell [+0.67,+0.87]  farm-airport [+0.05,+0.35]  cell-airport [+0.12,+0.40]   share of draws with gain<=0: farm 0.019 cell 0.003
+   jackknife years, t(5)        k= 6: airport [+0.18,+0.87]  farm [+0.60,+0.84]  cell [+0.75,+0.82]  farm-airport [-0.06,+0.45]  cell-airport [-0.05,+0.57]
+   doc: farm-airport +0.20 [+0.05,+0.41]  cell-airport +0.26 [+0.10,+0.51]
+
+### two months, Jun-Sep: n=184; distinct calendar years=6 {2021: 32, 2022: 32, 2023: 32, 2024: 32, 2025: 32, 2026: 24}; site-years=48
+   point       {'airport': np.float64(0.252), 'farm': np.float64(0.595), 'cell': np.float64(0.72), 'farm-airport': np.float64(0.342), 'cell-airport': np.float64(0.467)}
+   year blocks (doc's method)   k= 6: airport [+0.00,+0.44]  farm [+0.42,+0.71]  cell [+0.61,+0.80]  farm-airport [+0.21,+0.52]  cell-airport [+0.34,+0.64]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site-year blocks             k=48: airport [-0.02,+0.46]  farm [+0.44,+0.72]  cell [+0.60,+0.81]  farm-airport [+0.20,+0.51]  cell-airport [+0.32,+0.65]   share of draws with gain<=0: farm 0.000 cell 0.000
+   site blocks                  k= 8: airport [-0.12,+0.54]  farm [+0.42,+0.73]  cell [+0.57,+0.83]  farm-airport [+0.17,+0.56]  cell-airport [+0.28,+0.71]   share of draws with gain<=0: farm 0.000 cell 0.000
+   jackknife years, t(5)        k= 6: airport [-0.04,+0.54]  farm [+0.41,+0.78]  cell [+0.59,+0.85]  farm-airport [+0.13,+0.55]  cell-airport [+0.27,+0.67]
+   doc: farm-airport +0.34 [+0.21,+0.52]  cell-airport +0.47 [+0.34,+0.64]
+
+### gain under a per-site hedge ratio fitted leave-one-year-out (both sources), year-block bootstrap and jackknife of the fixed residuals
+one month, all months: airport(fit) +0.583 boot[+0.52,+0.65] jk[+0.50,+0.67]; farm(fit) +0.733 boot[+0.69,+0.78] jk[+0.67,+0.79]; cell(fit) +0.776 boot[+0.73,+0.82] jk[+0.72,+0.83]; farm(fit)-airport(fit) +0.149 boot[+0.08,+0.23] jk[+0.06,+0.24]; cell(fit)-airport(fit) +0.193 boot[+0.12,+0.26] jk[+0.10,+0.28]; farm(unit)-airport(fit) +0.122 boot[+0.05,+0.21] jk[+0.03,+0.22]; cell(unit)-airport(fit) +0.171 boot[+0.10,+0.24] jk[+0.08,+0.26]
+one month, Nov-Feb: airport(fit) +0.565 boot[+0.51,+0.61] jk[+0.51,+0.62]; farm(fit) +0.779 boot[+0.72,+0.82] jk[+0.71,+0.84]; cell(fit) +0.789 boot[+0.75,+0.83] jk[+0.74,+0.84]; farm(fit)-airport(fit) +0.214 boot[+0.13,+0.28] jk[+0.13,+0.30]; cell(fit)-airport(fit) +0.225 boot[+0.15,+0.29] jk[+0.15,+0.30]; farm(unit)-airport(fit) +0.173 boot[+0.09,+0.25] jk[+0.08,+0.26]; cell(unit)-airport(fit) +0.181 boot[+0.10,+0.25] jk[+0.09,+0.27]
+one month, Mar-May: airport(fit) +0.527 boot[+0.35,+0.66] jk[+0.33,+0.73]; farm(fit) +0.792 boot[+0.75,+0.84] jk[+0.72,+0.86]; cell(fit) +0.781 boot[+0.70,+0.86] jk[+0.68,+0.88]; farm(fit)-airport(fit) +0.265 boot[+0.16,+0.42] jk[+0.10,+0.43]; cell(fit)-airport(fit) +0.254 boot[+0.12,+0.45] jk[+0.03,+0.47]; farm(unit)-airport(fit) +0.255 boot[+0.13,+0.42] jk[+0.07,+0.44]; cell(unit)-airport(fit) +0.270 boot[+0.13,+0.47] jk[+0.05,+0.49]
+one month, Jun-Sep: airport(fit) +0.555 boot[+0.45,+0.63] jk[+0.44,+0.67]; farm(fit) +0.603 boot[+0.46,+0.70] jk[+0.46,+0.75]; cell(fit) +0.703 boot[+0.56,+0.80] jk[+0.56,+0.85]; farm(fit)-airport(fit) +0.047 boot[-0.02,+0.12] jk[-0.05,+0.14]; cell(fit)-airport(fit) +0.148 boot[+0.09,+0.21] jk[+0.07,+0.22]; farm(unit)-airport(fit) +0.029 boot[-0.06,+0.10] jk[-0.07,+0.13]; cell(unit)-airport(fit) +0.162 boot[+0.11,+0.21] jk[+0.10,+0.22]
+two months, all months: airport(fit) +0.586 boot[+0.53,+0.64] jk[+0.52,+0.66]; farm(fit) +0.703 boot[+0.66,+0.75] jk[+0.64,+0.76]; cell(fit) +0.753 boot[+0.73,+0.79] jk[+0.72,+0.79]; farm(fit)-airport(fit) +0.117 boot[+0.05,+0.20] jk[+0.02,+0.21]; cell(fit)-airport(fit) +0.167 boot[+0.11,+0.23] jk[+0.09,+0.24]; farm(unit)-airport(fit) +0.098 boot[+0.03,+0.17] jk[+0.00,+0.19]; cell(unit)-airport(fit) +0.159 boot[+0.11,+0.22] jk[+0.09,+0.23]
+two months, Nov-Feb: airport(fit) +0.612 boot[+0.48,+0.70] jk[+0.48,+0.75]; farm(fit) +0.747 boot[+0.67,+0.81] jk[+0.66,+0.84]; cell(fit) +0.765 boot[+0.68,+0.83] jk[+0.66,+0.87]; farm(fit)-airport(fit) +0.135 boot[+0.01,+0.29] jk[-0.04,+0.31]; cell(fit)-airport(fit) +0.153 boot[+0.01,+0.31] jk[-0.05,+0.35]; farm(unit)-airport(fit) +0.107 boot[-0.02,+0.27] jk[-0.07,+0.29]; cell(unit)-airport(fit) +0.121 boot[-0.03,+0.28] jk[-0.08,+0.32]
+two months, Mar-May: airport(fit) +0.300 boot[+0.07,+0.52] jk[+0.01,+0.59]; farm(fit) +0.636 boot[+0.57,+0.71] jk[+0.55,+0.72]; cell(fit) +0.776 boot[+0.71,+0.82] jk[+0.69,+0.86]; farm(fit)-airport(fit) +0.336 boot[+0.17,+0.51] jk[+0.11,+0.56]; cell(fit)-airport(fit) +0.477 boot[+0.27,+0.65] jk[+0.22,+0.73]; farm(unit)-airport(fit) +0.419 boot[+0.18,+0.62] jk[+0.12,+0.72]; cell(unit)-airport(fit) +0.484 boot[+0.26,+0.69] jk[+0.21,+0.76]
+two months, Jun-Sep: airport(fit) +0.529 boot[+0.40,+0.64] jk[+0.36,+0.70]; farm(fit) +0.573 boot[+0.43,+0.67] jk[+0.43,+0.71]; cell(fit) +0.623 boot[+0.43,+0.75] jk[+0.42,+0.83]; farm(fit)-airport(fit) +0.044 boot[-0.08,+0.19] jk[-0.14,+0.23]; cell(fit)-airport(fit) +0.093 boot[-0.06,+0.24] jk[-0.10,+0.29]; farm(unit)-airport(fit) +0.065 boot[-0.06,+0.20] jk[-0.11,+0.24]; cell(unit)-airport(fit) +0.190 boot[+0.11,+0.28] jk[+0.07,+0.31]

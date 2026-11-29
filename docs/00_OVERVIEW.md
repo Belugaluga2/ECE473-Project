@@ -81,7 +81,7 @@ Every research document has a numbers table that gives a source for each number.
 | Follow-up: weather cover for outdoor restaurants and shops, New York City first | team | [research/36_outdoor_business_weather_cover.md](research/36_outdoor_business_weather_cover.md), [analysis/37_nyc_weather_activity.md](analysis/37_nyc_weather_activity.md), `scripts/run_nyc_weather_activity.py` | DRAFT; every computed number matches the committed outputs and one comparison was withdrawn (doc 39); outside facts checked against search summaries only; activity data are proxies, not sales |
 | Reconciliation of the two capital-cost figures (docs 26 and 35) | team | [analysis/38_capital_cost_reconciliation.md](analysis/38_capital_cost_reconciliation.md), `scripts/run_capital_reconciliation.py` | done 2026-11-29; both published figures reproduced |
 | Independent check of docs 35-37 | team | [analysis/39_fact_check_docs_35_37.md](analysis/39_fact_check_docs_35_37.md), reports in [research/factcheck_notes/](research/factcheck_notes/), code in `scripts/experiments/nyc_factcheck/` | done 2026-11-29, with stated limits |
-| Kalshi's point-settled rain contracts; settling at the farm on NOAA MRMS | team | [analysis/40_point_settled_rain_contracts.md](analysis/40_point_settled_rain_contracts.md), `scripts/run_mrms_basis.py`, `scripts/track_kalshi_weather.py`, `scripts/pull_mrms_points.py` | first look 2026-11-29; six years, eight sites; not independently checked |
+| Kalshi's point-settled rain contracts; settling at the farm on NOAA MRMS | team | [analysis/40_point_settled_rain_contracts.md](analysis/40_point_settled_rain_contracts.md), `scripts/run_mrms_basis.py`, `scripts/track_kalshi_weather.py`, `scripts/pull_mrms_points.py` | first look 2026-11-29; six years, eight sites; independently recomputed 2026-11-29 |
 | Final report | team | [final/final_paper.pdf](final/final_paper.pdf), [final/README.md](final/README.md) | complete draft 2026-11-29; due 2026-12-15 |
 
 ## Study sites
@@ -307,7 +307,9 @@ Docs 25 and 26 overlap with these and are now in the same tree. The restaurant r
 **Point-settled rain contracts and the farm-settlement test (doc 40).**
 - **The contract.** Certified 2026-11-19 and listed from 2026-11-20: total rain, or hours with rain, at any latitude and longitude in the contiguous US over any window of whole hours, settled on NOAA MRMS (about 1 km). 148,746 rain-total markets at 44,196 points in ten days; 2,755 traded 385,496 contracts. Every window is 25 hours or shorter and 86% of contracts are on "any rain". The terms state no maximum window.
 - **The test.** A PRF-style payout at 90% coverage, hedge ratio fixed at one, eight sites, 568 site-months, 2020-11 to 2026-09. HE against the farm's PRF-grid payout: airport gauge 0.47 [0.38, 0.57]; MRMS at the farm point 0.71 [0.65, 0.76]; MRMS over the farm's PRF cell 0.75 [0.71, 0.80].
-- **Largest where the airport is worst:** June to September 0.21 to 0.58; November to February 0.59 to 0.74. Two-month windows: 0.48 to 0.68.
+- **The gain is +0.15 to +0.23, depending on the hedge ratio.** With a ratio fitted for each site on its other years the scores are 0.58 and 0.73. The gain appears at all eight sites and survives leaving out any one site or year.
+- **By season:** November to February 0.59 to 0.74. June to September 0.21 to 0.58 with nothing fitted, but only 0.56 to 0.60 with fitted ratios; a single 1 km cell is a noisy stand-in for the PRF cell in storm season, and the cell mean does better (0.70). Two-month windows: 0.48 to 0.68.
+- **Independently recomputed** on 2026-11-29 with separate code (`scripts/experiments/mrms_check/`): same numbers to three decimals; day alignment and grid geometry confirmed; the result holds against USDA's official two-month index (0.43 and 0.68) and the CPC index (0.39 and 0.65).
 - **Limits:** six years; a rainfall comparison, not a traded contract; MRMS reads 35% wetter than the PRF grid at Denver and up to 36% at Albuquerque, so strikes need calibrating by site.
 
 **Third order-book snapshot (doc 12).** Ten hours after a two-day reward programme on the December ladders ended, the median city's whole drought ladder offered $3,746 at $0.95 or less ($1,418 on the November ladder on 2026-11-02), the five new cities $10,816 ($5,776), and all 36 series $156,571 ($87,363). The saved 2026-11-02 book that docs 22-24 use was not replaced.
@@ -360,13 +362,13 @@ Open loose ends from Milestone 1 (low priority):
 - `archive/` alternate-topic research and links to parallel work still under review
 - `research_notes/` working notes behind docs 35-37: sources, per-claim verification tags, and the small scripts behind the researchers' own calculations
 - `docs/final/` the final report draft and its source table
-- `tests/` pytest checks (440 passing)
+- `tests/` pytest checks (442 passing)
 
 ## How to reproduce
 
 ```bash
 .venv/bin/python -m pip install -e .
-.venv/bin/python -m pytest                        # 440 tests, ~30 s
+.venv/bin/python -m pytest                        # 442 tests, ~30 s
 # Milestone 1
 .venv/bin/python scripts/run_basis_risk.py        # doc 07
 .venv/bin/python scripts/run_replication.py       # doc 08
