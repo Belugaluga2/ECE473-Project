@@ -1,6 +1,6 @@
 # R36: Kalshi's New York weather contracts do not yet cover an outdoor business
 
-**Proposal cell:** none (follow-up research for the final paper, team)  |  **Status:** DRAFT  |  **Last updated:** 2026-11-28
+**Proposal cell:** none (follow-up research for the final paper, team)  |  **Status:** DRAFT, checked 2026-11-29 ([doc 39](../analysis/39_fact_check_docs_35_37.md)): every team-computed number matches the committed outputs; outside facts were re-checked against search summaries only, because the source pages could not be opened  |  **Last updated:** 2026-11-29
 
 **Short answer.** No, not with the contracts that trade today and not for the typical New York
 restaurant or shop. One narrow version of the idea is still open. In the team's own data pass a day
@@ -12,17 +12,62 @@ high-temperature contract removes none, because its strikes are re-centred on th
 morning, so it pays on forecast error and not on hot or cold days. The rain contract also pays on
 the wrong hours: on 35% of the days it pays, no measurable rain fell between 11:00 and 22:00, and on
 55% none fell at dinner. Place and price are the parts that work. Central Park is 2 to 8 miles from
-the dining districts, spreads are about 1 cent and the price looks fair, but only about $500 to
-$1,000 of payout can be bought near the quote. The open version is rain cover for venues whose trade
+the dining districts, spreads are about 1 cent and the price looks fair, but only about $400 to
+$500 of payout rested within 5 to 7 cents of the quote. The open version is rain cover for venues whose trade
 is outdoor or walk-in (covers fell about 20% on summer rain days when only outdoor seating was
-legal), in April to October, on a contract that pays on rain during service hours. Kalshi listed its
-first contracts of that shape on 2026-11-26 and their books were empty when sampled. A business that
-buys these contracts holds a derivative, not insurance, and a firm that packages them into a promise
-to pay a New York business for its rainy day is, on the sources read, selling insurance. The two
+legal), in April to October, on a contract that pays on rain during service hours. Kalshi listed
+season-long counts of rainy business hours on 2026-11-26, and their books were empty when sampled.
+On 2026-11-20 it also began listing custom contracts on rain at any point over any window of
+hours ([doc 40](../analysis/40_point_settled_rain_contracts.md)), which is that shape for a single
+day; almost none had traded near New York by 2026-11-29. A business that
+buys these contracts holds what Kalshi certifies as a swap, which New York's insurance regulator
+said in 2000 is not insurance. A firm that packages them into a promise to pay a New York business
+for its rainy day risks, on the researchers' reading of the statute, being treated as selling
+insurance; no opinion or case on that was found. The two
 articles the team pointed to do not show a weather hedge by any small business: one is an interview
 with a law professor who calls the basis risk "massive", the other an opinion post about one
 pre-arranged flight-cancellation trade. None of the activity evidence is sales data, and none of the
 researchers is a lawyer.
+
+**Update and check, 2026-11-29.** An independent pass re-checked this document
+([doc 39](../analysis/39_fact_check_docs_35_37.md)). What changed:
+
+- **A new contract class answers the "wrong shape" finding for a single day.** Kalshi certified
+  on 2026-11-19, and listed from 2026-11-20, custom contracts on total rain, and on hours with
+  rain, at any latitude and longitude over any window of whole hours, settled on NOAA's MRMS
+  radar-and-gauge product. The contract named in the filing is Central Park from 8:00 a.m. to
+  8:00 p.m. Eastern. By 2026-11-29 the rain-total class had 148,746 markets and 385,496 contracts
+  traded nationally, with 1,024 markets and 720 contracts within 25 miles of Central Park. Every
+  window was 25 hours or shorter, 86% of contracts were on "any rain", and traded markets opened
+  a median 22 hours before their window. So time of day and place are now choosable; the small
+  exposure, the forecast already in the price and the size available are unchanged. Details and
+  sources are in [doc 40](../analysis/40_point_settled_rain_contracts.md).
+- **The season-long count contracts still had no market.** Re-pulled at 15:00 UTC on 2026-11-29,
+  the New York weekday contract had no bid, one contract offered at $0.99 and no trades.
+- **One comparison is withdrawn.** Earlier versions said a contract paying by rain amount would
+  track 69% of the weather-driven part of covers against 24% for the yes/no contract. The check
+  found that score favours the amount contract by construction: it returned 0.71 on simulated
+  data with no weather effect at all (doc 39). The direct comparison stands: HE 0.071
+  [0.034, 0.121] for the hypothetical amount contract against 0.063 [0.039, 0.094] for the listed
+  one, which is no detectable difference.
+- **Three results now carry caveats** (doc 37, "Independent check"): the outdoor-only figure of
+  -20.4% rests on 29 days in one pandemic summer, a third of them during the reopening ramp; half
+  of the rain days with dry service hours had under 0.1 inch, so "no effect outside service
+  hours" overstates the timing result; and the hedge test measures each day against a baseline
+  that includes the following four weeks, which a business cannot observe.
+- **New York's dispute with Kalshi has moved since May 2026.** Search summaries from several
+  outlets (not opened) report that the Attorney General sued Kalshi on 2026-07-31 seeking to bar
+  its contracts on "sports, culture, elections and other events" in the state, that the Second
+  Circuit refused Kalshi an injunction pending appeal on 2026-11-03, that a state judge denied a
+  restraining order on 2026-11-23, and that an injunction hearing is expected in January 2027.
+  No source reports a restriction on weather contracts.
+- **Smaller corrections applied below:** the resting size near the quote ($400 to $500, not $500
+  to $1,000); the count contracts' first listing covers April and May; the count markets opened
+  at 10 PM Eastern on 2026-11-25; the JFK flight contract is reported to have resolved No; the
+  Schulman post's one example is in New York (a conference hedging JFK cancellations); New York's
+  parametric-insurance list of perils includes snow; and "no product for a patio was found"
+  means no US product (a German seller and a French broker market rain cover to restaurants,
+  per search summaries).
 
 **What this document is.** It synthesizes five working notes in
 `research_notes/Outdoor business weather cover/` (linked under Sources): what weather cover exists
@@ -32,8 +77,7 @@ and the team's first data pass on public New York activity series
 ([`scripts/run_nyc_weather_activity.py`](../../scripts/run_nyc_weather_activity.py)). The data pass
 has its own analysis doc, [doc 37](../analysis/37_nyc_weather_activity.md); this report gives its
 headline results only, as corrected on 2026-11-28 after a fix to the script's baseline (doc 37,
-"Reviewer checks"). Nothing here has had an independent
-fact-check pass. Each number carries the researcher's own tag (read, snippet only, or calculation).
+"Reviewer checks"). An independent pass on 2026-11-29 is summarized above and in doc 39. Each number carries the researcher's own tag (read, snippet only, or calculation).
 Legal, tax and accounting points report what the sources say and are not advice.
 
 **Terms used throughout.**
@@ -61,12 +105,12 @@ Legal, tax and accounting points report what the sources say and are not advice.
   viable weather cover for the typical restaurant with outdoor seating or the typical street-level
   shop today. What drives the verdict, in order: the average exposure is small, the contracts pay on
   the wrong thing (any rain in a whole day; forecast error in temperature), they are listed only a
-  day ahead, and the size on offer is about $500 to $1,000 per contract.
+  day ahead, and about $400 to $500 of payout rests within 5 to 7 cents of the quote.
 - **Cover exists today, as event insurance, at roughly 2% to 12% of the limit.**
   - Vortex, Tokio Marine HCC, Beazley and Eventsured sell rain cover for chosen hours, on insurance
     paper, with amount thresholds; Vortex has settled on a 2.5-mile grid box around the insured
     address.
-  - No product, pilot or software integration built for a restaurant patio or a shop was found.
+  - No US product, pilot or software integration built for a restaurant patio or a shop was found.
   - The one data point on loading (a 2009 demo screen) puts premium at 3.07 times expected payout.
     The products note found no current quote with both premium and limit.
 - **Ordinary rain is a small day; amount, timing and outdoor seating make it a large one.**
@@ -87,7 +131,8 @@ Legal, tax and accounting points report what the sources say and are not advice.
 - **The hedge test is weak for rain and null for temperature.**
   - Daily rain contract against restaurant covers: HE 0.063 all days, 0.097 in April to October,
     before price, fees and depth. All weather together predicts only 10.7% of the series out of
-    sample, and the rain contract captures 23.7% of that part (36.7% in April to October).
+    sample. The test is idealised: with a baseline window of six or three weeks in place of four
+    the figure is 4.5% or 6.9%.
   - Daily high ladder: HE -0.015, not distinguishable from zero. The ladder's centre correlates
     0.984 with the realised high, and 85% of the temperature anomaly is already in the ladder when
     the market opens.
@@ -100,18 +145,27 @@ Legal, tax and accounting points report what the sources say and are not advice.
   - On 2026-11-28, $1,000 of next-day rain payout cost 16.5 cents per dollar against a 9-cent
     quote, and $5,000 would have cost $3,405 against a fair value near $400.
 - **Kalshi's season-long count contracts are the possible answer to the hours problem, and they
-  are untested.** Certified 2026-11-12 and opened 2026-11-26 for New York, they count Friday to
+  are untested.** Certified 2026-11-12 and opened at 03:00 UTC on 2026-11-26 (10 PM Eastern on
+  2026-11-25) for New York, they count Friday to
   Sunday evenings (5 PM to 10 PM) and weekday business hours (9 AM to 5 PM) with rain from
-  1 December 2026 to 1 June 2027. The books were empty. The first listing misses April to October.
-- **Law.** A New York business buying the contract in its own account holds a derivative with no
-  insurance-law protections. A platform that itself promises a payment tied to the customer's rainy
-  day fits New York's definition of an insurance contract. Tax and accounting treatment are
-  unsettled. No source reports a state restricting weather contracts; availability to New Yorkers
-  is inferred, not confirmed.
-- **The two articles.** Neither mentions New York, restaurants, shops, or a rain or temperature
+  1 December 2026 to 1 June 2027. The books were empty on 2026-11-28 and again on 2026-11-29. The
+  first listing covers only April and May of the April-to-October season.
+- **Kalshi's point-settled contracts are the single-day answer, and they have barely traded in
+  New York.** Listed from 2026-11-20, they pay on rain total or rain hours at a chosen point over a
+  chosen window of hours (doc 40). Within 25 miles of Central Park 720 contracts had traded by
+  2026-11-29.
+- **Law.** A New York business buying the contract in its own account holds what Kalshi certifies
+  as a swap, with no insurance-law protections. A platform that itself promises a payment tied to
+  the customer's rainy day risks, on the researchers' reading of New York's definition of an
+  insurance contract, being treated as an insurer; no opinion or case on this was found. Tax and
+  accounting treatment are unsettled. No source reports a state restricting weather contracts,
+  but New York's Attorney General is suing to bar Kalshi's event contracts in the state, with an
+  injunction hearing expected in January 2027 (search summaries, not opened). Availability to New
+  Yorkers is inferred, not confirmed.
+- **The two articles.** Neither discusses a New York restaurant or shop, or a rain or temperature
   contract. The Insurance Business interview is sceptical on the economics. The Schulman post rests
   on one negotiated $12,000 block trade for a 0.4% tail event, and the same contract traded at
-  about seven times that price in public the next day.
+  about seven times that price in public the day after the announcement.
 - **Against the farm case.** There is no subsidized incumbent (PRF's subsidy is 51% to 59% of
   premium), and the gauge is 2 to 8 miles away instead of about 30 to 55. Thin books remain, and
   two new problems appear: time of day, and a price that already holds the forecast.
@@ -202,12 +256,12 @@ A2 the Schulman blog post. Intervals in section C are 95% for effects and 90% fo
 | Snow and cold | snow day -13.8 [-21.8, -5.9] (covers, 11 days); card spending on food -6.8 [-13.5, -0.1] (16 snow days); freezing day -7.1 [-12.7, -1.4] (covers, 14 days) | % | as above | same file, terms `snow_day`, `cold_day_le32` | COMPUTED (script); re-read |
 | Recovery after a rain day | OpenTable all channels: next three days +0.9 [-2.0, +3.8], net over four days -3.5 [-7.3, +0.3]; Google mobility net -3.0 [-4.7, -1.2]; outdoor-only spells: next three days +24.8 [+11.4, +38.2], net +6.8 [-13.2, +26.9] (34 rain days) | % | as above | same file, model `lags` | COMPUTED (script); re-read. The outdoor-only figures are in the CSV but not in the data-pass note's headline list |
 | Hedge test, daily rain contract against OpenTable all channels | HE 0.063 [0.039, 0.094] all days; 0.097 [0.059, 0.134] April to October; 0.096 [0.023, 0.147] weekends (that is 6.3%, 9.7% and 9.6% of variance) | share of day-to-day variance | leave-one-year-out, before price, fees and depth | `nyc_hedge_daily.csv`, `he_total` | COMPUTED (script); re-read |
-| Weather ceiling for that series | 0.107 all days; 0.104 April to October (10.7% and 10.4%) | share of variance all weather terms predict out of sample (a reference level, not a bound) | same | same file, `weather_share_of_total` | COMPUTED (script); re-read |
+| Weather reference level for that series | 0.107 all days; 0.104 April to October (10.7% and 10.4%) | share of variance all weather terms predict out of sample (a reference level, not a bound) | same | same file, `weather_share_of_total` | COMPUTED (script); re-read |
 | Share of the weather-driven part the rain contract captures | 0.237 [0.165, 0.323] all year; 0.367 [0.275, 0.462] April to October (23.7% and 36.7%) | share | same | same file, `he_weather` | COMPUTED (script); re-read |
-| Same test on other proxies | online-only covers -0.003 [-0.015, 0.012]; Google mobility 0.164 [0.134, 0.197] (ceiling 0.394); evening subway 0.051 [0.032, 0.069] (ceiling 0.157) | HE | same, except online-only covers, which are scored leave-one-quarter-out | same file | COMPUTED (script); re-read |
+| Same test on other proxies | online-only covers -0.003 [-0.015, 0.012]; Google mobility 0.164 [0.134, 0.197] (reference level 0.394); evening subway 0.051 [0.032, 0.069] (reference level 0.157) | HE | same, except online-only covers, which are scored leave-one-quarter-out | same file | COMPUTED (script); re-read |
 | Hedge test, daily high ladder | HE -0.015 [-0.036, 0.006], not distinguishable from zero | share | OpenTable all channels, 284 days, leave-one-quarter-out | same file, contract `daily high-temp ladder (6 markets)` | COMPUTED (script); re-read |
 | Ladder against the forecast | 1,408 days with the standard ladder from 2022-12-22; centre correlates 0.984 with the realised high; the high lands 3.1°F (one SD) from the centre and 8.2°F from the seasonal normal; 85% of anomaly variance already in the centre; a tail pays on 16.6% of days | | Kalshi KXHIGHNY | `nyc_kalshi_contracts.csv` | COMPUTED (script); re-read |
-| Hypothetical rain-amount contract, five rain bins and four snowfall bins | HE 0.071 [0.034, 0.121]; 69.4% of the weather-driven part | | OpenTable all channels; Kalshi lists no such daily contract | `nyc_hedge_daily.csv`, status `hypothetical` | COMPUTED (script); re-read |
+| Hypothetical rain-amount contract, five rain bins and four snowfall bins | HE 0.071 [0.034, 0.121], not distinguishable from the listed contract's 0.063 (the "share of the weather-driven part" printed here before is withdrawn; see the update at the top) | | OpenTable all channels; hypothetical | `nyc_hedge_daily.csv`, status `hypothetical` | COMPUTED (script); re-read |
 | Monthly view | weather moves a month's covers by 0.99% (one SD, all months) or 0.77% (April to October); a strip of daily rain contracts tracks 16.7% / 45.0% of that; hypothetical counts of fixed-temperature days track 57.4% over all months | | model-implied, 430 months since 1991 | `nyc_hedge_monthly.csv`, `sd_weather_month_pct`, `he_weather_implied` | COMPUTED (script); re-read |
 | Payout days against below-baseline days | covers at or above baseline on 36% of payout days, against about half of all days | % | OpenTable all channels | `nyc_payout_alignment.csv`, `payout_days_without_shortfall` | COMPUTED (script); re-read |
 | Rough cost line | $1.07 to $1.17 paid per $1 of expected payout; $1.66 to $1.81 per $1 of payout landing on a below-baseline day | $ | New York daily rain contract | script output, section 5e (doc 37, block G) | COMPUTED (script), labelled an estimate by the researcher |
@@ -243,7 +297,7 @@ A2 the Schulman blog post. Intervals in section C are 95% for effects and 90% fo
 | Order book, next-day rain (market for Sunday 2026-11-29) | bid 0.07, ask 0.09; 410 contracts within 5 cents of the ask, 6 at the ask; 1,296 contracts bid at 7 cents; average price including fee 0.123 / 0.142 / 0.165 / 0.384 / 0.681 for 100 / 500 / 1,000 / 2,500 / 5,000 contracts (so $1,000 of payout cost 16.5 cents per dollar against the 9-cent ask) | $ per $1 of payout | 2026-11-28 19:07 UTC (2:07 PM Eastern, a Saturday) | [Kalshi API order book](https://api.elections.kalshi.com/trade-api/v2/markets/KXRAIN-26NOV29-NYC/orderbook) | COMPUTED (researcher) |
 | Cost of $5,000 of rain payout in that book | $3,405 against a fair value near $400 | $ | same snapshot | feasibility note, NYC 2 | INFERENCE |
 | Order book, one temperature bin (high 55-56°F, 2026-11-29) | bid 0.43, ask 0.44; 585 contracts within 5 cents; 0.504 average for 1,000 | | same snapshot | Kalshi API order book | COMPUTED (researcher) |
-| Size at a sensible price | about $500 to $1,000 of payout per contract within 5 to 7 cents of the quote | $ | same snapshot | feasibility note, NYC 2 | INFERENCE |
+| Size at a sensible price | 410 contracts rested within 5 cents of the ask and 507 within 7 cents; $500 to $1,000 could be bought at an average price, fee included, 5 to 8 cents above the ask | $ | same snapshot | saved book `nyc_books_day.json`; corrected in the 2026-11-29 check | INFERENCE; re-derived from the saved book |
 | Ticket sizes compared | suits a $100 to $500 nightly hedge; $2,000 to $5,000 for one evening would be 20% to 50% of a typical day's New York rain volume | | New York | feasibility note, NYC 2 and section 9 | INFERENCE |
 | Fee | 0.07 x price x (1 - price), takers only: 0.57 cents at 9 cents (6.4% of premium), 1.72 cents at 44 cents (3.9%) | | all 547 Climate and Weather series | [Kalshi API series catalog](https://api.elections.kalshi.com/trade-api/v2/series?category=Climate%20and%20Weather); formula from [doc 05](05_kalshi_weather_markets.md) | READ (fee type); INFERENCE (cents) |
 | Iturbide: pricing | Brier score 0.143 against 0.146 for the NWS forecast; raw loading -7.8% (interval -16.7% to +2.8%); $2.75 (interval 2.14 to 3.60) per $1 of useful payout | | New York, 237 priced days | doc 10, Numbers table | REPO DOC |
@@ -481,7 +535,7 @@ data-pass note's headline list and rest on 34 rain days in a pandemic. If outdoo
 back on the next dry day, a per-day payout would over-compensate. This is one of the questions only
 venue data can answer.
 
-### 3. The team's own data: about -5% of covers on a rain day, about -20% when seating was outdoor only
+### 3. The team's own data: about -5% of covers on a rain day, about -20% on summer 2020 rain days when seating was outdoor only
 
 Method, assumptions and all tables are in [doc 37](../analysis/37_nyc_weather_activity.md). The
 script is [`scripts/run_nyc_weather_activity.py`](../../scripts/run_nyc_weather_activity.py), the
@@ -511,11 +565,15 @@ for business activity. None is sales.
 - **Amount and timing matter more than occurrence.** Light rain (0.01 to 0.09 inch) is -0.8%; 0.5
   inch or more is -8.7%. A rain day with rain between 11:00 and 22:00 is -6.6% [-8.2, -5.0]; a rain
   day whose rain all fell outside those hours is +0.1% [-1.8, +2.1].
-- **Outdoor-only seating multiplied the effect by about three to four** (2.8 to 4.2 like for like).
-  While indoor dining was banned:
+- **Outdoor-only seating made the effect several times larger, on thin evidence.** While indoor
+  dining was banned:
   -13.3% on a rain day, -20.4% in summer 2020 and -36.3% at 0.5 inch or more in that summer; days of
   90°F or more were -20.3% [-39.7, -1.0] against days in the 70s. This is the closest public
-  evidence on patio exposure and it is weak: 110 usable days and 36 rain days in a pandemic.
+  evidence on patio exposure and it is weak: 110 usable days and 36 rain days in a pandemic. The
+  2026-11-29 check adds that a third of the summer rain days fell in the first four weeks of
+  reopening, two heavy-rain days were tropical storms, and with small-sample critical values the
+  all-days figure of -13.3% is no longer distinguishable from zero. Read the sign and rough size,
+  not the interval or a ratio to the all-channels effect.
 - **Reserved covers hardly react.** Online-reservation covers from 2024: -1.2% [-3.3, +1.0]. Read
   with the all-channels figure, the weather-sensitive part looks like walk-ins. That is the
   researcher's inference from OpenTable's change of method, not a controlled comparison.
@@ -527,10 +585,12 @@ for business activity. None is sales.
   and depth. Against online-only covers it is -0.003, scored leave-one-quarter-out.
 - **The listed temperature ladder hedges nothing.** HE -0.015 [-0.036, 0.006] over 284 days, not
   distinguishable from zero.
-- **A contract on rain amount would track the weather-driven part far better.** A hypothetical
-  contract paying by amount bin (five rain bins and four snowfall bins) tracks 69.4% of the
-  weather-driven part of covers against 23.7% for the listed yes/no contract (HE 0.071 against
-  0.063). Kalshi lists no daily amount contract.
+- **A contract on rain amount is not detectably better on this series.** A hypothetical contract
+  paying by amount bin (five rain bins and four snowfall bins) has HE 0.071 [0.034, 0.121] against
+  0.063 [0.039, 0.094] for the listed yes/no contract, and on weekends it does worse. An earlier
+  comparison of "shares of the weather-driven part" (69% against 24%) is withdrawn: that score
+  favours the amount contract by construction (doc 39). Kalshi's whole-day markets have no amount
+  strike; the point-settled class listed from 2026-11-20 does (doc 40).
 - **Over a month the weather-driven swing is small.** Using the daily model with every month of
   weather since 1991, weather moves a month's covers by 0.99% (one standard deviation) over all
   months and 0.77% in April to October.
@@ -617,7 +677,9 @@ interest 2 contracts) describe 2021-2026 and are out of date; the market is far 
 Doc 35 records one paid liquidity provider in Kalshi's "Daily Rain" series, so today's tight spread
 may depend on that payment.
 
-**Size: about $500 to $1,000 of payout near the quote.** Volume is real (a median 10,678 rain
+**Size: about $400 to $500 of payout within 5 to 7 cents of the quote.** By resting size the saved
+book held 410 contracts within 5 cents of the ask and 507 within 7 cents; $500 to $1,000 could be
+bought at an average price, fee included, 5 to 8 cents above the ask. Volume is real (a median 10,678 rain
 contracts and 168,397 temperature contracts a day), but trade sizes are retail and the resting size
 is small. In the one daytime snapshot, taken at 2:07 PM Eastern on Saturday 2026-11-28 for the next
 day's rain:
@@ -737,23 +799,32 @@ commentary say, and marks what is the researchers' reading.
 
 - **Access.** A business opens an "institutional" entity account with formation and bank documents;
   a member cannot hold a personal and an entity account at once
-  ([Kalshi Help](https://help.kalshi.com/en/articles/13823784-signing-up-as-an-entity)). Access is
-  not the barrier.
+  ([Kalshi Help](https://help.kalshi.com/en/articles/13823784-signing-up-as-an-entity)). Opening
+  an account is not the barrier; the state's pending action below may be.
 - **New York availability.** New York's dispute with Kalshi (a cease-and-desist letter in October
   2025, Kalshi's suit on 2025-10-27, and the CFTC and Justice Department's suit against the state
   on 2026-04-24) is about sports contracts, as is the wider appeals-court split: the Third Circuit
-  for Kalshi on 2026-04-06, the Ninth and Sixth Circuits for the states on 2026-08-28 and
-  2026-09-25. New York's own circuit had not ruled in any source read. A Supreme Court petition
+  for Kalshi on 2026-04-06, the Ninth, Sixth and Fourth Circuits for the states on 2026-08-28,
+  2026-09-25 and 2026-11-17. The Second Circuit, New York's own, has not ruled on the merits; on
+  2026-11-03 it refused Kalshi an injunction pending appeal. On 2026-07-31 New York's Attorney
+  General sued Kalshi in state court seeking to bar its contracts on "sports, culture, elections
+  and other events" in the state; a restraining order was denied on 2026-11-23 and an injunction
+  hearing is expected in January 2027. These later events come from search summaries of several
+  outlets on 2026-11-29 and were not opened. A Supreme Court petition
   (No. 26-299) was pending with Kalshi's response due 2026-12-07. No source reports a state
   restricting weather contracts, and New York businesses are reported using Kalshi. That New
   Yorkers can trade weather contracts is an inference from the absence of a reported restriction:
   Kalshi's Member Agreement, which lists restricted jurisdictions, could not be opened.
-- **It is a derivative, not insurance.** New York's insurance regulator said in an informal 2000
+- **It is what Kalshi certifies as a swap, and New York's regulator has said such a contract is
+  not insurance.** New York's insurance regulator said in an informal 2000
   opinion that "Weather derivatives do not constitute insurance under New York Insurance Law",
   because "the issuer is obligated to pay the purchaser whether or not that purchaser suffers a
   loss" ([opinion 00-02-05](https://www.dfs.ny.gov/insurance/ogco2000/rg000205.htm)). Applied to
   today's contract, a restaurant buying in its own account needs no insurable interest. In A1's
-  words such a contract is unlikely "to carry the protections of state insurance law".
+  words such a contract is unlikely "to carry the protections of state insurance law". The 2000
+  opinion is informal and predates exchange-listed event contracts, and the state is separately
+  arguing in court that Kalshi's contracts are illegal gambling. No court has ruled on whether a
+  weather contract is a swap.
 - **Tax is unsettled.** KPMG reports that "the IRS has not yet provided definitive classification
   guidance" on event contracts. The business-hedge rule at 26 CFR 1.1221-2 covers price,
   interest-rate and currency risk. The feasibility researcher's reading, unverified by any source,
@@ -776,17 +847,18 @@ commentary say, and marks what is the researchers' reading.
   platform that takes a fee and itself promises "we pay you if it rains on your Saturday" is on the
   insurance side of that line, and describing the service as "cover" or "insurance" is itself a
   risk, because the 2000 opinion turned on the absence of any link to the buyer's loss.
-- **The federal line agrees.** A swap "shall not be considered to be insurance" and "may not be
+- **The federal line points the same way.** A swap "shall not be considered to be insurance" and "may not be
   regulated as an insurance contract under the law of any State" (7 U.S.C. 16(h)). The 2012
   insurance safe harbor (17 CFR 1.3) requires an insurable interest, a loss that must "occur and be
   proved", a contract "not traded, separately from the insured interest, on an organized market",
   and a provider supervised as an insurer. The articles researcher's reading is that an
-  exchange-traded Kalshi contract cannot meet those conditions whatever its trigger, so a product
-  that pays a customer's own lost sales has to come from a licensed insurer.
+  exchange-traded Kalshi contract cannot use that safe harbor whatever its trigger. The safe
+  harbor is not exclusive, so whether a product that pays a customer's own lost sales is insurance
+  or a swap would then turn on its facts.
 - **New York's parametric insurance category.** Since 2025-01-12 New York recognizes "parametric
   insurance" against a "weather-related event ... as measured and reported by a state or federal
   government agency" (1113(a)(34)), with required disclosures (3416). The listed examples are
-  catastrophe-type events and the list begins "such as", so rain or cold days are not excluded by
+  mostly catastrophe-type events but include snow, and the list begins "such as", so rain or cold days are not excluded by
   the words; no filing or regulator guidance on everyday rain cover was found. A licensed policy
   could cite the National Weather Service's Central Park record but, on the researcher's reading,
   not The Weather Company's feed that Kalshi now names.
@@ -810,7 +882,9 @@ commentary say, and marks what is the researchers' reading.
 
 ### 9. The two articles show a legal line and one bespoke trade, not a weather hedge
 
-Both articles were read in full and checked against primary sources. Neither mentions New York,
+Both articles were read in full and checked against primary sources. Neither discusses a New York
+restaurant or shop (the Schulman post's one example is a conference at Hudson Yards hedging flight
+cancellations at JFK). Neither mentions
 restaurants, shops, daily rain or temperature contracts, or Central Park.
 
 **A1: Insurance Business, "Is a Kalshi-style weather contract insurance? Look to insurable
@@ -849,7 +923,8 @@ no one by name and links to no sources.
   cents, about seven times the block price, with less than $30,000 traded by anyone else
   ([Gaming America](https://gamingamerica.com/news/1091577/flight-cancellation-markets-kalshi-institutional-hedge-publicity-stunt)).
   "At a fraction of traditional insurance costs" is unsupported: no insurer quote for the same risk
-  appears anywhere. How the contract settled was not found.
+  appears anywhere. Search summaries on 2026-11-29 report that the contract resolved No, so the
+  buyer's $12,000 bought no payout (not opened).
 - **Why it does not carry over.** It is a single purchase of cover against a 0.4% tail event through
   a pre-arranged block. A restaurant would buy many small positions on an event that happens on 35%
   of days, from a public order book.
@@ -874,7 +949,7 @@ first look at a market with no subsidized incumbent, so the comparison is drawn 
 |---|---|---|---|
 | Subsidized incumbent | PRF's subsidy is 51% to 59% of premium. The rancher pays $0.61 per $1 of expected payout against $1.09 on Kalshi | No subsidy. The incumbent is private event insurance at roughly 2% to 12% of the limit, with one old data point of 3.07 times expected payout. Kalshi's daily rain is priced near its payout frequency ($1.07 to $1.17 per $1 by the team's rough line) | Better on price per dollar of payout. But no incumbent also means no buying habit and no sales channel, which is what sank WeatherBill, and the incumbents' product is the better shape |
 | Gauge far from the customer | About 30 to 55 miles; station-to-farm-grid correlation 0.74 to 0.89 | 2.1 to 7.9 miles; rain-day correlation 0.90 at 4.7 miles; highs within 2°F on 84% of days | Solved for distance. Replaced by the clock: 35% of payouts have no rain in lunch-and-dinner hours and 55% none at dinner |
-| Thin order books | Dallas's November 2026 book held about $436 of drought payout; the farms can fill 20% of their hedge | 1-cent spreads and thousands of contracts a day, but about $500 to $1,000 of payout near the quote; the season-long contracts had empty books | Better, and still binding for a real Saturday |
+| Thin order books | Dallas's November 2026 book held about $436 of drought payout; the farms can fill 20% of their hedge | 1-cent spreads and thousands of contracts a day, but about $400 to $500 of payout within 5 to 7 cents of the quote; the season-long contracts had empty books | Better, and still binding for a real Saturday |
 | New: price holds the forecast | A smaller issue: monthly contracts list around the start of the month, when a forecast for the whole month says little | Daily contracts list the day before; about 42% of rain-day variance and 85% of the temperature anomaly are in the price at listing | Worse |
 | New: size of the exposure | Rain is the main driver of forage output (docs 03b and 13) | A rain day moves average covers 4.7%; the weather-driven month is 0.77% to 0.99% of covers | Worse for the average venue; unmeasured for outdoor-heavy ones |
 
@@ -937,9 +1012,10 @@ Two further possibilities sit just outside the scope the team set (daily high an
 4. **The contract-design work in docs 23-24 transfers.** Kalshi's new count class permits linear,
    power and exponential payouts, the shapes the project already studied, and the data point to a
    payout that rises with rain amount in service hours.
-5. **Do not present anything as "cover" or "insurance" for New York businesses.** On the sources
-   read, a platform that itself promises a weather payout tied to a customer's loss is selling
-   insurance in New York. A discovery tool that moves no money is the low-risk design. This needs a
+5. **Do not present anything as "cover" or "insurance" for New York businesses.** On the
+   researchers' reading of the statute, a platform that itself promises a weather payout tied to a
+   customer's loss risks being treated as selling insurance in New York; no opinion or case was
+   found either way. A discovery tool that moves no money is the low-risk design. This needs a
    lawyer before any product framing.
 6. **Locked collateral is not a reason against the daily contracts and is a reason for caution on
    the season-long ones** ([doc 35](35_cost_of_capital.md)).

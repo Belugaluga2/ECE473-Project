@@ -1,6 +1,6 @@
 # R35: Kalshi's locked collateral adds about 1% to monthly rain cover
 
-**Proposal cell:** none (follow-up research for the final paper, team)  |  **Status:** DRAFT  |  **Last updated:** 2026-11-28
+**Proposal cell:** none (follow-up research for the final paper, team)  |  **Status:** DRAFT, checked 2026-11-29 ([doc 39](../analysis/39_fact_check_docs_35_37.md)): the model's numbers reproduce from the committed inputs; Kalshi's own filings and market data were read; most other outside facts were re-checked against search summaries only, because the source pages could not be opened  |  **Last updated:** 2026-11-29
 
 **Short answer.** A seller of rain cover on Kalshi has to leave cash at the exchange until the
 contract settles. For the contracts this project uses, the extra premium that justifies is small.
@@ -15,21 +15,50 @@ locks the cash for 63 to 397 days and raises the load to **3.9% to 5.5%** (6.7% 
 interest). It also grows as the payout gets rarer: cover that pays 1 month in 20 needs 7.1% for one
 month and 86.8% for 13 months at the 8% return. Kalshi pays one flat, variable rate on all cash and
 open positions and nothing extra on long-dated markets; its answer to long lock-ups is a margin
-proposal filed on 2026-09-22, not confirmed approved as of 2026-11-28. "Traditional insurers do not
+proposal filed on 2026-09-22 and not approved as of 2026-11-29 (a 90-day review is reported). "Traditional insurers do not
 tie up capital" is half right: they do not post each policy's full limit, but US property and
 casualty insurers hold about $1.29 of capital per $1 of annual premium and must earn a return on
 it. Every figure above prices only the time value of locked cash. Pay for bearing the drought risk
 itself is a separate item: modest for a diversified investor, judging by catastrophe bonds, and
 many times the lock-up load for a seller writing the cover on its own.
 
+**Update and check, 2026-11-29.** An independent pass re-checked sections A, C, D and E of the
+numbers table ([doc 39](../analysis/39_fact_check_docs_35_37.md)), and the model was re-run.
+
+- **The model reproduces.** `scripts/run_cost_of_capital.py` regenerates all four CSVs to within
+  1e-9, and every figure in section B was re-read against them.
+- **The 12% in doc 26 is reconciled.** [Doc 38](../analysis/38_capital_cost_reconciliation.md)
+  walks from this document's 0.63% to doc 26's 12.4%. The two are different quantities.
+- **Margin.** A newsletter reports that the CFTC moved the filing to a 90-day review on
+  2026-11-04, which would put a decision near 2026-12-21 (one source, search summary only).
+  Klear's rulebook v1.6, posted 2026-11-04, does not contain the margin amendments.
+- **The full-collateral rule was read in the current rulebook.** Rule 6.1(b) of rulebook v1.32,
+  posted 2026-11-20, reads "All Trader positions in Fully Collateralized Contracts are fully cash
+  collateralized".
+- **Two facts this document missed.** Klear adopted a framework for posting US Treasury
+  securities as collateral, effective 2026-11-04, but only against initial margin, so it does not
+  reach fully collateralized rain contracts today. A filing of 2026-11-10 makes every monthly rain
+  market on an "above" or "at least" strike expire early once the month-to-date total passes the
+  strike. The model's early-close row covers the Dallas legs only, so the headline loads here take
+  no credit for that and are on the high side for strikes passed in mid-month.
+- **A day-long contract class now exists.** Kalshi's point-settled rain contracts, listed from
+  2026-11-20, have windows of 25 hours or less
+  ([doc 40](../analysis/40_point_settled_rain_contracts.md)). At that lock-up the load in this
+  document is negligible. A month-long or season-long window would bring it back.
+- **Small corrections applied below:** the chief executive's quotation; the JFK trade executed on
+  27 July 2026 (86 days, not 85); the Lane Financial figures are from a note of 28 September
+  2026; Polymarket's 3.25% is the rate in a worked example; the rate rule holds with a lag.
+- **What was not confirmed.** 21 of 70 rows were confirmed on a primary source or by arithmetic,
+  23 agreed with a search summary, and 22 could not be checked. The interest-rate history, which
+  rests on archived captures, is among those not re-checked.
+
 **What this document is.** It synthesizes four working notes in
 `research_notes/Kalshi collateral cost of capital/` (linked under Sources): Kalshi's rules today,
 how insurers hold and price capital, how other fully collateralized markets price it, and a model
 run on this project's own contracts
 ([`scripts/run_cost_of_capital.py`](../../scripts/run_cost_of_capital.py)). The model's numbers are
-the project-specific answer. The other notes supply the rates and the outside evidence. Nothing
-here has had an independent fact-check pass; each number carries the researcher's own tag (read,
-snippet only, or calculation).
+the project-specific answer. The other notes supply the rates and the outside evidence. Each number carries the researcher's own tag (read, snippet only, or calculation); the
+2026-11-29 check is summarized above.
 
 **Terms used throughout.**
 - **Cover, buyer, seller.** Kalshi's monthly rain contracts ask "more than X inches?". Drought
@@ -74,11 +103,11 @@ snippet only, or calculation).
 - **Kalshi pays nothing extra on long-dated markets.** There is one rate and no maturity tiers.
   The only enhanced rate is 7% on perpetual futures, in a capped programme. Polymarket is the venue
   that pays specifically on long-dated markets. Kalshi's own response to long lock-ups is margin:
-  its chief executive said fully collateralized positions "tie up substantial capital for months or
-  years".
+  its chief executive said that fully collateralizing long-dated contracts "ties up substantial
+  capital for months or years".
 - **Margin is filed, not confirmed, and may not reach rain contracts.** Kalshi Klear asked the CFTC
   on 2026-09-22 to margin selected event contracts for institutions. No approval was found by
-  2026-11-28, the margin rates are redacted, and new products default to full collateral. If rain
+  2026-11-29 (a 90-day review from 2026-11-04 is reported), the margin rates are redacted, and new products default to full collateral. If rain
   contracts were margined at a placeholder 10% of limit, the book's monthly-roll load at an 8%
   required return would fall from 0.63% to 0.10%, and the year-ahead load from 3.85% to 0.64%.
 - **"Traditional insurers do not tie up capital" is half right.** True: no insurer posts the full
@@ -99,8 +128,8 @@ snippet only, or calculation).
     expected loss, on top of the money-market yield on their collateral, for capital and risk
     together. Read as a spread, that is close to the model's 5.5% column, where the companion
     book's monthly load is 0.28%.
-  - A seller writing the cover on its own would add the customary weather-derivative loading of
-    20% to 25% of the payout's standard deviation. That is 60% to 75% of the expected payout for
+  - A seller writing the cover on its own would add a weather-derivative loading of 20% to 25% of
+    the payout's standard deviation, which one paper describes as the practitioner convention. That is 60% to 75% of the expected payout for
     cover that pays 1 month in 10, where the lock-up load on the same one-month cover is 3.4%.
 - **Today's Kalshi prices do not contain the load.** [Doc 09](../analysis/09_payout_comparison.md)
   found NO asks at listing 2.1 cents below climatology at Dallas and Denver. The load is what a
@@ -145,13 +174,13 @@ Model CSVs are in `data/processed/`. "Model note" is
 | Enhanced rate on Kalshi | 7 on funds backing qualifying perpetual-futures positions; total payments capped at $7 million; ends by 2027-08-28 | % APY | perpetual futures only | [Kalshi Klear, Perpetual Interest Program, 2026-08-14](https://www.cftc.gov/filings/orgrules/rules08142616955.pdf) | READ |
 | Polymarket Holding Rewards rate | 3.25 on the help page (last modified 2026-06-01); 4.00 on the docs page; 4 at launch (reported 2025-09-25); 18 eligible long-dated events | % annualized | Polymarket | [help page](https://help.polymarket.com/en/articles/13364459-holding-rewards); [docs page](https://docs.polymarket.com/polymarket-learn/trading/holding-rewards); [blocmates](https://www.blocmates.com/news-posts/polymarket-introduces-4-annualized-yield-for-long-term-market-positions) | READ (two Polymarket pages disagree; see Detail 7) |
 | ForecastEx incentive coupon | benchmark minus 50 bp; 3.38 displayed | % APY | Interactive Brokers, read 2026-11-28 | [IBKR FAQ](https://www.interactivebrokers.com/support/faq/content/forecastex-forecast-contracts-offer-incentive-663032988); [IBKR product page](https://www.interactivebrokers.com/en/trading/products-event-contracts.php) | READ |
-| Full-collateral rule | "All Trader positions are fully cash collateralized" | | Rule 6.1(b), rulebook v1.18 filed July 2025 | [KalshiEX Rulebook v1.18](https://www.cftc.gov/sites/default/files/filings/orgrules/25/07/rules07012525155.pdf) | READ (2025 text; current rulebook version not retrieved) |
+| Full-collateral rule | "All Trader positions in Fully Collateralized Contracts are fully cash collateralized, and no Member can take positions in Fully Collateralized Contracts that would lead to an exposure that exceeds the funds deposited in the relevant Member Account." | | Rule 6.1(b), rulebook v1.32, posted 2026-11-20 | [KalshiEX Rulebook v1.32](https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/Kalshi%20DCM%20Rulebook%20v.1.32.docx.pdf); the v1.18 text of July 2025 read "All Trader positions are fully cash collateralized" | READ (current rulebook, opened in the 2026-11-29 check) |
 | Margin filing date | 2026-09-22 | date | Kalshi Klear, CFTC Regulation 40.5(a) | [Kalshi Klear filing, public version](https://kalshi-public-docs.s3.amazonaws.com/regulatory/notices/Klear%2040.5%28a%29%20Event%20Contract%20Margin%20-%20PUBLIC.pdf) | READ |
 | Earliest effective date of the margin rules | first business day after the 45th calendar day: 2026-11-09 | date | | filing text; date by calendar arithmetic | READ (45 days); INFERENCE (calc) for the date |
 | Margin method in the filing | one-day margin period of risk; target above the 99% confidence level; actual rates redacted | | | Kalshi Klear filing | READ |
 | Cboe objection | letter dated 2026-11-04; one day is one-fifth of the five-day standard for swaps | | | [Cboe comment letter](https://cdn.cboe.com/resources/government_relations/Cboe-Response-to-Kalshi-Klear-Event-Contract-Margin-Framework-Proposal.pdf) | READ |
-| CFTC action on the filing as of 2026-11-28 | none reported (no approval, extension or rejection found) | | | two searches on 2026-11-28, rules note section 3 | INFERENCE (rests on the absence of a report) |
-| "tie up substantial capital for months or years" | statement of 2026-09-22, reported 2026-09-23 | | Kalshi chief executive | [Deadspin](https://deadspin.com/prediction-markets/legal-news/kalshi-wants-to-give-institutional-traders-margin-options-for-long-dated-contracts/) | READ (secondary) |
+| CFTC action on the filing as of 2026-11-29 | no approval reported; status reported changed to "Approval Pending (90)" on 2026-11-04, a 90-day review ending about 2026-12-21; Klear's posted rulebook v1.6 does not contain the margin amendments | | | PredictionMarketPulse newsletter of 2026-11-09 (search summary); [Klear rulebook v1.6](https://kalshi-public-docs.s3.amazonaws.com/regulatory/rulebook/DCO%20Rulebook%201.6.docx.pdf) | UNVERIFIED (snippet, one source) for the review; READ for the rulebook |
+| "Fully collateralizing long-dated contracts ties up substantial capital for months or years" | statement of 2026-09-22, reported 2026-09-23 | | Kalshi chief executive | [Deadspin](https://deadspin.com/prediction-markets/legal-news/kalshi-wants-to-give-institutional-traders-margin-options-for-long-dated-contracts/) | READ (secondary) |
 | Collateral Return announcement | page metadata datePublished 2022-12-01, dateModified 2025-08-19; help article archived 2024-09-10 | dates | Kalshi | [Kalshi News, Collateral return](https://news.kalshi.com/p/collateral-return); [Wayback 2024-09-10](https://web.archive.org/web/20240910013404/https://help.kalshi.com/getting-started/collateral-return) | READ |
 | Date doc 05 attaches to Collateral Return | 2026-05-17 | date | | [05_kalshi_weather_markets.md](05_kalshi_weather_markets.md), section 2 | REPO DOC; conflicts with the row above (open question) |
 | Paid liquidity providers in the "Daily Rain" series | 1 | provider | Kalshi help page, 2026-11-28 | [Kalshi Help, Liquidity Provider Program](https://help.kalshi.com/en/articles/15410219-liquidity-provider-program.md) | READ |
@@ -230,7 +259,7 @@ Model CSVs are in `data/processed/`. "Model note" is
 | Quantity | Value | Units | Region / period | Source (URL + page/table) | Verification |
 |---|---|---|---|---|---|
 | US property and casualty surplus / net premiums written | 1,266 / 976.8; net writings leverage 77.3% | $ billion | United States, 2025 | [NAIC, 2025 Full Year Results](https://content.naic.org/sites/default/files/2025-annual-property-and-casualty-and-title-insurance-industries-analysis-report.pdf), pp. 1, 4, 9 | READ |
-| Surplus per $1 of annual net premium | 1.29 | $ | same | 1 / 0.773 | INFERENCE (calc) |
+| Surplus per $1 of annual net premium | 1.29 | $ | same | 1 / 0.773; dividing the two dollar figures gives 1.30 | INFERENCE (calc) |
 | Investment yield | 3.56 | % | United States, 2025 | NAIC, summary table p. 1 (the report's text says 3.7; the table is used) | READ |
 | Average underwriting margin / investment income as a share of earned premium | 1.3 (2021-2025 average) / 9.3 (2025) | % of premium | United States | arithmetic on NAIC combined ratios and investment income | INFERENCE (calc) |
 | Cost of equity, US property and casualty insurers | 6.11 (rounded 6.1) | % | January 2026, CAPM | [Damodaran, Cost of Equity and Capital](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wacc.html) | READ |
@@ -253,8 +282,8 @@ Model CSVs are in `data/processed/`. "Model note" is
 | Quantity | Value | Units | Region / period | Source (URL + page/table) | Verification |
 |---|---|---|---|---|---|
 | Catastrophe bonds, 30 October 2026 | risk spread 4.33; expected loss 2.55; collateral yield about 4.08; spread above expected loss 1.78 (rounded 1.8) | % a year | outstanding market | [Artemis on Plenum, 5 November 2026](https://www.artemis.bm/news/cat-bond-risk-spreads-fall-to-lowest-level-since-2017-as-tightening-continued-in-october-plenum/) | READ (secondary); last two values are INFERENCE (calc) |
-| Catastrophe bonds, end of Q3 2026 | yield over collateral 4.89; expected loss 2.61; difference 2.3 | % a year | outstanding market | [Lane Financial, 28 September 2026](https://www.artemis.bm/wp-content/uploads/2026/09/How-Soft-is-the-Soft-Market-9_28_2026.pdf), pp. 2-3 | READ; difference is INFERENCE (calc) |
-| Catastrophe bonds, late May 2026 | spread 5.72; expected loss 2.39; difference 3.33 (rounded 3.3) | % a year | outstanding market | [actuary.info, citing Plenum](https://actuary.info/insights/cat-bond-spread-compression-retro-pricing) | READ (secondary) |
+| Catastrophe bonds, Lane Financial note of 28 September 2026 | yield over collateral 4.89; expected loss 2.61; difference 2.3 | % a year | outstanding market | [Lane Financial, 28 September 2026](https://www.artemis.bm/wp-content/uploads/2026/09/How-Soft-is-the-Soft-Market-9_28_2026.pdf), pp. 2-3 | READ; difference is INFERENCE (calc) |
+| Catastrophe bonds, late May 2026 | spread 5.72; expected loss 2.39; difference 3.33 (rounded 3.3) | % a year | outstanding market | [actuary.info, citing Plenum](https://actuary.info/insights/cat-bond-spread-compression-retro-pricing) | READ (secondary); the 2026-11-29 check found the 5.72 spread but not the 2.39 expected loss (Plenum's 1 May reading was 2.38) |
 | Spread above expected loss at issue in the hard market | 7.16 (Q3 2023); 7.63 (Q3 2024); "7.2 to 7.6" | % a year | new issues | [Artemis Q3 2025 report](https://www.artemis.bm/wp-content/uploads/2025/09/catastrophe-bond-ils-market-report-q3-2025.pdf), pp. 14, 22 | READ |
 | Issuance multiple (spread / expected loss) | 3.71 (2024); 3.0 (2025); 2.4 (2026 to date) | multiple | property catastrophe bonds | [Artemis on AM Best, 25 September 2026](https://www.artemis.bm/news/as-cat-bond-loss-multiples-tighten-am-best-urges-investors-towards-greater-selectivity/) | READ (secondary) by one researcher, snippet for the other; values agree |
 | Fixed annual charge on limit, independent of expected loss | 1.26 (diversifying perils, pooled) to 3.78 (California earthquake); "about 1.3 to 3.8" | % of limit a year | issuance 1998-2008 | [Bodoff and Gan, Variance 6(2)](https://variancejournal.org/article/120790-an-analysis-of-the-market-price-of-cat-bonds) | READ; 1.26 is INFERENCE (calc) |
@@ -273,15 +302,15 @@ Model CSVs are in `data/processed/`. "Model note" is
 
 | Quantity | Value | Units | Region / period | Source (URL + page/table) | Verification |
 |---|---|---|---|---|---|
-| JFK flight-cancellation block trade | buyer paid 12,000 for 3 million of cover: 3 million contracts at $0.004 (0.4 cents); announced 28 July 2026 for 21 October 2026 | $ | Kalshi, 2026 | [NEXTPredict press release](https://nextpredict.io/market-news/industry/nextpredict-executes-first-ever-conference-hedge-through-kalshi/); [CryptoBriefing](https://cryptobriefing.com/nextpredict-hedges-conference-flight-cancellations-kalshi/) | READ (party's own disclosure and press) |
-| Seller's cash in that trade | 2,988,000 if fully cash-funded | $ | 85 days | 3,000,000 x $0.996; press says the seller "put up" $3 million ([Gaming America](https://gamingamerica.com/news/1091577/flight-cancellation-markets-kalshi-institutional-hedge-publicity-stunt)) | INFERENCE (calc); full cash collateral is not confirmed |
-| Seller's return from the premium alone | 0.40 for the period; about 1.7 a year | % | 85 days | sibling note, Key Question 5 | INFERENCE (calc) |
-| Lock-up load the formula gives for that trade at an 8% required return | about 1.0 cent per $1 of cover; 1.8 cents with no interest | cents | p near zero, 85 days | this document | INFERENCE (calc) |
-| Coaching-bonus hedge | buyer paid 662,050 across five contracts for a 3 million payout; counterparties posted 2,337,950; premium 22.1% of the limit | $ | Kalshi, August 2026, one college football season | [Insurance Business, 7 September 2026](https://www.insurancebusinessmag.com/us/news/breaking-news/prediction-markets-are-becoming-a-cheaper-reinsurance-alternative-for-sports-bonus-risk-588946.aspx) | READ (secondary); 22.1% is INFERENCE (calc) |
+| JFK flight-cancellation block trade | buyer paid 12,000 for 3 million of cover: 3 million contracts at $0.004 (0.4 cents); executed 27 July 2026 (Kalshi's block-trade record), announced 28 July, for 21 October 2026 | $ | Kalshi, 2026 | [NEXTPredict press release](https://nextpredict.io/market-news/industry/nextpredict-executes-first-ever-conference-hedge-through-kalshi/); [CryptoBriefing](https://cryptobriefing.com/nextpredict-hedges-conference-flight-cancellations-kalshi/) | READ (party's own disclosure and press) |
+| Seller's cash in that trade | 2,988,000 if fully cash-funded | $ | 86 days from execution | 3,000,000 x $0.996; press says the seller "put up" $3 million ([Gaming America](https://gamingamerica.com/news/1091577/flight-cancellation-markets-kalshi-institutional-hedge-publicity-stunt)) | INFERENCE (calc); full cash collateral is not confirmed |
+| Seller's return from the premium alone | 0.40 for the period; about 1.7 a year | % | 86 days | sibling note, Key Question 5 | INFERENCE (calc) |
+| Lock-up load the formula gives for that trade at an 8% required return | about 1.0 cent per $1 of cover; 1.8 cents with no interest | cents | p near zero, 85 to 86 days | this document | INFERENCE (calc) |
+| Coaching-bonus hedge | buyer paid 662,050 across five contracts for a payout of up to 3 million across five nested milestones (five block trades on 2026-08-13 in Kalshi's block-trade record); counterparties posted 2,337,950; premium 22.1% of the limit | $ | Kalshi, August 2026, one college football season | [Insurance Business, 7 September 2026](https://www.insurancebusinessmag.com/us/news/breaking-news/prediction-markets-are-becoming-a-cheaper-reinsurance-alternative-for-sports-bonus-risk-588946.aspx) | READ (secondary); 22.1% is INFERENCE (calc) |
 | Seller collateral per $1 of premium | 249 (JFK trade); 3.53 (coaching-bonus hedge); 1.63 (companion book) | $ | | 2,988,000 / 12,000; 2,337,950 / 662,050; model output E1 | INFERENCE (calc); the JFK figure assumes full cash collateral |
 | Season-long rain-day count contracts | period 1 December 2026 to 1 June 2027; opened 2026-11-26; class certified 2026-11-12; 33 cities each | | Kalshi, New York and other cities | [Kalshi PRECIPDAYSSCALAR certification](https://assets.kalshi.com/regulatory/product-certifications/PRECIPDAYSSCALAR.pdf); [Kalshi API](https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXPRECIPDAYSWEEKDAYS), pulled 2026-11-28 | READ |
 | New York weekday contract payout | $0 at 17 days rising to $1 at 29 days | | New York | Kalshi API, same pull | READ |
-| Books on the New York rain-day contracts | no bids; 1 contract offered at 0.99 | | 2026-11-28 | Kalshi API, same pull | READ |
+| Books on the New York rain-day contracts | no bids; 1 contract offered at 0.99; no volume | | 2026-11-28, and unchanged when re-pulled at 15:00 UTC on 2026-11-29 | Kalshi API; `data/processed/kalshi_weather_tracker.csv` | READ |
 | Lock-up for a seller who trades at listing | 187, about six months | days | 2026-11-26 to 2027-06-01 | this document, date count | INFERENCE (calc) |
 
 ## Detail
@@ -372,7 +401,8 @@ under 2%. On a thin rain market the last trade can also be stale in either direc
 **The rate is a business decision that has tracked the Fed.** It launched on 2024-10-10 at 4.05%,
 has changed at least seven times, and has ranged from 3.25% to 4.05%. It stood at 3.25% from
 December 2025 to September 2026 and has shown 3.50% since October 2026. Since August 2025 it has
-sat 50 bp below the upper bound of the Fed funds target range, which has been 3.75% to 4.00% since
+tracked 50 bp below the upper bound of the Fed funds target range, with a lag of days to weeks
+after a Fed move, which has been 3.75% to 4.00% since
 2026-09-17; that rule is the researcher's inference from archive captures, not a published policy.
 The rulebook says only that the clearinghouse "may pay interest" at a floating rate it determines.
 On the companion book, moving Kalshi's rate to either end of its range changes the 8% monthly load
@@ -394,15 +424,16 @@ maturity tiers. The only enhanced rate is 7% on funds backing qualifying perpetu
 positions, a programme capped at $7 million of total payments that ends by 2027-08-28
 ([Kalshi Klear filing](https://www.cftc.gov/filings/orgrules/rules08142616955.pdf)). The venue
 that pays specifically on long-dated markets is Polymarket, whose Holding Rewards cover 18
-hand-picked long-dated events at 3.25% on its help page (4% at launch in September 2025)
+hand-picked long-dated events; its docs page states 4.00% and the worked example on its help page
+uses 3.25% (4% at launch in September 2025)
 ([Polymarket Help](https://help.polymarket.com/en/articles/13364459-holding-rewards)). Interactive
 Brokers' ForecastEx pays a coupon on closing position value at its benchmark minus 50 bp, 3.38% as
 displayed. A one-month rain contract gains nothing from any long-dated programme: on Kalshi it
 earns the general rate, and on Polymarket it would not be an eligible market.
 
 **Kalshi's answer to long lock-ups is margin, and it is still pending.** On 2026-09-22 Kalshi's
-chief executive said fully collateralized positions "tie up substantial capital for months or
-years" and that margin was the feature institutions asked for most
+chief executive said that fully collateralizing long-dated contracts "ties up substantial capital
+for months or years" and that margin was the feature institutions asked for most
 ([Deadspin](https://deadspin.com/prediction-markets/legal-news/kalshi-wants-to-give-institutional-traders-margin-options-for-long-dated-contracts/)).
 The same day Kalshi Klear asked the CFTC to approve risk-based margin on selected event contracts
 ([filing](https://kalshi-public-docs.s3.amazonaws.com/regulatory/notices/Klear%2040.5%28a%29%20Event%20Contract%20Margin%20-%20PUBLIC.pdf)).
@@ -412,9 +443,14 @@ actual margin rates are redacted. New products default to full collateral, and m
 to full collateral as a contract nears resolution. The researcher's inference is that a one-month
 rain contract is a poor candidate, because that ramp covers a large part of its life. Cboe
 objected on 2026-11-04 that one day is one-fifth of the five-day standard for swaps. By calendar
-arithmetic the rules could not take effect before 2026-11-09, and two searches on 2026-11-28 found
-no report of approval, extension or rejection. As far as public sources show, every Kalshi event
-contract is still fully cash collateralized.
+arithmetic the rules could not take effect before 2026-11-09. A newsletter reports that the
+filing's status changed to "Approval Pending (90)" on 2026-11-04, a 90-day review that would end
+about 2026-12-21 (one source, search summary only). Klear's rulebook v1.6, posted 2026-11-04, does
+not contain the margin amendments, and Rule 6.1(b) of the exchange's rulebook v1.32, posted
+2026-11-20, still requires full cash collateral. Klear did adopt a framework for posting US
+Treasury securities as collateral, effective 2026-11-04, with a 0.5% haircut on bills and coupons
+credited to the member; it applies only against initial margin, so it does not reach fully
+collateralized contracts.
 
 **No credit across cities or months, and none from market-maker status.** Kalshi's Collateral
 Return hands back cash only inside one event, when positions on the same ladder cannot both lose. A
@@ -473,7 +509,7 @@ monthly lock-up.
 | Whether the account earns Kalshi's interest | About 0.5 points of premium on a monthly roll and about 3 points at sign-up. |
 | Whether margin is approved for rain contracts | Hypothetical. At 10 / 25 / 50% of limit the book's monthly capital-time falls from 7,204 dollar-years to 1,161 / 2,873 / 5,557, and the sign-up figure from 45,896 to 7,253 / 18,064 / 35,112. At 10% the 8% load falls from 0.63% to 0.10% rolling and from 3.85% to 0.64% at sign-up. |
 | Netting on one ladder | Helps only a seller of both tails, who posts 0.38 to 0.45 of the gross collateral. |
-| Early close | On the older ladders (Dallas, Denver, Chicago) a market closes once its strike is passed, which cuts the Dallas legs' load to 0.45 / 0.49 / 0.52 of the month-end figure at 8 / 10 / 15% (0.56 with no interest). It does nothing for a year-ahead sale. |
+| Early close | A market closes once its strike is passed, which cuts the Dallas legs' load to 0.45 / 0.49 / 0.52 of the month-end figure at 8 / 10 / 15% (0.56 with no interest). The model applies this to the older ladders only (Dallas, Denver, Chicago); a filing of 2026-11-10 extends early expiry to every monthly rain market, so the other stations' legs would be cut too. It does nothing for a year-ahead sale. |
 
 **The generic grid, at an 8% required return.** Load as a percent of the fair premium with Kalshi's
 interest, then with none in brackets:
@@ -592,8 +628,8 @@ default.
 **What fully collateralized investors earn above expected loss.** Catastrophe bonds are the
 closest analog: investors post the full limit, the collateral earns a money-market yield, and a
 separate spread pays for expected loss, capital and risk. That spread exceeded expected loss by
-1.78% a year on 30 October 2026, 2.3% at the end of the third quarter of 2026 and 3.33% in late May
-2026, so 1.8% to 3.3% across readings from May to October 2026, and by 7.2% to 7.6% at issue in
+1.78% a year on 30 October 2026, 2.3% in a Lane Financial note of 28 September 2026 and 3.33% in late
+May 2026, so 1.8% to 3.3% across readings from May to October 2026, and by 7.2% to 7.6% at issue in
 the hard market of 2023-2024
 ([Artemis on Plenum](https://www.artemis.bm/news/cat-bond-risk-spreads-fall-to-lowest-level-since-2017-as-tightening-continued-in-october-plenum/);
 [Lane Financial](https://www.artemis.bm/wp-content/uploads/2026/09/How-Soft-is-the-Soft-Market-9_28_2026.pdf);
@@ -662,10 +698,10 @@ A separate report covers outdoor-business weather cover in full. Three of its ex
 mechanism.
 
 **The JFK flight-cancellation trade.** A conference organiser paid $12,000 for $3 million of cover
-(3 million contracts at 0.4 cents), announced on 28 July 2026 for 21 October 2026, with a market
-maker on the other side
+(3 million contracts at 0.4 cents), executed on 27 July 2026 and announced the next day for 21
+October 2026, with a market maker on the other side
 ([NEXTPredict press release](https://nextpredict.io/market-news/industry/nextpredict-executes-first-ever-conference-hedge-through-kalshi/)).
-If the seller's side was fully cash-funded it locked $2,988,000 for 85 days. The premium alone is a
+If the seller's side was fully cash-funded it locked $2,988,000 for 86 days. The premium alone is a
 0.40% return for the period, about 1.7% a year, before any expected loss. Run through this
 document's formula with a probability near zero, an 8% required return and Kalshi's interest, the
 lock-up load alone is about 1.0 cent per $1 of cover (1.8 cents with no interest), against the 0.4
@@ -683,10 +719,10 @@ term of the formula, and it is why a few months of lock-up weigh so differently 
 For a payout about as likely as the coaching bonus, the grid's 6-month column brackets the load at
 an 8% required return: 5.1% of the fair premium at p = 0.30 and 19.6% at p = 0.10.
 
-**Kalshi's season-long rain-day contracts.** A contract class certified on 2026-11-12 counts days
+**Kalshi's season-long rain-day contracts.** A contract class certified on 2026-11-12, and amended on 2026-11-25, counts days
 with rain in set hours over a whole season. The New York weekday contract, opened 2026-11-26, runs
 from 1 December 2026 to 1 June 2027 and pays from $0 at 17 days to $1 at 29 days; the class is
-listed in 33 cities. Its book was empty when sampled (no bids, 1 contract offered at 0.99). A
+listed in 33 cities. Its book was empty when sampled on 2026-11-28 and again on 2026-11-29 (no bids, 1 contract offered at 0.99, no trades). A
 seller who trades at listing is locked 187 days, about six months. The formula needs only the
 expected payout per $1 of limit, so it applies to a sloped payout as well (this document's
 inference; the model did not run these contracts). On the grid's 6-month column at an 8% required
@@ -705,7 +741,7 @@ month (doc 05), while this class is listed six months ahead.
 | The 15% required return | The model note calls it a trading firm. The analog note could not confirm a 15% bank hurdle, and its 15% to 25% figure is for retail-style traders on a market with no interest. | Shown as an assumption. |
 | The risk-free rate | The model uses 4.05% (the project's constant for the 3-month T-bill). The insurer note reads the 3-month Treasury at 4.35% on 2026-11-27 and 3.87% on average in 2026. | 4.05%. It enters only the insurer comparison and the buyer's prepayment. The seller's load depends on the required return minus Kalshi's rate. |
 | Catastrophe-bond pay above expected loss | The analog note's 2025-2026 range is 2.3% to 3.3% a year. The insurer note has a later reading of 1.78% (30 October 2026). | 1.8% to 3.3%, covering both. They are different dates and index providers. |
-| Polymarket's rate | The rules note read 3.25% on the help page (modified 2026-06-01). The analog note quotes 4.00% from the docs page. | 3.25%, the dated page. Both pages were read, and they disagree. |
+| Polymarket's rate | The rules note read 3.25% on the help page (modified 2026-06-01). The analog note quotes 4.00% from the docs page. | Both are reported. The docs page states 4.00%; the help page's 3.25% is the rate in a worked example. |
 | Verification of shared sources | AM Best's multiples are a snippet in the insurer note and read in the analog note. The 20% to 25% loading paper is read in the insurer note and a snippet in the analog note. | Carried as read by one researcher; the values agree. |
 | How far ahead Kalshi lists | The model note and doc 05 say only the current and next month are listed. The sibling note found contracts opened 2026-11-26 that run to 1 June 2027. | Both hold. The first is about monthly rain ladders; the second is a new contract class. |
 | When Collateral Return began | Doc 05 dates it 2026-05-17. The rules note finds Kalshi's announcement dated 2022-12-01. | Not resolved; see open questions. |
@@ -777,7 +813,7 @@ month (doc 05), while this class is listed six months ahead.
 - **Does an institutional seller earn Kalshi's interest?** No public document says. Market-maker
   agreements are confidential. Both cases are shown throughout.
 - **Margin.** CFTC action on the 2026-09-22 filing could not be confirmed from the CFTC's own
-  record; "pending" rests on finding no report. The margin rates and eligibility criteria are
+  record; the reported 90-day review rests on one newsletter seen as a search summary. The margin rates and eligibility criteria are
   redacted, so whether a monthly rain contract would qualify, and at what rate, is unknown. The
   10 / 25 / 50% rows are placeholders.
 - **The required return itself.** Which rate a real seller of rain cover applies is not settled.
@@ -792,10 +828,12 @@ month (doc 05), while this class is listed six months ahead.
 - **Snippet-only facts.** The UK 4% cost-of-capital rate, the Solvency II 99.5% standard and the
   0.5% extension spread come from search summaries and were not opened. The Solvency II risk-margin
   formula in the insurer note is from the researcher's memory and is not used here.
-- **Kalshi's current rulebook.** The full-collateral rule is quoted from 2025 filings, corroborated
-  by the September and November 2026 documents. The current rulebook version was not retrieved.
-- **The JFK trade.** Whether the seller posted full cash for the life of the trade, and how the
-  market settled, were not found.
+- **Does a clearing member earn interest?** The perpetual-futures filing says its 7% is paid "in
+  lieu of any lesser interest payment that would otherwise be made by the Clearing House" to
+  clearing members. That is mild public evidence that non-retail members receive a base rate. It
+  does not settle market-maker accounts.
+- **The JFK trade.** Whether the seller posted full cash for the life of the trade was not found.
+  Search summaries on 2026-11-29 report that the contract resolved No.
 - **The season-long contracts.** They were not run through the model; the 6-month grid column is an
   illustration.
 - **Quoting convention.** The formula reads rates as simple annual rates. The model note reports

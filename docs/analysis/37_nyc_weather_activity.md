@@ -1,6 +1,6 @@
 # 37: A New York rain day costs restaurant proxies 4% to 5%, and Kalshi's listed daily contracts would offset little of it
 
-**Proposal cell:** none (follow-up research for the final paper, team)  |  **Status:** DRAFT, first data pass. Every number comes from `scripts/run_nyc_weather_activity.py`. A second reviewer reran the script on 2026-11-28, found and fixed one error in it (see "Reviewer checks"), reran it, and traced each number below to a CSV or to the script's printed output. Not fact-checked line by line by an independent pass.  |  **Last updated:** 2026-11-28
+**Proposal cell:** none (follow-up research for the final paper, team)  |  **Status:** DRAFT, first data pass. Every number comes from `scripts/run_nyc_weather_activity.py`. A second reviewer reran the script on 2026-11-28, found and fixed one error in it (see "Reviewer checks"), reran it, and traced each number below to a CSV or to the script's printed output. An independent pass on 2026-11-29 compared about 2,000 numbers with the committed CSVs (no mismatch), recomputed the open series with its own code, and reviewed the method; its findings are in "Independent check" below and in [doc 39](39_fact_check_docs_35_37.md).  |  **Last updated:** 2026-11-29
 
 Code: [`scripts/run_nyc_weather_activity.py`](../../scripts/run_nyc_weather_activity.py) (downloads, daily panel, regressions, hedge test, figures; prints its tables). It has no tests.
 Data written: `data/processed/nyc_effects.csv`, `nyc_hedge_daily.csv`, `nyc_hedge_monthly.csv`, `nyc_payout_alignment.csv`, `nyc_rain_timing.csv`, `nyc_kalshi_contracts.csv`, `nyc_robustness.csv`, `nyc_checks.csv`, `nyc_data_inventory.csv`, `nyc_daily_weather_activity_panel.csv`. Figures: `docs/figures/nyc_rain_effect_by_series.png`, `docs/figures/nyc_hedge_effectiveness.png`.
@@ -34,16 +34,90 @@ Four results show where cover could work, and each rests on thin evidence. Amoun
 - **In the one dollar series, rain is not distinguishable from zero.** Card spending on food and accommodation: -1.0% [-3.1, +1.0] on a rain day and -2.1% [-5.4, +1.2] at 0.5 inch or more. Retail excluding grocery: -0.3% [-2.4, +1.8]. The intervals rule out a rain-day loss much above 3% in that aggregate. The aggregate counts spending by where the cardholder lives, so it mixes dining in with delivery and online spending, and all of it is pandemic-era.
 - **Amount matters more than occurrence.** OpenTable covers by the day's rain: 0.01 to 0.09 inch -0.8% [-2.8, +1.3], not distinguishable from zero; 0.10 to 0.49 inch -4.5% [-6.0, -3.1]; 0.50 inch or more -8.7% [-11.6, -5.8]; 1 inch or more -13.5% [-18.0, -9.0] (27 days). The listed contract pays the same $1 on all of these.
 - **Rain during business hours is what counts.** A rain day with any rain between 11:00 and 22:00 changed covers by -6.6% [-8.2, -5.0] (159 days). A rain day whose rain all fell outside those hours changed them by +0.1% [-1.8, +2.1] (73 days), not distinguishable from zero. Google mobility, evening subway entries and Brooklyn Bridge walkers show the same split. In the hourly record from 2013, the listed contract would have paid on 1,749 days, and on 35% of them no measurable rain fell between 11:00 and 22:00.
-- **When only outdoor seating was legal the rain effect was about three to four times larger, on very little data.** While indoor dining was banned in the city (110 usable days, 36 rain days, all in the pandemic): -13.3% [-24.0, -2.6] on a rain day; -20.4% [-28.2, -12.7] in the summer 2020 spell (29 rain days); -36.3% [-47.9, -24.6] at 0.5 inch or more in that spell (10 days). Over the next three days covers then gained +24.8% [+11.4, +38.2] (34 rain days), and the four-day net is +6.8% [-13.2, +26.9], not distinguishable from zero. On this few days the data cannot tell a lost day from a postponed one.
+- **When only outdoor seating was legal the rain effect was several times larger, on very little data.** While indoor dining was banned in the city (110 usable days, 36 rain days, all in the pandemic): -13.3% [-24.0, -2.6] on a rain day; -20.4% [-28.2, -12.7] in the summer 2020 spell (29 rain days); -36.3% [-47.9, -24.6] at 0.5 inch or more in that spell (10 days). Over the next three days covers then gained +24.8% [+11.4, +38.2] (34 rain days), and the four-day net is +6.8% [-13.2, +26.9], not distinguishable from zero. On this few days the data cannot tell a lost day from a postponed one.
 - **Reserved covers hardly react.** OpenTable from 2024 counts online reservations only: -1.2% [-3.3, +1.0] on a rain day, not distinguishable from zero. Set beside the all-channels figure, this suggests the weather-sensitive trade is walk-in. That is an inference from a change in OpenTable's method between two periods, not a controlled comparison.
 - **Snow and cold are the large days.** OpenTable covers: -13.8% [-21.8, -5.9] on a snow day (11 days) and -7.1% [-12.7, -1.4] on a day with a high of 32F or below (14 days). Most of those days fall in January and February 2022. Series with more winters agree in sign: evening subway entries -10.0% [-15.8, -4.3] on 37 snow days. Snow also shows in the dollar series: card spending on food and accommodation -6.8% [-13.5, -0.1] (16 snow days).
 - **Whether lost activity comes back is not settled.** OpenTable covers over the next three days: +0.9% [-2.0, +3.8], not distinguishable from zero. Net over four days: -3.5% [-7.3, +0.3], also not distinguishable from zero, so neither full recovery nor none can be rejected. In April to October alone the net is -4.9% [-8.8, -1.0].
-- **The listed daily rain contract is a weak hedge of covers, before price, fees and liquidity.** HE 6.3% [3.9, 9.4] on all days, 9.7% [5.9, 13.4] in April to October and 9.6% [2.3, 14.7] on weekends, leaving one year out of three calendar years. All weather terms together predict only 10.7% of the series out of sample, and the rain contract captures 23.7% [16.5, 32.3] of that part (36.7% [27.5, 46.2] in April to October). Against online-reservation covers the HE is -0.3% [-1.5, 1.2], not distinguishable from zero, leaving one quarter out of six.
+- **The listed daily rain contract is a weak hedge of covers, before price, fees and liquidity.** HE 6.3% [3.9, 9.4] on all days, 9.7% [5.9, 13.4] in April to October and 9.6% [2.3, 14.7] on weekends, leaving one year out of three calendar years. All weather terms together predict only 10.7% of the series out of sample. Against online-reservation covers the HE is -0.3% [-1.5, 1.2], not distinguishable from zero, leaving one quarter out of six.
 - **The listed daily high ladder hedges none of the restaurant proxies, before price, fees and liquidity.** OpenTable all channels: HE -1.5% [-3.6, 0.6] on 284 days of 2023, leaving one quarter out, not distinguishable from zero. Evening subway entries: 1.9% [0.1, 3.7] on four years. The ladder's centre correlates 0.984 with the high that then occurs, so the ladder pays on forecast error, not on hot or cold days.
-- **A contract that pays by rain amount would track the weather-driven part of covers much better, and Kalshi lists none for a day.** A hypothetical contract paying by amount bin: HE 7.1% [3.4, 12.1], and 69.4% [62.5, 75.3] of the weather-driven part against 23.7% [16.5, 32.3] for the listed yes/no contract. Same idealized terms: before price, fees and liquidity.
+- **A contract that pays by rain amount is not detectably better on covers.** A hypothetical contract paying by amount bin: HE 7.1% [3.4, 12.1] against 6.3% [3.9, 9.4] for the listed yes/no contract, on the same idealized terms. An earlier headline here, that it tracks 69.4% of the "weather-driven part" against 23.7%, is withdrawn: that score favours the amount contract by construction (see "Independent check"). Kalshi's whole-day markets have no amount strike; its point-settled class listed from 2026-11-20 does ([doc 40](40_point_settled_rain_contracts.md)).
 - **Over a month the weather-driven swing in covers is small.** Summed to calendar months, the daily rain contract removed none of the month-to-month deviation of covers (HE 0.5% on 26 months; no interval was computed). The daily model applied to every month of weather since 1991 puts the weather-driven swing at 0.99% of a month's covers (one standard deviation) and 0.77% in April to October.
 - **A rough cost line, which is an estimate and not part of the hedge test.** Payout frequency plus the taker fee plus half the spread comes to $1.07 to $1.17 paid per $1 of expected payout, and $1.66 to $1.81 per $1 of payout that lands on a day when covers were below baseline.
 - **Reading.** For the average reservation restaurant a rain day is about 5% of covers (-4.7% [-6.1, -3.3]), and the listed rain contract would remove 6% to 10% of day-to-day variance before any cost (6.3% [3.9, 9.4] over the year, 9.7% [5.9, 13.4] in April to October). That is too little to carry a product. The exposure looks real where trade is outdoor or walk-in, in heavy rain, during business hours, and on snow days. The listed contracts are the wrong shape for it: a yes/no at any amount, a whole-day window, and a temperature ladder that follows the forecast. None of this is measured on sales.
+
+## Independent check (2026-11-29)
+
+A separate pass checked this document without using the team's script. Its full report and code
+are in `docs/research/factcheck_notes/` and `scripts/experiments/nyc_factcheck/`.
+
+**What was confirmed.**
+- **Every number matches the committed CSVs.** About 2,000 numbers in this document and in doc
+  36's sections C and D were compared with `data/processed/nyc_*.csv`: 418 table cells and 184
+  value-and-interval triples by script, the rest by hand. None disagreed.
+- **The script does what the Method section says.** Rewritten from the Method text alone, the
+  estimator reproduced the committed effects, intervals, day counts and HE to every printed digit
+  for the five series in the committed panel (citywide subway, evening subway, ferry, bridge
+  bikes, Brooklyn Bridge walkers).
+- **The rain effect does not depend on the baseline device.** With day-of-week and month-by-year
+  fixed effects and no local baseline, all ten point estimates checked fall inside this
+  document's intervals. Weekday and weekend effects are both negative in every series.
+- **OpenTable, card spending and Google mobility could not be recomputed.** They are not in the
+  committed panel and `data/raw/nyc/` is empty. Their numbers match the CSVs, and all 32 OpenTable
+  day counts tried were reproduced from the calendar rules and the panel's weather.
+
+**What is safe to quote, and how.**
+
+| Result | Verdict |
+|---|---|
+| Rain day -4.7% [-6.1, -3.3]; light rain -0.8%; 0.5 inch or more -8.7%; 1 inch or more -13.5%; card spending -1.0% [-3.1, +1.0]; the timing counts (4,981 days, 35%, 55%); daily high ladder HE -1.5% [-3.6, 0.6] | Safe as written, as results on covers or card spending and not on sales |
+| Daily rain contract HE 6.3% [3.9, 9.4] and 9.7% in April to October | Quote with the caveat that the test is idealised (item 3) and that the figure is 4.5% or 6.9% with a six-week or three-week baseline |
+| Rain 11:00-22:00 -6.6% against +0.1% outside those hours | Quote with the caveat in item 5 |
+| Snow day -13.8% | Quote as 11 days, seven of them in one winter |
+| Outdoor-only summer 2020 -20.4% | Quote the sign and rough size only (item 2) |
+| 69.4% against 23.7% of the "weather-driven part"; the 23.7% and 36.7% shares; "three to four times larger"; the outdoor-only all-days -13.3% as an established effect | Do not quote |
+
+**Method problems, most serious first.**
+
+1. **The "share of the weather-driven part" favours the amount contract by construction.** The
+   target is the out-of-sample prediction of a 16-term weather model, and the amount contract is 9
+   of those 16 terms fitted on the same folds. On simulated covers with a true effect of -4.7% on
+   any wet day and no extra effect of amount, the score was 0.84 for the amount contract and 0.39
+   for the yes/no contract. With no weather effect at all it was 0.71, which is the level this
+   document reported for covers. The comparison is withdrawn above.
+2. **The outdoor-only result cannot carry a number.** It uses 28 Newey-West lags on 80
+   observations; with small-sample critical values the summer interval is roughly [-32, -8] and
+   the all-days -13.3% is no longer distinguishable from zero. A third of the candidate rain days
+   fall in the first four weeks of reopening, where the baseline is one-sided and the series was
+   rising. Two of the heavy-rain days were tropical storms. The script also drops any day at -97%
+   or below as a closure, which may have removed the worst days.
+3. **The hedge test uses days a business could not have seen.** The baseline and the "fair
+   premium" both use the four weeks after each day. On the open series, measuring each day
+   against the previous four weeks only lowers HE by roughly 30% to 40% (evening subway 0.051 to
+   0.035; ferry 0.188 to 0.110). The hedge ratio itself is fitted out of sample.
+4. **Intervals on fitted contracts are too narrow.** The bootstrap holds the hedge fixed. That is
+   harmless for the one-parameter yes/no contract and understates uncertainty for the 9-level and
+   16-term fits in block E3. This was already disclosed.
+5. **The timing split is partly an amount split.** 52% of the rain days with dry service hours
+   had under 0.1 inch, against 20% of the others. Amount alone predicts about -3.6% against
+   -5.1%, so timing still matters, but "no effect outside business hours" overstates it: evening
+   subway entries at 0.10 to 0.49 inch outside those hours were -1.9% [-3.3, -0.5].
+6. **No adjustment for multiple comparisons.** `nyc_effects.csv` holds 1,639 estimates. The
+   covers headlines (|t| from 5.9 to 8.1) survive any correction. Several secondary results would
+   not: card spending on a snow day, covers on a freezing day, online covers on a snow day, and
+   the outdoor-only all-days and heat effects.
+7. **The snow day rests on 11 days**, two of them storms of 5.8 and 7.3 inches.
+8. **A rain-inclusive baseline.** Effects are a percent of a normal day that includes its usual
+   share of rain days. Against a dry day the large-effect series (ferry, bikes, bridge walkers)
+   are about 10% smaller; for covers the difference is about 0.1 point.
+9. **Leave-one-year-out with three folds is cross-validation, not a forward test.** Already
+   disclosed.
+
+**Wording corrected in this document on 2026-11-29:** snow is larger than ordinary rain, not the
+largest term, in three series; snow is the only same-day rain or snow term visible in card
+spending; the listed contract misses 1 of 1,130 days with rain in business hours, not none; the
+count in block B6 is the smallest of four day counts, not rain days with three following days in
+the sample; the title's "restaurant proxies" means the three series at -4.2% to -4.7%, and online
+covers and card spending on food show no detectable effect.
 
 ## Numbers table
 
@@ -152,7 +226,7 @@ April to October (sample `apr_oct`). OpenTable all channels: -7.4 [-9.2, -5.7] (
 | Subway ridership, citywide | -10.2 [-15.8, -4.6] (36) | -4.1 [-7.0, -1.1] (51) |
 | East River bridge bike counts | -47.1 [-54.5, -39.7] (112) | -46.4 [-54.7, -38.2] (144) |
 
-**B6. Does activity come back?** Source: `nyc_effects.csv`, model `lags`, sample `all` unless the row says April to October (`apr_oct`). Terms: `rain_day` (same day), `rain_day lags 1-3` (sum of the next three days), `rain_day net over 4 days`, `rain_day_lead1` (the day before the rain, a placebo that should be near zero). CONFIRMED (computed). The count in the first column is the rain days that have all three following days in the sample (`n_term_days` of the two summed terms).
+**B6. Does activity come back?** Source: `nyc_effects.csv`, model `lags`, sample `all` unless the row says April to October (`apr_oct`). Terms: `rain_day` (same day), `rain_day lags 1-3` (sum of the next three days), `rain_day net over 4 days`, `rain_day_lead1` (the day before the rain, a placebo that should be near zero). CONFIRMED (computed). The count in the first column is the smallest of four day counts (sample days falling 0, 1, 2 or 3 days after a rain day) (`n_term_days` of the two summed terms).
 
 | Series (rain days) | Same day | Next three days, summed | Net over four days | Day before (placebo) |
 |---|---|---|---|---|
@@ -420,13 +494,13 @@ Covers fell on rain days when the rain came between 11:00 and 22:00, and did not
 
 The contract does not know the hour. In the hourly record from 2013 (block C) the listed rule would have paid on 1,749 of 4,981 days, 35%. On 35% of those payout days no measurable rain fell between 11:00 and 22:00, on 55% none fell between 17:00 and 22:00, and on 63% under 1 mm fell between 18:00 and 01:00. Only 49% of the rain on payout days fell between 11:00 and 22:00, and the average payout day had 2.4 wet hours out of those 11. Under the rule in force before 2026-07-15, when a trace also paid, the 18:00 to 01:00 share is 70% over the year and 68% for May to September, which is close to the 69% reported by the study in doc 10 for that window and rule.
 
-The error runs one way. Any rain in business hours makes the day a payout day, so the listed contract misses none of them. A higher daily threshold trades one error for the other: a contract paying at 0.25 inch or more would still pay on days with dry business hours 18% of the time and would miss 45% of the days with rain in business hours.
+The error runs one way. Any rain in business hours makes the day a payout day, so the listed contract misses almost none of them (1 day of 1,130). A higher daily threshold trades one error for the other: a contract paying at 0.25 inch or more would still pay on days with dry business hours 18% of the time and would miss 45% of the days with rain in business hours.
 
 ### 4. Outdoor-only periods
 
 Indoor dining was banned in New York City from 2020-06-22 to 2020-09-29 and from 2020-12-14 to 2021-02-11, so OpenTable's covers in those spells were seated outdoors. These are the only public data on outdoor seating. They give 110 usable days: 80 in the summer spell and 30 in the winter spell, with 29 and 7 rain days.
 
-The rain effect is about three to four times the size of the same estimate for all channels in 2021 to 2023 (blocks B1, B2 and I):
+The point estimates are 2.8 to 4.2 times the same estimate for all channels in 2021 to 2023 (blocks B1, B2 and I). The ratio should not be quoted: the samples are different years, and the intervals below are too narrow for 29 days (see "Independent check"):
 
 - All days: -13.3% [-24.0, -2.6] against -4.7% [-6.1, -3.3].
 - April to October: -20.4% [-28.2, -12.7] against -5.6% [-7.2, -3.9].
@@ -442,11 +516,11 @@ This is the strongest sign in the data that outdoor trade is exposed, and it is 
 
 ### 5. Snow and cold
 
-Snow days are the largest effects in every series (block B5). Covers were -13.8% [-21.8, -5.9] on a snow day and Google mobility visits -21.7% [-25.5, -17.8]. The longer series agree at a smaller size: evening subway entries -10.0% [-15.8, -4.3] on 37 snow days and citywide subway ridership -10.2% [-15.8, -4.6] on 36. Online-reservation covers were -8.0% [-14.5, -1.5], on 9 snow days.
+Snow days are larger than ordinary rain days in every series that has a snow estimate (block B5). In three series the heaviest rain bin is larger still (Brooklyn Bridge walkers, ferry and evening subway). Covers were -13.8% [-21.8, -5.9] on a snow day and Google mobility visits -21.7% [-25.5, -17.8]. The longer series agree at a smaller size: evening subway entries -10.0% [-15.8, -4.3] on 37 snow days and citywide subway ridership -10.2% [-15.8, -4.6] on 36. Online-reservation covers were -8.0% [-14.5, -1.5], on 9 snow days.
 
 A day with a high of 32F or below changed covers by a further -7.1% [-12.7, -1.4] in November to March, with the rain and snow terms in the model, and a day with a high below 32F was -9.5% [-14.7, -4.2] against a day in the 40s. Online-reservation covers were -5.9% [-10.4, -1.4] on freezing days, on 8 days, and evening subway entries -5.5% [-9.4, -1.6].
 
-Snow is the only rain or snow term that is distinguishable from zero in the dollar series on all days: card spending on food and accommodation -6.8% [-13.5, -0.1] and on retail -6.0% [-10.2, -1.9], both on 16 snow days. It is not the only weather term. Card spending on food and accommodation changes by +2.4% [+1.2, +3.5] for each 10F the high is above normal, by -9.7% [-13.6, -5.7] on days 15F or more below normal (8 days), and by -4.6% [-9.0, -0.2] on weekend days with 0.50 inch or more (9 days). The analyst's notes say snow is the only weather term that registers in the dollar series. The CSV does not support that wording (block B4).
+Snow is the only same-day rain or snow term that is distinguishable from zero in the dollar series on all days (two lagged rain terms are also distinguishable, both positive): card spending on food and accommodation -6.8% [-13.5, -0.1] and on retail -6.0% [-10.2, -1.9], both on 16 snow days. It is not the only weather term. Card spending on food and accommodation changes by +2.4% [+1.2, +3.5] for each 10F the high is above normal, by -9.7% [-13.6, -5.7] on days 15F or more below normal (8 days), and by -4.6% [-9.0, -0.2] on weekend days with 0.50 inch or more (9 days). The analyst's notes say snow is the only weather term that registers in the dollar series. The CSV does not support that wording (block B4).
 
 The OpenTable snow and cold results rest on few days, most of them in one winter. Of the 11 snow days, 7 fall in January to March 2022, and of the 14 freezing days, 13 fall in January and February 2022 (block I). Covers in January 2022 averaged about a third of their 2019 level. The longer subway series are the firmer evidence that snow and cold days are large.
 
@@ -492,7 +566,7 @@ The reason is in the contract's design (block D). Kalshi re-centres the six mark
 
 Before price, fees and liquidity (block E3). These are hypothetical payouts scored the same way, to see what shape would track the proxies.
 
-A contract that pays by rain-amount bin tracks 69.4% [62.5, 75.3] of the weather-driven part of covers, against 23.7% [16.5, 32.3] for the listed yes/no contract. Its HE against the series itself is 7.1% [3.4, 12.1] against 6.3% [3.9, 9.4], and those two intervals overlap almost entirely, because weather is a small part of the series either way. In April to October it reaches 11.8% [5.3, 17.6] and 72.1% [64.4, 80.4]. For evening subway entries it tracks 80.9% [75.4, 85.2] of the weather-driven part. The gain comes from paying nothing on light-rain days and more on heavy ones, which is what section 2 measured. This contract has nine fitted payout levels against one for the yes/no contract, so it has more room to overfit; for online-reservation covers its HE is -3.6% [-11.8, 2.3], not distinguishable from zero.
+A contract that pays by rain-amount bin has HE 7.1% [3.4, 12.1] against the series, where the listed yes/no contract has 6.3% [3.9, 9.4]. Those two intervals overlap almost entirely, so the data do not show the amount contract doing better on covers. The "share of the weather-driven part" columns in blocks E1 and E3 (69.4% against 23.7%) should not be read as evidence that it does: the amount contract's nine levels are a subset of the model that defines the target, so it scores high whether or not amount matters ("Independent check", item 1). In April to October it reaches 11.8% [5.3, 17.6] and 72.1% [64.4, 80.4]. For evening subway entries it tracks 80.9% [75.4, 85.2] of the weather-driven part. The gain comes from paying nothing on light-rain days and more on heavy ones, which is what section 2 measured. This contract has nine fitted payout levels against one for the yes/no contract, so it has more room to overfit; for online-reservation covers its HE is -3.6% [-11.8, 2.3], not distinguishable from zero.
 
 Fixed temperature thresholds do not hedge covers at the daily level: 0.8% [-1.7, 2.9], not distinguishable from zero. They do better for the visit and subway series (Google mobility 7.3% [2.8, 10.1], evening subway entries 2.2% [0.6, 3.6]).
 

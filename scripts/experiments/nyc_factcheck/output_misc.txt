@@ -1,0 +1,5 @@
+evening subway on the OpenTable window (818 days, 3 year folds)
+  yes/no (1 parameter): HE 0.054; 90% hedge fixed [0.035, 0.075] width 0.040; 90% hedge refit in each resample [0.032, 0.075] width 0.043
+  rain amount (9 parameters): HE 0.090; 90% hedge fixed [0.036, 0.152] width 0.115; 90% hedge refit in each resample [-0.002, 0.143] width 0.145
+  full weather model (16 parameters): HE 0.085; 90% hedge fixed [0.018, 0.157] width 0.139; 90% hedge refit in each resample [-0.720, 0.131] width 0.851
+B6, evening subway: sample days that are rain days 587, 1/2/3 days after a rain day 582/578/577; min = 577 (doc and CSV: 577); rain days in sample whose next three days are all in the sample: 490
