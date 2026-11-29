@@ -149,10 +149,11 @@ def farm_points() -> list[tuple[str, float, float]]:
 
 
 def near(df: pd.DataFrame, lat: float, lon: float, radius: float = NEAR_MILES) -> pd.Series:
-    box = (df["lat"].sub(lat).abs() < 1.0) & (df["lon"].sub(lon).abs() < 1.0)
-    out = pd.Series(False, index=df.index)
-    out[box] = [miles(lat, lon, a, b) <= radius for a, b in zip(df.loc[box, "lat"], df.loc[box, "lon"])]
-    return out
+    box = ((df["lat"].sub(lat).abs() < 1.0) & (df["lon"].sub(lon).abs() < 1.0)).to_numpy()
+    out = np.zeros(len(df), dtype=bool)
+    if box.any():
+        out[box] = [miles(lat, lon, a, b) <= radius for a, b in zip(df["lat"].to_numpy()[box], df["lon"].to_numpy()[box])]
+    return pd.Series(out, index=df.index)
 
 
 def rfq_tables(df: pd.DataFrame, series: str, stamp: str) -> tuple[dict, pd.DataFrame]:
