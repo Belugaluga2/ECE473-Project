@@ -2,13 +2,13 @@
 
 **Proposal cell:** post-Milestone II expansion research, follow-up to doc 25 (who should sit in the middle of a two-way weather market, and what it costs). Owners: team  |  **Status:** DRAFT, first pass. Reproduce with `python scripts/run_intermediary_capital.py` (about 10 s, committed data only; rewrites the AUTO block below and `data/processed/intermediary_*.csv`).
 
-**Last updated:** 2026-11-20
+**Last updated:** 2026-11-29 (wording of the maker's capital cost, after the reconciliation with doc 35 in [doc 38](38_capital_cost_reconciliation.md); no number changed)
 
 **Headline: an intermediary helps only if it brings the other side of the trade or the buyers. A traditional fronted insurer adds about 33% of premium in costs and loses money on the ranch book at any realistic price. Capital is the smaller cost; climate drift is the bigger one.**
 
 1. **The two-way structure saves modeled capital, but only if the wet side shows up.** With equal wet and dry premium at the ranchers' own stations and months, the money an intermediary must hold falls by about 60%: from $39.6M to $15.2M for our Kalshi maker on a $10M-a-year book, and from $28.1M to $9.6M for a lean insurer. Its break-even price load falls from 14% to 6% (maker) or 9% (lean insurer). In doc 25's modeled low-wet-flow scenario, about 1 wet dollar per 80 dry, the saving is nil: 1-in-200 loss 4.00 vs 4.01 per $1 of expected payout. This is not measured purchase flow; the ratio also depends strongly on the wealth framing (see doc 25's bias check).
 2. **A fronted insurer/MGA is the most expensive middle in this model.** Fronting fee, MGA and producer commission, premium tax and admin add about 33% of premium. The hedger would pay $1.49-1.59 per $1 of expected payout. Doc 09's direct-Kalshi reference is $1.09, already including spread, taker fee and capital cost; subsidized PRF costs a sample rancher $0.61. Capital costs this modeled insurer only 0-7% of premium.
-3. **A lean carrier and our own Kalshi maker cost about the same.** Both break even near a 14% load on the ranch-only book. Kalshi's full collateral costs the maker about 12% of premium; the carrier's smaller 1-in-200 reserve costs about 7%, plus 6% in expenses. Kalshi's same-event collateral return only matters once there are calls to net against: it cuts the balanced book's break-even from 9% to 6%.
+3. **A lean carrier and our own Kalshi maker cost about the same.** Both break even near a 14% load on the ranch-only book. The maker's season capital costs about 12% of premium; the carrier's smaller 1-in-200 reserve costs about 7%, plus 6% in expenses. The maker's capital is the current month's Kalshi collateral plus a 1-in-200 reserve for months already settled, and the reserve is 60% of it ([doc 38](38_capital_cost_reconciliation.md)). Kalshi's same-event collateral return only matters once there are calls to net against: it cuts the balanced book's break-even from 9% to 6%.
 4. **Pricing error is the biggest loss.** Priced on 1951-1995 and paid 1996-2025, the south-central winter books paid out 1.18-1.22 per $1 of expected payout. Every intermediary loses money there at both a 9% and a 20% load. The worst season, Nov 2008-Feb 2009, costs about $23-27M on the $10M book. Only the national balanced book is profitable out of sample (maker at 20%: +$0.45M a year).
 5. **The intermediaries worth having do not hold the risk.** They are distributors (a broker, a co-op, a hay buyer that finances the premium to harvest), the carrier behind a 508(h) endorsement, and whoever brings wet-side buyers to the same station-months. That agrees with doc 25's "fix the menu, sell the engine, seed the book".
 
@@ -22,6 +22,17 @@ those seller prices exclude it. The 9% and 20% seller-load backtests are now lab
 as assumptions, rather than treating a buyer's all-in load as observed maker revenue.
 This makes the balanced-maker break-even cost (about 1.12) higher than the sampled
 1.09 direct reference, so capital savings alone do not establish a cheaper product.
+
+**Reconciliation with doc 35 (2026-11-29).** [Doc 35](../research/35_cost_of_capital.md)
+reports that Kalshi's collateral costs a seller about 0.6% of premium, against the 12% in
+finding 3 above. [Doc 38](38_capital_cost_reconciliation.md) rebuilds both figures from one
+formula. They differ by a factor of 19.7 because of four inputs: this doc's 12% required
+return against 8% (1.88 times), puts that pay less often than the Companion hedges and so
+carry $6.40 of collateral per $1 of premium against $1.63 (3.92 times), the peak requirement
+charged for the whole season (1.26 times), and the 1-in-200 reserve for months already
+settled (2.50 times). The 12% is therefore the cost of the maker's whole season capital, of
+which 60% is loss reserve. It is not the cost of Kalshi's collateral rule alone, which on
+this book is 2.5% to 4.7% of the fair premium at required returns of 8% to 12%.
 
 ## The two-way market structure
 
@@ -238,7 +249,7 @@ So yes, we would benefit from intermediaries, but not from one that holds rain r
 - **Adverse selection** in the last weeks of a month (doc 25's market-maker notes) is not charged. A maker that quotes all month needs a wider spread than the break-even load.
 - **Fixed costs** (staff, licensing, actuarial, systems) are excluded. They raise the break-even for small books and favor the no-license routes.
 - **Cost inputs are partly secondary.** The 5-10% fronting fee comes from one undated trade page, and the MGA commission from one legal case and one public company. No parametric loss or expense ratio was found. The admin share, the broker commission, the financing rate and the 12% maker return are assumptions.
-- **The hold period is conservative for the insurer and generous for the maker.** Both hold capital for the whole season. A reserve could be released as months settle, and a maker who stopped quoting after a loss would need less.
+- **The hold period is conservative for the insurer and generous for the maker.** Both hold capital for the whole season. A reserve could be released as months settle, and a maker who stopped quoting after a loss would need less. Doc 38 prices the alternative: charging the ranch maker each month's requirement for the month it is needed gives 8.9% of the fair premium against the 14.2% break-even load here.
 - **The tail model.** The 1-in-200 rests on a copula fitted to 68-75 seasons. On the Texas book the empirical 1-in-20 (3.00) is above the simulated one (2.66), so its tail may still be understated.
 - **Demand weights** are doc 25's modeled rancher demand, which is biased high: Texas already insures 27% of PRF liability in Nov-Feb.
 

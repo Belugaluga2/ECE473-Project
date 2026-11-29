@@ -730,7 +730,9 @@ month (doc 05), while this class is listed six months ahead.
 4. **The liquidity plan should charge for collateral.** A market maker's resting quotes also
    reserve funds, Kalshi's programmes pay rewards but give no capital relief, and its "Daily Rain"
    series has 1 paid provider. A simulated market maker or pooled-order scheme can price its
-   capital with the formula in Detail 1, using the script's flags. If margin reached rain
+   capital with the formula in Detail 1, using the script's flags. A maker that also holds a
+   loss reserve for the season needs several times more: doc 26 puts its ranch-put maker at 12%
+   of premium, and doc 38 shows which part of that is collateral. If margin reached rain
    contracts at 10% of limit, the monthly load would fall from 0.63% to 0.10%.
 5. **An insurer wrapper should collect premium up front.** Billing like PRF on 1 September costs
    the insurer 3.08% to 6.01% of premium at an 8% required return, more than the collateral.
@@ -744,17 +746,21 @@ month (doc 05), while this class is listed six months ahead.
 
 ## Unverified claims and open questions
 
-- **Parallel work not yet reconciled.** A teammate's draft, doc 26 on the unmerged branch
-  `research/intermediary-capital` (dated 2026-11-20), asks what an insurer or market maker in the
-  middle of a two-way rain market would cost. This document was written without it. Its opening
-  and numbers table were read when this work was pushed. It uses the same capital-cost formula
-  (capital, times the gap between the required return and the interest earned, times years held,
-  with 3.5% Kalshi interest and required returns of 10.5% to 12%) and reports that Kalshi's full collateral costs
-  its market maker about 12% of premium, against about 1% here for a monthly roll. The books
-  differ: its maker holds $39.6M against a $10M-a-year book, where the companion hedges here post
-  $1.63 per $1 of premium for about a month. Whether its capital is held for a month or a season
-  was not checked. The two figures should be reconciled before either is quoted in the final
-  paper.
+- **Reconciled with doc 26 (2026-11-29).** [Doc 26](../analysis/26_intermediary_capital.md), on
+  what an insurer or market maker in the middle of a two-way rain market would cost, reports that
+  its maker's capital costs about 12% of premium, against about 0.6% here for a monthly roll.
+  [Doc 38](../analysis/38_capital_cost_reconciliation.md) rebuilds both figures from the formula
+  in Detail 1 and walks from one to the other. Four inputs differ: doc 26's required return is 12%
+  against 8% here (1.88 times); its puts pay less often than the companion hedges, so the seller
+  posts $6.40 per $1 of premium against $1.63 (3.92 times); it charges the season's peak
+  requirement for five months where this document locks each month's cash for 31.6 days (1.26
+  times); and it adds a reserve for a 1-in-200 loss on months already settled (2.50 times). That
+  reserve is 60% of doc 26's requirement. It is risk capital, the item section 5 here keeps
+  separate, and not a cost of the collateral rule. Run through this document's convention, doc
+  26's book costs 2.48% of the fair premium at an 8% required return and 4.67% at 12%. Run through
+  doc 26's convention, the companion book costs at least 3.47% and 6.38%. Quote the two figures as
+  different quantities: the lock-up alone (this document) and a stand-alone maker's season capital
+  (doc 26).
 - **Doc 05's date for Collateral Return.** [Doc 05](05_kalshi_weather_markets.md) (section 2)
   cites the "Collateral Return" help article with the date 2026-05-17, and the project has read
   that as the feature's launch. Kalshi's own announcement page carries datePublished 2022-12-01
