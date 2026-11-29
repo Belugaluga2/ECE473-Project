@@ -1,0 +1,358 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{leftmargin=1.2em, itemsep=1pt, parsep=0pt, topsep=1pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\head}[1]{\par\vspace{5pt}{\large\bfseries #1}\par\vspace{1pt}}
+\newcommand{\doc}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Can Prediction-Market Rain Contracts Insure a Farm?}\\[3pt]
+  {\large Kalshi rain contracts measured against USDA rainfall insurance}\\[5pt]
+  Maya, Evan, and Jack \quad\textbullet\quad ECE473 final report (research track)
+  \quad\textbullet\quad December 2026\\[2pt]
+  {\small Code, data and a source for every number:
+  \url{https://github.com/Belugaluga2/ECE473-Project} (see \texttt{docs/final/README.md})}
+\end{center}
+\vspace{-4pt}
+
+\head{1. Question and main findings}
+
+Kalshi, a federally regulated exchange, lists contracts that pay \$1 if a
+city's monthly rainfall ends above a set number of inches. A stack of the
+opposite side of those contracts pays when a month is dry, which is the shape
+of rainfall insurance. We asked whether a forage producer could use them in
+place of, or beside, USDA's Pasture, Rangeland, Forage insurance (PRF), which
+covered 298 million acres in 2025. PRF is a hard benchmark: it pays on rain
+measured on the producer's own 17-mile grid cell, and taxpayers pay 51\% to
+59\% of its premium.
+
+We find five things.
+\begin{enumerate}
+  \item \textbf{As a replacement, the contracts fail, and we can say why.} A
+    Kalshi hedge costs \$1.09 per dollar of expected payout against \$0.61 for
+    subsidized PRF, and the best portfolio reproduces about a third of PRF's
+    year-to-year payout swings. Distance from the farm to the airport gauge
+    that settles the contract is the largest loss.
+  \item \textbf{As a complement, they fit.} In months a producer left out of
+    PRF, mostly November to February, a Kalshi hedge reproduces 61\% of the
+    swings in the cover the producer would want, on years it was not fitted to.
+  \item \textbf{Order-book depth, not price, then binds.} At the depth we saved
+    from the exchange, that fit falls to 18\%.
+  \item \textbf{Full collateral is a small cost for monthly contracts.} A
+    seller's locked cash adds about 1\% to the premium of the hedges we
+    recommend, and 4\% to 9\% if the same cover is sold a year ahead.
+  \item \textbf{The exchange has started to list the contract our diagnosis
+    asks for, and a first test supports it.} Since 20 November 2026 Kalshi
+    lists rain contracts settled at any point in the country. On 2020 to 2026
+    rainfall, settling a PRF-style payout at the farm lifts fit from 0.47 to
+    0.71. No such contract longer than 25 hours has been listed.
+\end{enumerate}
+Every result measures how well a payout tracks a rainfall-index payout. None
+shows that a farm's income would have been steadier.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Ylll@{}}
+\toprule
+Arrangement & HE & Scored on & Doc \\
+\midrule
+Copy the producer's own PRF intervals, best portfolio & 0.37 (0.23 holdout) & 1951--2025 & 15, 21 \\
+Same, if two-month contracts were listed & 0.48, from 0.34 & 1951--2025 & 17 \\
+PRF Companion: months left out of PRF & 0.66 (0.61 holdout) & 1951--2025 & 21 \\
+PRF Companion at the saved order-book depth & 0.18 & 2 Nov 2026 book & 22 \\
+PRF-style payout settled on the airport gauge & 0.47 & 2020--2026 & 40 \\
+Same payout settled on MRMS at the farm & 0.71 & 2020--2026 & 40 \\
+New York daily rain contract against seated diners & 0.06 & 2021--2023 & 37 \\
+New York daily temperature contract against diners & none detected & 2023 & 37 \\
+\bottomrule
+\end{tabularx}
+\caption{Hedge effectiveness (HE, defined in Section~2) under each arrangement
+studied. Rows scored on different years or targets are not comparable level
+for level; the comparisons that hold are within each pair of adjacent rows.}
+\end{table}
+
+\head{2. Setting, data and measure}
+
+\textbf{Farms and sites.} We built 11 representative hay and grazing
+operations at seven sites from Texas to Florida and Colorado, each paired with
+the Kalshi settlement station nearest its county, 29 to 55 miles away, and one
+row-crop contrast near Chicago. Each farm carries its 2026 PRF election:
+coverage level, productivity factor, and the two-month intervals it insures.
+
+\textbf{Data.} Our PRF calculator reproduces USDA's handbook example and every
+published payment factor we checked\doc{1}. PRF's rain index is rebuilt from
+NOAA gridded data for 1951 to 2025; station records reproduce all 922 settled
+Kalshi monthly-rain outcomes we checked\doc{6c}. Prices come from Kalshi's
+public order books, saved on 29 October, 2 November and 29 November 2026.
+A web prototype quotes each hedge from live books where they exist, and 440
+automated tests cover the code.
+
+\textbf{Measure.} Hedge effectiveness (HE) is $1-\mathrm{Var}(\text{target} -
+\text{hedge})/\mathrm{Var}(\text{target})$, the share of the target payout's
+variance the hedge removes~\cite{ederington}. We report it out of sample: leave
+one year out, or fit on 1951 to 2000 and score 2001 to 2025. In-sample HE
+overstated out-of-sample HE by about 40\% in our data\doc{15}.
+
+\head{3. Replacing PRF fails for measurable reasons}
+
+\textbf{Price.} Over 2015 to 2025 the hedges that best match our farms' PRF
+policies would have cost \$1.09 per dollar of expected payout, against \$0.61
+for PRF after subsidy. Before subsidy PRF costs \$1.28, more than Kalshi, so the
+gap is the subsidy and the bid-ask spread. Drought-side contracts traded
+slightly below fair value, and fees were 2\% to 4\% of premium\doc{9}.
+
+\textbf{Fit.} An optimizer that accounts for prices, fees, locked cash and
+order-book depth reaches a leave-one-year-out HE of 0.37 for the farms' own PRF
+intervals, and 0.23 on the 2001 to 2025 holdout\doc{15, 21}. Figure~1 adds
+real-world limits one at a time. HE falls from 1.00 to 0.17: geography takes
+0.35, settling on a gauge and not a grid 0.13, monthly contracts against PRF's
+two-month intervals 0.19, whole-inch strikes about nothing, and order-book
+depth 0.16\doc{16}. The first two are two thirds of the loss. Only 7.4\% of
+PRF grid cells lie within 50 miles of a Kalshi rain station\doc{7}, and only 3
+of the 36 two-month windows our farms insure can be copied well; summer storm
+rain is too local for an airport gauge\doc{17}. Against actual county corn
+yields near Chicago a July and August rain hedge removes no variance\doc{14}.
+
+\head{4. Complementing PRF fits, and liquidity becomes the limit}
+
+PRF makes a producer choose intervals. The months left out are mostly in the
+cool season, when frontal rain is spread evenly and the airport gauge tracks
+the farm. For those months the median HE of a Kalshi hedge is 0.52, and 0.68 in
+December\doc{20}. Our \emph{PRF Companion} keeps the producer's PRF policy and
+adds Kalshi cover in the unselected months where the fit is good enough. It is
+recommended at 9 of 11 farms, with a median HE of 0.66 leaving one year out and
+0.61 on the 2001 to 2025 holdout, against 0.38 and 0.23 for hedging the PRF
+intervals themselves\doc{21}.
+
+The order book cannot fill it. Capped at the depth resting near fair value on 2
+November, the Companion's HE falls from 0.67 to 0.18; five to ten times that
+depth restores it\doc{22}. Depth also depends on Kalshi's own rewards to
+liquidity providers. At five newly listed cities the drought cover on offer
+fell 94\%, from \$89,391 to \$5,776, within 22 hours of a reward programme
+ending. A third snapshot on 29 November, ten hours after a smaller programme
+ended, found a median of \$3,746 of drought cover per city for a whole
+month\doc{12}. That is the order of one small ranch's hedge.
+
+\head{5. Payout design, and what a seller would need}
+
+\textbf{Shapes.} Because the ladder has a contract at each whole inch, a
+portfolio of them can pay any chosen amount in each one-inch bin of station
+rain. We built nine payout shapes this way. Whole-inch bins reproduce 89\% of
+the variance of a straight-line payout, 80\% of a quadratic one and 63\% of an
+exponential one; half-inch strikes would give 97\%, 94\% and 86\%\doc{23}. An
+early result that convex shapes fill better in thin books compared equal
+maximum payouts. At equal premium they beat the straight line in 0 of 36
+windows\doc{24}. A modeled farmer with relative risk aversion of 2, facing a
+20\% price load, still prefers them: smooth exponential and quadratic payouts
+capture 93\% and 90\% of the best attainable contract's value, against 67\% for
+PRF's straight line. These are modeled preferences. In a separate test with a
+fixed budget, moving a fifth of PRF premium into Kalshi cover did not improve
+worst-year protection at any of three test farms, and keeping PRF while
+spending 20\% more gave a modest gain at one\doc{30, 32, 34}.
+
+\textbf{Collateral.} Every Kalshi contract is fully collateralized: the seller
+of \$1 of cover that pays with probability $p$ posts about $1-p$ dollars until
+settlement, and earns Kalshi's 3.5\% on it if its account is paid interest. The premium a seller would add for
+that is roughly $(1-p)$ times (required return minus interest earned) times
+the years locked, per dollar of cover. On the nine Companion hedges (\$134,251
+of cover, \$51,006 of fair premium, \$83,245 of seller cash) the add-on is
+0.6\% to 1.6\% of premium at required returns of 8\% to 15\% when cover is sold
+a month at a time (1.1\% to 2.1\% with no interest). That is below the 3.9\% taker fee and the 5.9\% half-spread
+on the same hedges. Sold a year ahead at PRF's 1 December sign-up it is 3.9\%
+to 9.3\%\doc{35}. Full collateral is therefore not why Kalshi cover costs more
+than PRF, but it puts a price on our own proposal that ladders be listed
+months ahead.
+
+\textbf{A seller's whole capital is a larger number.} A market maker that
+wants to keep quoting through a bad winter must also hold a reserve. Modeled
+at a 12\% required return on drought puts at six south-central stations, its
+capital costs 12\% of premium, and 60\% of that capital is loss reserve, not
+exchange collateral\doc{26, 38}. Priced on 1951 to 1995, those winter books
+paid out 1.18 to 1.22 times their expected payout in 1996 to 2025, which
+costs more than any capital or fee line\doc{26}. A fronted insurer adds about
+33\% of premium in fees and commission.
+
+\head{6. A contrast case: New York restaurants}
+
+If the subsidy and the distance are what defeat the farm hedge, a setting with
+neither should do better. New York has no subsidized weather insurance, and
+Kalshi's daily rain and temperature contracts settle at Central Park, 2 to 8
+miles from the dining districts. We measured rain against daily restaurant
+activity, using proxies because sales are not public (Figure~3). Seated diners
+fall 4.7\% on a day with measurable rain (95\% interval 3.3 to 6.1; 239 rain
+days of 722), 8.7\% at half an inch or more, and card spending on food shows no
+detectable change\doc{37}. In an idealised test, before any price, fee or depth
+limit, the daily rain contract removes 6\% of the day-to-day variance of diners (HE 0.063, 90\%
+interval 0.039 to 0.094). The daily temperature contract removes none, because
+the exchange re-centres its brackets on each morning's forecast, so it pays on
+forecast error. On 35\% of the days the rain contract pays, no rain fell
+between 11~a.m.\ and 10~p.m. An independent check confirmed these figures
+against the saved outputs and withdrew one comparison the first draft had
+made\doc{39}.
+
+Removing the subsidy and the distance did not make the contract work. The
+exposure is small, and the contract pays on the wrong thing. The constraint
+moved from price and geography to contract shape, which is the same
+conclusion the farm case reaches from the other side.
+
+\head{7. A first test of settling at the farm}
+
+On 19 November 2026 Kalshi certified rain contracts that settle on NOAA's
+radar-and-gauge rainfall estimate (MRMS) for the one-kilometre cell containing
+any point in the contiguous United States, over any window of whole
+hours~\cite{kalshicert}. In ten days it listed 148,746 such markets at 44,196
+points; 2,755 traded 385,496 contracts. Every window so far is 25 hours or
+shorter, and 86\% of contracts are on ``any rain''. This serves a rain day or
+an evening. The terms state no maximum window, so a month of rain at the farm
+is a contract the exchange could list.
+
+To see what that would be worth, we collected daily MRMS rainfall at each farm
+for November 2020 to September 2026~\cite{mrms} and settled PRF's payout formula
+on it, with the hedge ratio fixed at one so that nothing is fitted. Pooled over
+eight sites and 568 site-months, HE against the farm's PRF-grid payout is 0.47
+(90\% interval 0.38 to 0.57) when settled on the airport gauge and 0.71 (0.65
+to 0.76) when settled on MRMS at the farm (Figure~2). The gain is largest where
+the airport is worst: in June to September HE rises from 0.21 to 0.58. In
+November to February, where the Companion already works, it rises from 0.59 to
+0.74. Two-month windows give 0.48 and 0.68\doc{40}.
+
+This is six years at eight sites, so the levels cannot be set beside our
+75-year figures; the comparison on the same months is what holds. MRMS also
+reads 35\% wetter than the PRF grid at our Denver farm and up to 36\% wetter
+at Albuquerque, so strikes would need calibrating by site from a short record.
+
+\head{8. What would change the answer, limits, and next steps}
+
+Four changes to the market would matter, and we can put a number on each.
+\begin{itemize}
+  \item \textbf{Settle at the farm.} Worth about $+0.23$ of HE for a one-month
+    payout on 2020 to 2026 data (Section 7). The contract class exists; a
+    month-long listing does not.
+  \item \textbf{List two-month contracts.} They raise HE for PRF's own
+    intervals from 0.34 to 0.48\doc{17}. Half-inch strikes add little for
+    a straight-line payout and matter for convex ones\doc{23}.
+  \item \textbf{Bring a drought-side market maker.} The Companion needs five
+    to ten times the depth we saved\doc{22}. Such a seller would need to earn
+    roughly 12\% of premium on its capital, and has to price a winter climate
+    that has drifted from its long record\doc{26}.
+  \item \textbf{List earlier.} A producer signs up for PRF on 1 December for
+    the whole next year. Selling Kalshi cover that far ahead costs the seller
+    4\% to 9\% of premium in locked cash, against about 1\% month by month.
+\end{itemize}
+
+Limits of this study:
+\begin{itemize}
+  \item \textbf{Index, not income.} HE scores fit to PRF's payout. Valued at
+    replacement hay, PRF covers about 58\% of modeled forage loss\doc{13}; we
+    have no farm-level income data, and risk preferences are assumed.
+  \item \textbf{Saved books.} Depth results rest on three snapshots of one
+    exchange in one autumn. Capital results are break-even prices from a
+    model, not observed markups.
+  \item \textbf{Sources.} Facts from Kalshi's own filings and market data were
+    read directly. Other outside facts in our supporting notes were re-checked
+    against search summaries only\doc{39}.
+\end{itemize}
+
+Next steps:
+\begin{itemize}
+  \item Request a quote for a month of rain at a study farm, the
+    one-step test of whether the new contract class can carry drought cover.
+  \item Rerun the Companion on MRMS, and extend the MRMS record so that a
+    holdout is possible.
+  \item Track depth weekly; the repository's tracker script records a dated
+    snapshot each run.
+\end{itemize}
+
+\textbf{Conclusion.} Today's Kalshi rain contracts cannot replace subsidized
+PRF. They can cover the months PRF leaves open, at a size the order book does
+not yet support. The gaps that matter are in the design of the
+contract (where it settles, how long it runs, what it pays on) and in who
+supplies the other side, and the exchange has just made the first of those
+fixable.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{ederington} L.~H. Ederington, ``The hedging performance of the new
+  futures markets,'' \emph{Journal of Finance} 34(1), 157--170, 1979.
+\bibitem{kalshicert} KalshiEX LLC, class certification of the ``Will
+  precipitation at \textless location\textgreater{} be \ldots{} inches in
+  \textless time period\textgreater ?'' contracts (rulebook USPRECIPTOTAL2),
+  filed with the CFTC, 19 November 2026.
+\bibitem{mrms} NOAA National Severe Storms Laboratory, Multi-Radar/Multi-Sensor
+  system, Multi-Sensor QPE Pass~2, archived under NOAA Open Data Dissemination,
+  2020--2026.
+\bibitem{rma} USDA Risk Management Agency, \emph{Rainfall Index Pasture,
+  Rangeland, Forage: Insurance Standards Handbook} and Summary of Business,
+  2015--2026.
+\bibitem{luo} Z.~Luo, ``Prediction markets as weather hedges: geographic basis
+  risk, settlement constraints, and contract replication,'' SSRN working paper
+  7138562, 2026.
+\bibitem{iturbide} P.~Iturbide, ``Basis risk in prediction markets: can a rain
+  contract hedge New York rooftop bars?'' SSRN working paper 7552699, 2026.
+\bibitem{woodard} J.~D. Woodard and P.~Garcia, ``Basis risk and weather hedging
+  effectiveness,'' \emph{Agricultural Finance Review} 68(1), 99--117, 2008.
+\bibitem{clarke} D.~J. Clarke, ``A theory of rational demand for index
+  insurance,'' \emph{American Economic Journal: Microeconomics} 8(1),
+  283--306, 2016.
+\end{thebibliography}
+
+\textbf{Bracketed numbers} such as \doc{21} refer to the numbered analysis
+documents in the repository's \texttt{docs/} folder, each of which lists a
+source for every number it reports. Related work: Luo~\cite{luo} and
+Iturbide~\cite{iturbide} study Kalshi temperature and New York daily rain
+contracts. Neither covers monthly rain ladders, agriculture or a PRF
+benchmark. Basis risk in index insurance is treated in~\cite{woodard, clarke};
+PRF rules are from~\cite{rma}.
+}
+
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig1_error_waterfall.png}
+  \caption{Where a Kalshi hedge of PRF loses fit. Each bar adds one real-world
+  limit to the bar on its left; 11 farms pooled, PRF's two-month intervals,
+  1951 to 2025. The orange bars leave one year out. Geography and the
+  settlement source take the first 0.48; order-book depth takes a further
+  0.16. Source: doc 16.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_mrms_basis.png}
+  \caption{A PRF-style payout at 90\% coverage, settled on the airport gauge
+  that Kalshi's monthly contracts use and on NOAA's MRMS rainfall at the farm,
+  scored against the same payout on the farm's PRF grid cell. Eight sites,
+  November 2020 to September 2026; hedge ratio fixed at one; bars show 90\%
+  intervals from resampling whole years. Kalshi has listed point-settled
+  contracts since 20 November 2026 but none longer than 25 hours, so this is a
+  test of the settlement source, not of a traded contract. Source: doc 40.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_nyc_rain_effect.png}
+  \caption{New York activity on rain days, as a change from a normal day, with
+  95\% intervals. None of the series is sales; rank 1 is closest to revenue.
+  Card spending shows no detectable effect, seated diners about $-5\%$, and
+  outdoor activity far more. The ``indoor dining banned'' row rests on 110
+  days in the pandemic and should be read for its sign only. Source: doc 37.}
+\end{figure}
+
+\end{document}

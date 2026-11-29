@@ -19,3 +19,8 @@ Thumbs.db
 # claude code (local agent worktrees and per-user settings)
 .claude/worktrees/
 .claude/settings.local.json
+# latex build files
+*.aux
+*.out
+*.toc
+docs/final/*.log
