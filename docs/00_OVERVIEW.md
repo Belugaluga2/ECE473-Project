@@ -1,5 +1,28 @@
 # Project Overview: Milestone 1 (Research Foundation), Milestone 2 (Contract Design & Platform), and the PRF Companion
 
+**Paper evidence branch (2026-11-22):** [entry guide](PAPER_EVIDENCE_GUIDE.md),
+[doc 30: actual PRF curves and matched-budget diagnostics](analysis/30_matched_premium_drought.md),
+[doc 31: Chipata public-data feasibility](analysis/31_chipata_index_feasibility.md),
+[doc 32: PRF-kept add-ons and loss audit](analysis/32_prf_addons_and_loss_audit.md),
+[doc 33: capacity requirements](analysis/33_liquidity_requirements.md),
+[doc 34: direct risk optimization](analysis/34_direct_tail_optimization.md), and
+[outreach drafts and calculation sources](OUTREACH_AND_HANDOFF.md).
+These are exploratory, preserve the companion, and do not demonstrate a general
+advantage over PRF or observed farm-income protection. Doc 26's direct buyer cost is
+corrected to the existing **1.09 all-in modeled reference**, charging taker fees once.
+Keeping PRF and spending extra gives modest, valuation-dependent Albuquerque improvements;
+Dallas worsens residual variation and San Antonio is mixed. These are proxy sensitivities,
+not validation against farm income. Small add-on depth requirements differ from those
+of the earlier full-size portfolios; missing useful offers are recorded separately.
+Doc 32 also audits individual matched-budget wins against all six loss definitions:
+some years improve, including an existing-strike Albuquerque example, while worst-five
+loss-year protection remains worse for those frozen replacements under feed valuation.
+Doc 34 optimizes quantities directly against bad-year net outlays and selects methods
+using earlier validation years. It improves the unlimited-depth Albuquerque add-on
+relative to target fitting, but the benefit is modest; saved depth and price/loss
+sensitivities weaken it. No primary selected result has a strictly positive lower
+CVaR-improvement bound.
+
 **Project:** Agricultural Risk Management & Weather Derivative Replicating Platform (ECE473, Maya / Evan / Jack)
 > **Current direction (2026-11-13): the PRF Companion and drought-weighted contract design.** Milestone I ruled out replacing subsidized PRF with Kalshi's current rain contracts. Milestone II tested using Kalshi in months the sample farmers did not select under PRF: the companion's holdout rain-payout HE is 0.61 (doc 21), while saved order-book depth limits usable size (doc 22). The next study designed other payout shapes (doc 23), then corrected its apparent convex liquidity advantage with an equal-premium comparison and a modeled farmer-utility test (doc 24). This is a sequence of tests, not evidence yet that farm income improves. Read the [November 12 update](milestone2/milestone2_update.pdf), [demo guide](DEMO.md), and [agent handoff](../AGENTS.md) for the current presentation path.
 
@@ -9,6 +32,9 @@
 - 2026-11-05: Milestone 2 built as planned in the submitted Milestone I (docs 15-20) plus the PRF Companion showcase (docs 21-22). Summary and write-up: [MILESTONE_2.md](MILESTONE_2.md); see [Milestone 2 results](#milestone-2-results-2026-11-05).
 - 2026-11-08: Exotic payoffs (doc 23): nine payoff shapes replicated from the ladder, their error waterfall, executable prices on the 2026-11-02 book, and a product designer (`platform.exotic_quote`, `POST /api/exotic`). See [Exotic payoffs](#exotic-payoffs-2026-11-08).
 - 2026-11-09: Contract design (doc 24): the shapes re-compared at equal premium (the convex depth advantage disappears), a holdout term sheet, the expected-utility-optimal payout on the ladder (a deep-drought digital at Kalshi's load; the exponential and quadratic shapes capture 90%+ of its value, linear two thirds), the designer and a shape comparison in the app, and an advisor that designs a contract from a sentence (`advisor.py`, Claude with the project's tools when a key is set). See [Contract design](#contract-design-and-the-advisor-2026-11-09).
+- 2026-11-20: Intermediary economics (doc 26): what the middle seat of the two-way market costs, earns and loses for a Kalshi maker, a lean carrier and a fronted insurer/MGA. See [Intermediaries](#intermediaries-and-capital-2026-11-20).
+- 2026-11-20: Doc 25 second pass: lenders are distributors, not hedgers; Kalshi nets same-event collateral; head-to-head of 17 strategies finds a loose pack led by 508(h), structuring software and a snow Companion, with own-book pairings at #10 or lower. Three independent logic reviews: sound with fixes, applied.
+- 2026-11-19: Expansion research (doc 25): bridge insurance for uninsured farmers fails abroad and needs a wholesale buyer at home; pairing opposite weather hedgers mostly buys ordinary diversification, with its real value in the worst year and only on an insurer's own book (Kalshi fully collateralizes). Ranked: wholesale Companion to lenders/co-ops, a city snow book, then a south-central winter rain pairing. See [Expansion research](#expansion-research-2026-11-19-second-pass-2026-11-20).
 - 2026-11-12: Milestone II update ([TeX](milestone2/milestone2_update.tex), [PDF](milestone2/milestone2_update.pdf)) connects the original benchmark, companion and drought-weighted design for the course submission.
 
 Every research document has a numbers table that gives a source for each number. Documents marked **VERIFIED** were re-checked line by line by an independent fact-checking pass. The others were not fact-checked because the run was trimmed to save usage, so check their key numbers before presenting.
@@ -39,6 +65,8 @@ Every research document has a numbers table that gives a source for each number.
 | M2 showcase follow-up: liquidity, cover design, excess rain, two-month what-if | team | [analysis/22_making_it_better.md](analysis/22_making_it_better.md) | done 2026-11-05 |
 | M3 direction: exotic payoffs (insurance derivative layer on binary contracts) | team | [analysis/23_exotic_payouts.md](analysis/23_exotic_payouts.md) | done 2026-11-08 |
 | M3: contract design (equal premium, holdout term sheet, utility-optimal payout), the designer tab and the advisor | team | [analysis/24_contract_design.md](analysis/24_contract_design.md) | done 2026-11-09 |
+| Expansion research: uninsured farmers, multi-sector weather market maker, counterparty netting backtest | team | [analysis/25_weather_hedging_expansion.md](analysis/25_weather_hedging_expansion.md), notes in [research/expansion_notes/](research/expansion_notes/) | draft, second pass and logic reviews 2026-11-20 |
+| Expansion follow-up: the two-way market structure, and the capital, costs, gains and losses of an insurer or other intermediary | team | [analysis/26_intermediary_capital.md](analysis/26_intermediary_capital.md) | draft 2026-11-20 |
 
 ## Study sites
 
@@ -187,6 +215,40 @@ Doc 24. Same farms and years; CRRA farmer with risk aversion 2, a 20% price load
 - **The term sheet is stable out of sample** (bin payouts move 0.02 per $1, premiums 1%); the farmer's basis risk is worse on 2001-2025 (linear 0.52 to 0.41, quadratic 0.43 to 0.25; Nov-Jan 0.65 to 0.56 and 0.56 to 0.48), the same whether the bins are fitted on the training years or on all years.
 - **The utility-optimal payout is doc 23's convex ladder at a fair price and a deep-drought digital at Kalshi's load:** 5 bins paying for 28% of the month's value with no load, 1 bin for 7% at a 20% load (CE gain 1.0% of value; 21 of 132 farm-months buy nothing). The exponential shape captures 93% of the optimum's value, the quadratic 90%, PRF's linear shape 67%; the raw optimum overfits (the exponential beats it out of sample in 42 of 132 farm-months), so the product is a smooth convex shape sized at about a quarter of the month's value for a 7-8% premium.
 - **In the app:** a "Design a contract" tab (nine shapes, term sheet, ticket, fill, basis risk, and equal-payout/equal-premium comparison) and an "Ask the advisor" tab. `?demo=exotic` runs the designer. `?demo=advisor` runs the rule-based path. The Claude tool-use path has scripted-client tests but was not tested against the live API; crop value defaults are rough and unverified (doc 24).
+
+## Expansion research (2026-11-19, second pass 2026-11-20)
+Doc 25. Six web research tracks (uninsured farmers, venues, ski/snow, market-maker model, other sectors) plus a netting backtest on 1951-2025 station data (`scripts/run_expansion_netting.py`), then four independent gap reviews (products and business models, segments and geographies, data and contract design, risks and fact-check).
+
+- **Bridge insurance abroad is a no.** Kalshi restricts the best-studied index-insurance countries, its one non-US farm-region contract (Saskatchewan) has never traded, and smallholder premiums (about $16) are about 60x below Kalshi's $1,000 wire minimum. At home it needs a wholesale buyer: deferring premium to harvest raised take-up from 5% to 72% in Kenya (Casaburi & Willis 2018).
+- **Pairing opposite hedgers mostly buys diversification.** A same-station farmer put plus venue call needs 1.74 capital95 per premium against 3.57 for one put, but two farmer puts 1,000+ mi apart already need 1.96. The opposite-side benefit is in the worst year (2.16 vs 3.50) and exists only on an insurer/MGA book, since Kalshi fully collateralizes.
+- **Climate drift and ENSO are common factors that pooling cannot remove.** Recent-window or trend pricing brings pair loss ratios to 1.01-1.05. With ONI at +2.46 (Aug-Oct 2026), history-priced Texas/Southeast winter wet calls are 35-48% underpriced.
+- **Ranking:** (1) wholesale Companion to ag lenders, co-ops and hay buyers plus structuring software; (2) Northeast/Midwest city snow book on an insurance balance sheet; (3) south-central winter rain pairing with feedlots, construction and wet-book insurers as the wet side. Pilot: zero-basis weather promotions at a Kalshi station. Drop: international retail, ski resorts, single restaurants, temperature books on Kalshi.
+- **Fact-check corrections:** individual farmers need over $5M invested (hedging) to be eligible contract participants for OTC swaps; Kalshi lists 536 climate series, including 36-city daily rain and resort-reported snow (some settled on Vail's own reports); daily rain rules count missing data as 0 in, which pays the dry side.
+- **Demand, from measured losses (2026-11-19).** OpenTable 2025-26 daily data: a day with at least 0.10 in of airport rain cuts seated diners 4.4% (3.3-5.5%), dinner-hour rain 6.5%, with no rebound; about $219 of sales per rainy day for a $1.8M restaurant. MLB open-air parks lose 2.4-3.7% of attendance on rainy played games plus rainouts, about $97k per rainy home date. Loss-based demand model (`scripts/run_weather_demand.py`): rational cash-frame demand is near zero for every wet segment (WTP about 1.00-1.04x expected payout against Kalshi's 1.2x), ranchers about $12M a year (WTP 1.42x). Best guess for restaurants with a POS-embedded dinner-rain cover: 2% take-up, $5.8M a year in the Kalshi metros ($14.5M nationally), about 17x the resting YES depth, but only about 1:15 against rancher premium at the ranchers' own stations and months.
+- **Second pass and logic reviews (2026-11-20).** Three new-lens tracks and three independent Fable reviews changed the conclusions.
+  - **Lenders are not the buyer of the hedge.** They showed no drought charge-off spike in 2011-12 or 2022-23 (bank ag charge-offs 0.24-0.25%), and their regulator treats risk-increasing derivatives as unsafe. Their role is to distribute and finance the premium.
+  - **Pooling has a ceiling.** Lender-book HE for 40 farms around one station is 0.65-0.77 against 0.53-0.62 for the median farm, and the gain stops at about 10 farms.
+  - **Kalshi already nets same-event pairs.** Monthly rain events carry the `DIRECNET` collateral tag (opt-in directional collateral return), and Kalshi pays 3.5% APY.
+  - **Texas already insures Nov-Feb under PRF.** Those intervals hold 27% of liability, so rancher demand is biased high.
+  - **Winter cannot be locked in.** Monthly markets list at the start of each month.
+  - **Solar is the best wet-side partner but the wrong index.** Listed rain removes 9% of a plant's variance.
+  - **The ENSO pricing test has almost no power** in November.
+- **Head-to-head (17 strategies, `scripts/run_expansion_compare.py`).** No clear winner. A loose pack leads, within 0.2 on the weak-link score: 508(h), structuring software for MGAs and carriers, a snow Companion for plow contractors, consumer-embedded guarantees, and contract designs sold to Kalshi. Without the Dec 15 deadline criterion, 508(h) leads (first in 63% of draws). Own-book pairings rank #10 or lower, and lenders holding their own book rank #12. The recommended combination is "fix the menu (contract designs to Kalshi, 508(h) to RMA), sell the engine, seed the book (single-side Companions plus an on-exchange maker; paper-trade this winter, sell in the next La Niña)".
+- **Bias check (is the report leaning on PRF because PRF has the data?).** Partly, yes.
+  - Ranchers were scored in a narrow wealth frame and the other segments in a strict cash frame. Frame-matched, wet-side demand is about $134M a year against ranchers' $14M.
+  - Measured weather losses are far larger outside farming: restaurants about $3.2B a year of profit, against $0.2B for ranchers near Kalshi stations.
+  - In the data-neutral ranking the on-exchange market maker (the original idea) rises from #6 to #2, and the rancher Companion falls to #10.
+  - Restaurants, ski resorts and international stay low for measured reasons: no matching listed contract, carrier or ECP rules, Kalshi country restrictions.
+- **Not measured:** real purchase behavior in any non-farm segment; snow-contractor HE; whether Kalshi prices El Niño (the December books are the test).
+
+## Intermediaries and capital (2026-11-20)
+Doc 26 (`scripts/run_intermediary_capital.py`). It prices the middle seat between dry-side ranchers (puts) and wet-side venues (calls) on doc 25's contracts, for five books and three risk-holding intermediaries. Capital is set at 1-in-200, from a copula fitted to 1951-2025 station rain.
+
+- **Balanced hypothetical flow cuts modeled capital about 60%.** On a $10M-a-year south-central Nov-Feb book, balanced wet premium cuts our Kalshi maker's capital from $39.6M to $15.2M and a lean carrier's from $28.1M to $9.6M. Break-even seller loads fall from 14% to 6% and 9%. The low-wet-demand 1:80 scenario saves little; it is not observed purchase flow and is sensitive to the wealth framing.
+- **A fronted insurer/MGA is the costliest middle in this model.** About 33% of premium goes to fronting, commission, tax and admin, giving 1.49-1.59 per $1 expected payout. Doc 09's direct-Kalshi modeled reference is **1.09 all-in**, with taker fees included once; sampled subsidized PRF costs 0.61. Capital costs the insurer only 0-7% of premium in these scenarios.
+- **Kalshi's netting helps a maker, diversification helps a carrier.** Maker break-even: 14% ranch-only, 11% national puts, 5% national balanced. Lean carrier: 14%, 11%, 9%.
+- **Drift is the biggest loss.** Priced on 1951-1995, the south-central books paid 1.18-1.22 per $1 of expected payout in 1996-2025. Every intermediary loses money there at 9% and 20% loads, about $23M in the 2008 season alone on the ranch book. Only the national balanced book is profitable out of sample.
+- **Verdict.** Intermediaries pay for themselves when they bring buyers (brokers, premium financiers: about 4% of premium for pay-at-harvest), bring the other side, or bring a subsidy (508(h), not modeled). A risk-holding insurer for ranchers alone does not.
 
 ## Next steps
 The full roadmap (wet-side cover, two-month mock market, national coverage, loss-based target, temperature, demo-exchange orders, liquidity plan) is in [DEMO.md](DEMO.md#roadmap-expanding-on-the-showcase-milestone-iii-and-beyond). Near-term:

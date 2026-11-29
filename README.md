@@ -4,6 +4,14 @@
 
 Team: Maya, Evan, Jack.
 
+**Paper-evidence branch (2026-11-22):** start with
+[the paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) for the branch map, offline
+commands, actual PRF curves, matched-budget and PRF-kept comparisons, direct risk
+optimization, loss/liquidity audits, and the Chipata feasibility pilot. The latest
+[direct-optimization study](docs/analysis/34_direct_tail_optimization.md) selects methods
+using earlier years and reports all curve/price/loss sensitivities. These preserve the app and prior results;
+no new team direction is implied. The guide links outreach drafts and calculation sources.
+
 We set out to build a platform that lets a farmer approximate USDA rainfall-index insurance
 (Pasture, Rangeland, Forage, or PRF) with a portfolio of Kalshi weather event contracts, and
 to measure where the remaining coverage error comes from.
@@ -44,7 +52,7 @@ for the evidence index; [docs/MILESTONE_2.md](docs/MILESTONE_2.md) and the
 
 | Path | Contents |
 |---|---|
-| `AGENTS.md` | Handoff for new contributors and agents |
+| `AGENTS.md` | Contribution and reproduction guidance |
 | `docs/00_OVERVIEW.md` | Milestone overview, status, headline findings |
 | `docs/DEMO.md`, `docs/MILESTONE_2.md` | Demo script + roadmap; Milestone II summary |
 | `docs/milestone2/` | Milestone II write-up, November 12 update, and PDFs |
