@@ -36,6 +36,7 @@ CVaR-improvement bound.
 - 2026-11-20: Doc 25 second pass: lenders are distributors, not hedgers; Kalshi nets same-event collateral; head-to-head of 17 strategies finds a loose pack led by 508(h), structuring software and a snow Companion, with own-book pairings at #10 or lower. Three independent logic reviews: sound with fixes, applied.
 - 2026-11-19: Expansion research (doc 25): bridge insurance for uninsured farmers fails abroad and needs a wholesale buyer at home; pairing opposite weather hedgers mostly buys ordinary diversification, with its real value in the worst year and only on an insurer's own book (Kalshi fully collateralizes). Ranked: wholesale Companion to lenders/co-ops, a city snow book, then a south-central winter rain pairing. See [Expansion research](#expansion-research-2026-11-19-second-pass-2026-11-20).
 - 2026-11-12: Milestone II update ([TeX](milestone2/milestone2_update.tex), [PDF](milestone2/milestone2_update.pdf)) connects the original benchmark, companion and drought-weighted design for the course submission.
+- 2026-11-28: Two follow-up questions for the final paper. Doc 35 asks what a seller of rain cover would charge for the cash locked in Kalshi's fully collateralized contracts. Docs 36-37 ask whether New York City restaurants and shops could use Kalshi's daily rain and daily high-temperature contracts as weather cover. See [Follow-up research](#follow-up-research-2026-11-28). Doc numbers 25-34 are used by parallel work on other branches, so these start at 35.
 
 Every research document has a numbers table that gives a source for each number. Documents marked **VERIFIED** were re-checked line by line by an independent fact-checking pass. The others were not fact-checked because the run was trimmed to save usage, so check their key numbers before presenting.
 
@@ -67,6 +68,8 @@ Every research document has a numbers table that gives a source for each number.
 | M3: contract design (equal premium, holdout term sheet, utility-optimal payout), the designer tab and the advisor | team | [analysis/24_contract_design.md](analysis/24_contract_design.md) | done 2026-11-09 |
 | Expansion research: uninsured farmers, multi-sector weather market maker, counterparty netting backtest | team | [analysis/25_weather_hedging_expansion.md](analysis/25_weather_hedging_expansion.md), notes in [research/expansion_notes/](research/expansion_notes/) | draft, second pass and logic reviews 2026-11-20 |
 | Expansion follow-up: the two-way market structure, and the capital, costs, gains and losses of an insurer or other intermediary | team | [analysis/26_intermediary_capital.md](analysis/26_intermediary_capital.md) | draft 2026-11-20 |
+| Follow-up: cost of capital locked in Kalshi collateral | team | [research/35_cost_of_capital.md](research/35_cost_of_capital.md), `scripts/run_cost_of_capital.py` | DRAFT 2026-11-28, not fact-checked |
+| Follow-up: weather cover for outdoor restaurants and shops, New York City first | team | [research/36_outdoor_business_weather_cover.md](research/36_outdoor_business_weather_cover.md), [analysis/37_nyc_weather_activity.md](analysis/37_nyc_weather_activity.md), `scripts/run_nyc_weather_activity.py` | DRAFT 2026-11-28, not fact-checked; activity data are proxies, not sales |
 
 ## Study sites
 
@@ -250,6 +253,31 @@ Doc 26 (`scripts/run_intermediary_capital.py`). It prices the middle seat betwee
 - **Drift is the biggest loss.** Priced on 1951-1995, the south-central books paid 1.18-1.22 per $1 of expected payout in 1996-2025. Every intermediary loses money there at 9% and 20% loads, about $23M in the 2008 season alone on the ranch book. Only the national balanced book is profitable out of sample.
 - **Verdict.** Intermediaries pay for themselves when they bring buyers (brokers, premium financiers: about 4% of premium for pay-at-harvest), bring the other side, or bring a subsidy (508(h), not modeled). A risk-holding insurer for ranchers alone does not.
 
+## Follow-up research (2026-11-28)
+Three DRAFT docs written from sourced working notes in `research_notes/`. None has had an independent fact-check pass; each number carries its researcher's tag (read, search snippet only, or own calculation).
+
+Two parallel drafts on unmerged branches overlap with these and have not been reconciled with them: doc 26 (what an intermediary in a two-way rain market would cost, branch `research/intermediary-capital`) and doc 25 (weather hedging expansion, including rain effects on restaurant reservations, branch `research/expansion-options`). Docs 35-37 were written without them. Where they were compared, the restaurant rain effect agrees and the capital-cost figure differs because the books differ; see the open-questions sections of docs 35 and 36.
+
+**Cost of capital (doc 35).** What a seller of rain cover would add to the premium because its cash is locked at Kalshi until settlement. These are break-even prices from a model (`scripts/run_cost_of_capital.py`), not markups observed in the market, and they exclude any pay for bearing the drought risk itself.
+
+- **Rules today:** every Kalshi contract is fully collateralized, with netting only inside one event and no credit for diversifying across cities or months. Kalshi pays one variable rate (3.50% in November 2026) on cash and open positions, and nothing extra on long-dated markets. Whether institutional accounts receive it is not public. A filing of 2026-09-22 to let institutions post less than full collateral was not confirmed approved.
+- **Monthly contracts:** on the nine PRF Companion hedges ($134,251 limit, $51,006 fair premium, $83,245 seller collateral), rolled month by month, the load is 0.6% to 1.6% of fair premium at required returns of 8% to 15% (1.1% to 2.1% if the account earns no interest). That is below the 3.9% taker fee and the 5.9% half-spread on the same hedges.
+- **Lock-up length is the main lever:** selling the whole year at PRF's 1 December sign-up raises the load to 3.9% to 9.3% (6.7% to 12.0% with no interest).
+- **Rare payouts multiply it:** cover that pays 1 month in 20 needs 7.1% for one month and 86.8% for 13 months at an 8% required return.
+- **Insurers:** "traditional insurers do not tie up capital" is half right. They hold capital against the whole portfolio (about $1.29 per $1 of annual premium for US property and casualty insurers in 2025), not each policy's full payout. On this book a conventional insurer would hold 0.19 to 0.46 of the limit where Kalshi holds 0.62.
+
+**Outdoor restaurants and shops, New York City first (docs 36-37).** Whether Kalshi's New York daily rain and daily high-temperature contracts could serve as weather cover for a business. Doc 36 is the research (existing products, published studies, the contracts and their order books, law, and a check of two articles the team had read). Doc 37 is the team's own data pass (`scripts/run_nyc_weather_activity.py`). Every activity series in it is a proxy, mainly OpenTable seated diners; none is sales.
+
+- **Verdict:** not viable today for the typical New York restaurant or shop. One narrow version stays open: rain cover for venues whose trade is outdoor or walk-in, in April to October, on a contract that pays on rain during service hours.
+- **Exposure is small on an ordinary rain day:** seated diners -4.7% [-6.1, -3.3] (95% interval; 239 rain days, 2021-07 to 2023). Card spending on food and accommodation -1.0% [-3.1, +1.0], not distinguishable from zero.
+- **Amount, timing and outdoor seating make it larger:** -8.7% at 0.5 inch or more; -6.6% when rain fell between 11:00 and 22:00 against +0.1% when it all fell outside those hours; -20.4% [-28.2, -12.7] on summer 2020 rain days when only outdoor seating was legal (29 days, pandemic). A snow day is -13.8% (11 days).
+- **Hedge test, before price, fees and liquidity:** the daily rain contract has HE 0.063 [0.039, 0.094] over the year and 0.097 in April to October (90% intervals, leave one year out of three). The daily high-temperature contract has HE -0.015 [-0.036, 0.006], not distinguishable from zero, because Kalshi re-centres its brackets on the forecast each day. A hypothetical contract paying by rain amount tracks 69% of the weather-driven part of diners, against 24% for the listed yes/no contract.
+- **Contract fit:** both contracts settle on Central Park, 2 to 8 miles from the dining districts, and are listed only the day before. On 35% of the days the rain contract would pay, no rain fell between 11:00 and 22:00. On 2026-11-28 about $500 to $1,000 of payout could be bought near the quote.
+- **Market:** no subsidized incumbent. Event-style hourly rain insurance sells at roughly 2% to 12% of the limit; nothing was found built for a patio or a shop.
+- **New contracts:** on 2026-11-26 Kalshi listed season-long counts of days with rain in business hours for New York (1 December to 1 June). Their books were empty when sampled.
+- **Law (not legal advice):** a business buying the contract holds a derivative. A platform that promises a payment tied to a customer's rainy day is, on the sources read, selling insurance in New York.
+- **Against the farm case:** the subsidy and the distance are gone, thin books remain, and three problems are new: time of day, a price that already holds the forecast, and a small exposure.
+
 ## Next steps
 The full roadmap (wet-side cover, two-month mock market, national coverage, loss-based target, temperature, demo-exchange orders, liquidity plan) is in [DEMO.md](DEMO.md#roadmap-expanding-on-the-showcase-milestone-iii-and-beyond). Near-term:
 
@@ -258,6 +286,7 @@ The full roadmap (wet-side cover, two-month mock market, national coverage, loss
 3. **Second post-rewards order-book snapshot**, to confirm doc 12's one-day result and refresh doc 22's depth numbers (`scripts/pull_kalshi.py`, `scripts/compare_orderbook_snapshots.py`).
 4. **Final report (due 2026-12-15):** validate the proposed payouts against observed farm losses and farmer risk preferences, then test liquidity capacity and the two-month/half-inch contract proposals. The current utility results depend on modeled preferences and the saved 2026-11-02 order book.
 5. **Contract design (docs 23-24):** the designer and the advisor are on the app screen. Next: run the advisor against the live API with a key and tune its prompt on real farmer phrasings, ask farmers about risk preference (the one input the utility model guesses), and pitch half-inch strikes plus a market maker for the 1-inch strike that every convex product loads.
+6. **Follow-up research (docs 35-37):** all three are DRAFT and need a fact-check pass before their numbers are quoted. For the outdoor-business question, the two steps that would change the answer are venue-level sales from a point-of-sale or reservation partner, and tracking Kalshi's New York business-hours count contracts through spring 2027. For cost of capital, state the seller-side price of listing contracts 6-12 months ahead wherever the paper proposes earlier listing.
 
 Open loose ends from Milestone 1 (low priority):
 - **Luo SSRN numbers** (doc 10) are still unverified; download the PDF in a browser.
@@ -286,6 +315,7 @@ Open loose ends from Milestone 1 (low priority):
 - `scripts/` runnable entry points that pull data and regenerate every result
 - `data/processed/` small derived datasets (committed); `data/raw/` downloads (gitignored, recreated by scripts)
 - `archive/` alternate-topic research and links to parallel work still under review
+- `research_notes/` working notes behind docs 35-37: sources, per-claim verification tags, and the small scripts behind the researchers' own calculations
 - `tests/` pytest checks (379 passing)
 
 ## How to reproduce
@@ -298,5 +328,8 @@ Open loose ends from Milestone 1 (low priority):
 .venv/bin/python scripts/run_replication.py       # doc 08
 .venv/bin/python scripts/run_scenarios.py         # doc 04b
 .venv/bin/python scripts/run_payout_comparison.py # doc 09
+# Follow-up research (2026-11-28)
+.venv/bin/python scripts/run_cost_of_capital.py           # doc 35, ~30 s, no network
+.venv/bin/python -I scripts/run_nyc_weather_activity.py   # doc 37; first run downloads ~60 MB (~6 min), reruns ~15 s
 ```
 Milestone 2 and companion scripts (docs 15-22) and their run times are listed in [MILESTONE_2.md](MILESTONE_2.md#reproduce).

@@ -1,0 +1,128 @@
+series,rank,target,contract,status,n_months,sd_month_pct,he_total,he_weather,weather_share_of_total,level,months,sd_weather_month_pct,he_weather_implied
+ot_diners,2,sum of daily deviations,daily rain yes/no,listed,26,5.046167811316279,0.00510484798999189,0.2873792578343748,0.20488306697438496,monthly sums of daily deviations,,,
+ot_diners,2,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,26,5.046167811316279,0.13960019738817286,0.30312787823971477,0.20488306697438496,monthly sums of daily deviations,,,
+ot_diners,2,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,26,5.046167811316279,0.16383890252875,0.6247715594391305,0.20488306697438496,monthly sums of daily deviations,,,
+ot_diners,2,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,26,5.046167811316279,0.10761149480290289,0.632892061873435,0.20488306697438496,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,daily rain yes/no,listed,14,1.8097095782241324,0.03651067444526013,0.17302243393865457,0.033794629216765015,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,daily rain yes/no (ladder days),listed,13,1.84222649382547,0.025207939419815806,0.0782005963453718,-0.013850313063466624,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,daily high-temp ladder (6 markets),listed,13,1.84222649382547,0.01924881734877859,0.03089979463013115,-0.013850313063466624,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,rain + high-temp ladder,listed,13,1.84222649382547,0.022272686129210628,0.05557350254944449,-0.013850313063466624,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,14,1.8097095782241324,0.0625737234698972,0.2718835660459755,0.033794629216765015,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,14,1.8097095782241324,0.10834839893037895,0.35557476426925694,0.033794629216765015,monthly sums of daily deviations,,,
+ot_online_only,2,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,14,1.8097095782241324,0.08314146915055443,0.40238921268211436,0.033794629216765015,monthly sums of daily deviations,,,
+gmob_retail_rec,3,sum of daily deviations,daily rain yes/no,listed,27,2.6341424935356157,0.09351677933201108,0.3793361412235544,0.34265182083512136,monthly sums of daily deviations,,,
+gmob_retail_rec,3,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,27,2.6341424935356157,0.2477647008208841,0.5482905540004768,0.34265182083512136,monthly sums of daily deviations,,,
+gmob_retail_rec,3,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,27,2.6341424935356157,0.35262237111717876,0.8518963800725471,0.34265182083512136,monthly sums of daily deviations,,,
+gmob_retail_rec,3,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,27,2.6341424935356157,0.29947453097441845,0.8962951093148102,0.34265182083512136,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,daily rain yes/no,listed,66,3.358100473763939,-0.023602451418082593,0.17943001391545754,0.09725358836212739,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,daily rain yes/no (ladder days),listed,44,2.987632570319667,-1.537004772478312e-05,0.35233201600275577,0.04126039880877552,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,daily high-temp ladder (6 markets),listed,44,2.987632570319667,-0.032677765934780556,-0.10405631860035824,0.04126039880877552,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,rain + high-temp ladder,listed,44,2.987632570319667,-0.027058409908957026,0.3220225295346414,0.04126039880877552,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,66,3.358100473763939,0.07066578731777196,0.438280682602158,0.09725358836212739,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,66,3.358100473763939,0.05563770332941209,0.595683608348524,0.09725358836212739,monthly sums of daily deviations,,,
+subway_eve_dining,4,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,66,3.358100473763939,0.03362136329522514,0.703402961791445,0.09725358836212739,monthly sums of daily deviations,,,
+bb_peds,5,sum of daily deviations,daily rain yes/no,listed,21,6.76486249512571,-0.3580572105067006,-0.138581267091749,-0.03333688803744295,monthly sums of daily deviations,,,
+bb_peds,5,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,21,6.76486249512571,0.16705215119441263,0.29286416127842785,-0.03333688803744295,monthly sums of daily deviations,,,
+bb_peds,5,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,21,6.76486249512571,-0.07105316334716338,0.3980429282111906,-0.03333688803744295,monthly sums of daily deviations,,,
+bb_peds,5,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,21,6.76486249512571,-0.3170113899360527,0.3409170545584701,-0.03333688803744295,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,daily rain yes/no,listed,95,7.5228188100555,0.044518684004757225,0.2948211591911436,0.25487303809209927,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,daily rain yes/no (ladder days),listed,43,9.117669376475202,0.18989570265332634,0.47775078714241004,0.2639408838453128,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,daily high-temp ladder (6 markets),listed,43,9.117669376475202,-0.03592154710834472,-0.08747341383506657,0.2639408838453128,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,rain + high-temp ladder,listed,43,9.117669376475202,0.16671398714554408,0.4616528639344889,0.2639408838453128,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,95,7.5228188100555,0.14125823535698623,0.19850255549022022,0.25487303809209927,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,95,7.5228188100555,0.19152169472070202,0.49123016625635096,0.25487303809209927,monthly sums of daily deviations,,,
+ferry,5,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,95,7.5228188100555,0.09193482614544968,0.4026690492886522,0.25487303809209927,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,daily rain yes/no,listed,64,2.7185943871326077,-0.027466819348620053,0.16177573285179236,0.1134309036586858,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,daily rain yes/no (ladder days),listed,44,2.3934896428995884,-0.022671349470491542,0.48223205027976956,0.03674615548350968,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,daily high-temp ladder (6 markets),listed,44,2.3934896428995884,-0.009594914812373068,-0.11780505078252057,0.03674615548350968,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,rain + high-temp ladder,listed,44,2.3934896428995884,-0.027544183866267336,0.437768720387294,0.03674615548350968,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,64,2.7185943871326077,0.05686526324429719,0.3886555799895739,0.1134309036586858,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,64,2.7185943871326077,0.03825166292248494,0.5429970816984941,0.1134309036586858,monthly sums of daily deviations,,,
+subway,5,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,64,2.7185943871326077,0.06549166080141222,0.8704287572660291,0.1134309036586858,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,daily rain yes/no,listed,133,7.362239805414171,0.06030301059530796,0.18319007001909404,0.6574237366284734,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,daily rain yes/no (ladder days),listed,39,6.257757039902531,0.10366609401802418,0.36028927339759287,0.5647880385563222,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,daily high-temp ladder (6 markets),listed,39,6.257757039902531,-0.05814376304744151,-0.1080669141428694,0.5647880385563222,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,rain + high-temp ladder,listed,39,6.257757039902531,0.08962050683472267,0.3117235811716893,0.5647880385563222,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,fixed temperature thresholds (not listed),hypothetical,133,7.362239805414171,0.3784805715833638,0.4576078188182625,0.6574237366284734,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,rain + fixed thresholds (not listed),hypothetical,133,7.362239805414171,0.48463730474421207,0.6852437932485527,0.6574237366284734,monthly sums of daily deviations,,,
+bike_bridges,5,sum of daily deviations,"rain amount contract, 5 rain bins + 4 snowfall bins (not listed)",hypothetical,133,7.362239805414171,0.15679120956539172,0.320223860996646,0.6574237366284734,monthly sums of daily deviations,,,
+ot_diners,2,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,0.9874897589274148,0.16714129248503784
+ot_diners,2,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,0.9874897589274148,0.24985190578834682
+ot_diners,2,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,0.9874897589274148,0.2720213620649691
+ot_diners,2,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.9874897589274148,0.5741847728521378
+ot_diners,2,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.9874897589274148,0.727641405248943
+ot_diners,2,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7744035874224411,0.4495033748128181
+ot_diners,2,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7744035874224411,0.48525827210321204
+ot_diners,2,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7744035874224411,0.586595316620532
+ot_diners,2,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7744035874224411,0.2498791804557543
+ot_diners,2,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7744035874224411,0.5805445295810029
+ot_online_only,2,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,0.5387895886515748,0.008840500067990087
+ot_online_only,2,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,0.5387895886515748,0.11205125224795087
+ot_online_only,2,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,0.5387895886515748,0.11985508178419635
+ot_online_only,2,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.5387895886515748,0.5074594464599357
+ot_online_only,2,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.5387895886515748,0.5539905661358873
+ot_online_only,2,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.39726196215573767,0.02014654137846783
+ot_online_only,2,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.39726196215573767,0.21857502524745354
+ot_online_only,2,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.39726196215573767,0.23969715221731647
+ot_online_only,2,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.39726196215573767,0.28842709797816934
+ot_online_only,2,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.39726196215573767,0.3791624389194841
+gmob_retail_rec,3,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,1.1790801822425625,0.15570909576847003
+gmob_retail_rec,3,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,1.1790801822425625,0.18332924612548607
+gmob_retail_rec,3,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,1.1790801822425625,0.21339001373251598
+gmob_retail_rec,3,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,1.1790801822425625,0.7117598866269934
+gmob_retail_rec,3,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,1.1790801822425625,0.8678766225286779
+gmob_retail_rec,3,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7323763471152115,0.6120373604349654
+gmob_retail_rec,3,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7323763471152115,0.4745909408980731
+gmob_retail_rec,3,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7323763471152115,0.6823831766993946
+gmob_retail_rec,3,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7323763471152115,0.2170652545957802
+gmob_retail_rec,3,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7323763471152115,0.695244697946056
+subway_eve_dining,4,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,0.9353803998852781,0.17342145915295382
+subway_eve_dining,4,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,0.9353803998852781,0.3236785815845542
+subway_eve_dining,4,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,0.9353803998852781,0.3335759382148267
+subway_eve_dining,4,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.9353803998852781,0.5682326681701456
+subway_eve_dining,4,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.9353803998852781,0.7540637912025999
+subway_eve_dining,4,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7130844970785533,0.47426506416859715
+subway_eve_dining,4,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7130844970785533,0.5890586295791947
+subway_eve_dining,4,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7130844970785533,0.6700588008863668
+subway_eve_dining,4,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7130844970785533,0.1369079492117371
+subway_eve_dining,4,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.7130844970785533,0.5850978161513332
+bb_peds,5,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,5.838635113277619,0.20935775765814135
+bb_peds,5,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,5.838635113277619,0.26923223462777823
+bb_peds,5,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,5.838635113277619,0.3040439619510147
+bb_peds,5,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,5.838635113277619,0.5499552488975824
+bb_peds,5,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,5.838635113277619,0.7682768765994719
+bb_peds,5,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.504437888644423,0.48352957752757786
+bb_peds,5,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.504437888644423,0.4514286741051209
+bb_peds,5,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.504437888644423,0.5772236866691476
+bb_peds,5,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.504437888644423,0.17013471821684634
+bb_peds,5,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.504437888644423,0.629388413168593
+ferry,5,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,5.358709286407783,0.280414708834838
+ferry,5,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,5.358709286407783,0.25559686292466466
+ferry,5,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,5.358709286407783,0.3390518170329385
+ferry,5,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,5.358709286407783,0.5554940600814193
+ferry,5,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,5.358709286407783,0.7645423538650655
+ferry,5,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.790255632574071,0.5497300277326725
+ferry,5,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.790255632574071,0.33102969527229986
+ferry,5,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.790255632574071,0.5679880050249928
+ferry,5,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.790255632574071,0.32842312444573274
+ferry,5,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.790255632574071,0.6676284734333686
+subway,5,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,0.5536397302454827,0.1766100499951846
+subway,5,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,0.5536397302454827,0.2931323498485081
+subway,5,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,0.5536397302454827,0.30949000833436535
+subway,5,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.5536397302454827,0.5950128156077579
+subway,5,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,0.5536397302454827,0.799716640846544
+subway,5,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.3969052535054276,0.5365979085981307
+subway,5,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.3969052535054276,0.6268688633744841
+subway,5,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.3969052535054276,0.7318504380229549
+subway,5,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.3969052535054276,0.10478600656857406
+subway,5,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,0.3969052535054276,0.6186349181480476
+bike_bridges,5,,strip of daily rain contracts (rain-day count),listed,430,,,,,"model-implied weather month, 1991 on",all months,7.086487974452354,0.15525973661042236
+bike_bridges,5,,"monthly rain ladder, above 1-8 in",listed,430,,,,,"model-implied weather month, 1991 on",all months,7.086487974452354,0.1748155142972847
+bike_bridges,5,,rain-day count + monthly ladder,listed,430,,,,,"model-implied weather month, 1991 on",all months,7.086487974452354,0.2072731987145907
+bike_bridges,5,,fixed temperature day counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,7.086487974452354,0.721325110580342
+bike_bridges,5,,rain-day count + fixed temperature counts (not listed),hypothetical,430,,,,,"model-implied weather month, 1991 on",all months,7.086487974452354,0.8635872359669201
+bike_bridges,5,,strip of daily rain contracts (rain-day count),listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.551046741880809,0.5782502058776395
+bike_bridges,5,,"monthly rain ladder, above 1-8 in",listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.551046741880809,0.3866693416646855
+bike_bridges,5,,rain-day count + monthly ladder,listed,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.551046741880809,0.6127311993314251
+bike_bridges,5,,fixed temperature day counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.551046741880809,0.27196095856707614
+bike_bridges,5,,rain-day count + fixed temperature counts (not listed),hypothetical,252,,,,,"model-implied weather month, 1991 on",apr_oct,4.551046741880809,0.6904042368483958

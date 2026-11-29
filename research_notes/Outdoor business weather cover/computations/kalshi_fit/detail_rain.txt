@@ -1,0 +1,140 @@
+pull window: 2026-11-28T05:33:41.978622+00:00 -> 2026-11-28T05:35:37.094707+00:00
+
+###### KXRAIN | Where will it rain daily | open markets: 56
+ EVENT KXRAIN-26NOV27 | open 2026-11-26T10:11:00Z | close 2026-11-28T06:00:00Z | exp_expected 2026-11-29T04:59:59Z | latest_exp 2026-11-29T06:00:00Z | early_close True
+   title: Will it rain in St. Louis on Nov 27, 2026?
+   rules_primary: If the total precipitation at CLISTL in St. Louis in Nov 27, 2026 is strictly greater than 0 inches, then the market resolves to Yes.
+   rules_secondary: Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market as reported by the Weather Company.
+
+Reading weather data
+Data for CLISTL can be found at https://weather.com/kalshi.
+?Trace? amounts (T) and missing daily precipitation values are counted as 0 inches. 
+    KXRAIN-26NOV27-ABQ                 greater    floor=0 cap=None sub=Albuquerque                  bid=0.0000 x0.00 ask=0.0100 x3746.00 last=0.0100 vol=5708.35 v24=5708.35 oi=5598.40
+    KXRAIN-26NOV27-AUS                 greater    floor=0 cap=None sub=Austin                       bid=0.0000 x0.00 ask=0.0100 x6676.79 last=0.0100 vol=3171.51 v24=3151.51 oi=3171.51
+    KXRAIN-26NOV27-CHI                 greater    floor=0 cap=None sub=Chicago                      bid=0.9900 x98183.52 ask=1.0000 x0.00 last=0.9900 vol=11714.34 v24=10439.03 oi=10013.54
+    KXRAIN-26NOV27-CLL                 greater    floor=0 cap=None sub=College Station              bid=0.0000 x0.00 ask=0.0100 x7749.59 last=0.0100 vol=555.92 v24=537.92 oi=555.92
+    KXRAIN-26NOV27-DAL                 greater    floor=0 cap=None sub=Dallas                       bid=0.0000 x0.00 ask=0.0100 x7848.36 last=0.0100 vol=3956.64 v24=3956.64 oi=3956.64
+    KXRAIN-26NOV27-DEN                 greater    floor=0 cap=None sub=Denver                       bid=0.0000 x0.00 ask=0.0100 x925.00 last=0.0100 vol=13985.87 v24=13872.36 oi=10878.78
+    KXRAIN-26NOV27-HOU                 greater    floor=0 cap=None sub=Houston                      bid=0.0000 x0.00 ask=0.0100 x5497.77 last=0.0100 vol=1420.40 v24=1322.61 oi=1368.61
+    KXRAIN-26NOV27-LAX                 greater    floor=0 cap=None sub=Los Angeles                  bid=0.0000 x0.00 ask=0.0100 x5148.04 last=0.0100 vol=1834.55 v24=1370.94 oi=1606.55
+    KXRAIN-26NOV27-LV                  greater    floor=0 cap=None sub=Las Vegas                    bid=0.0000 x0.00 ask=0.0100 x4926.77 last=0.0100 vol=185.57 v24=185.57 oi=180.90
+    KXRAIN-26NOV27-MIN                 greater    floor=0 cap=None sub=Minneapolis                  bid=0.0000 x0.00 ask=0.0100 x1037.07 last=0.0100 vol=134264.33 v24=128867.26 oi=51577.20
+    KXRAIN-26NOV27-MKE                 greater    floor=0 cap=None sub=Milwaukee                    bid=0.9900 x201516.50 ask=1.0000 x0.00 last=0.9900 vol=187534.20 v24=174812.68 oi=87928.91
+    KXRAIN-26NOV27-NOLA                greater    floor=0 cap=None sub=New Orleans                  bid=0.0000 x0.00 ask=0.0100 x1727.49 last=0.0100 vol=1889.84 v24=1454.13 oi=1700.88
+    KXRAIN-26NOV27-OKC                 greater    floor=0 cap=None sub=Oklahoma City                bid=0.0000 x0.00 ask=0.0100 x8167.74 last=0.0100 vol=255.47 v24=243.12 oi=255.47
+    KXRAIN-26NOV27-SAN                 greater    floor=0 cap=None sub=San Diego                    bid=0.0000 x0.00 ask=0.0100 x4076.07 last=0.0100 vol=1285.21 v24=948.55 oi=996.59
+    KXRAIN-26NOV27-SATX                greater    floor=0 cap=None sub=San Antonio                  bid=0.0000 x0.00 ask=0.0100 x7587.23 last=0.0100 vol=502.24 v24=234.87 oi=374.14
+    KXRAIN-26NOV27-SEA                 greater    floor=0 cap=None sub=Seattle                      bid=0.9900 x77289.12 ask=1.0000 x0.00 last=0.9900 vol=15758.68 v24=15140.51 oi=7884.22
+    KXRAIN-26NOV27-SFO                 greater    floor=0 cap=None sub=San Francisco                bid=0.0000 x0.00 ask=0.0100 x896.94 last=0.0100 vol=3566.10 v24=3442.59 oi=3551.10
+    KXRAIN-26NOV27-SGF                 greater    floor=0 cap=None sub=Springfield                  bid=0.0000 x0.00 ask=0.0100 x1299.00 last=0.0100 vol=10338.28 v24=10035.12 oi=7011.43
+    KXRAIN-26NOV27-STL                 greater    floor=0 cap=None sub=St. Louis                    bid=0.0000 x0.00 ask=0.0100 x521.00 last=0.0100 vol=31839.62 v24=24510.46 oi=12783.16
+ EVENT KXRAIN-26NOV28 | open 2026-11-27T10:11:00Z | close 2026-11-29T05:00:00Z | exp_expected 2026-11-30T04:59:59Z | latest_exp 2026-11-30T05:00:00Z | early_close True
+   title: Will it rain in West Palm Beach on Nov 28, 2026?
+   rules_primary: If the total precipitation at CLIDJT in West Palm Beach in Nov 28, 2026 is strictly greater than 0 inches, then the market resolves to Yes.
+   rules_secondary: Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market as reported by the Weather Company.
+
+Reading weather data
+Data for CLIDJT can be found at https://weather.com/kalshi.
+?Trace? amounts (T) and missing daily precipitation values are counted as 0 inches. 
+    KXRAIN-26NOV28-ABQ                 greater    floor=0 cap=None sub=Albuquerque                  bid=0.0000 x0.00 ask=0.0200 x535.00 last=0.0300 vol=20.00 v24=20.00 oi=20.00
+    KXRAIN-26NOV28-ATL                 greater    floor=0 cap=None sub=Atlanta                      bid=0.0000 x0.00 ask=0.0100 x6026.00 last=0.0100 vol=523.51 v24=523.51 oi=450.00
+    KXRAIN-26NOV28-AUS                 greater    floor=0 cap=None sub=Austin                       bid=0.0000 x0.00 ask=0.0100 x9550.00 last=0.0000 vol=0.00 v24=0.00 oi=0.00
+    KXRAIN-26NOV28-BOS                 greater    floor=0 cap=None sub=Boston                       bid=0.1300 x42.00 ask=0.1400 x458.63 last=0.1300 vol=2271.50 v24=2271.50 oi=1584.98
+    KXRAIN-26NOV28-CHI                 greater    floor=0 cap=None sub=Chicago                      bid=0.2300 x138.38 ask=0.2600 x4.00 last=0.2600 vol=5224.08 v24=5224.08 oi=3197.47
+    KXRAIN-26NOV28-CLE                 greater    floor=0 cap=None sub=Cleveland                    bid=0.4000 x5.00 ask=0.4100 x114.16 last=0.4100 vol=6837.01 v24=6624.44 oi=3203.45
+    KXRAIN-26NOV28-CLL                 greater    floor=0 cap=None sub=College Station              bid=0.0000 x0.00 ask=0.0100 x6522.00 last=0.0300 vol=20.00 v24=20.00 oi=20.00
+    KXRAIN-26NOV28-CMH                 greater    floor=0 cap=None sub=Columbus                     bid=0.0300 x275.00 ask=0.0400 x2005.00 last=0.0400 vol=4953.22 v24=4950.88 oi=1860.46
+    KXRAIN-26NOV28-DAL                 greater    floor=0 cap=None sub=Dallas                       bid=0.0000 x0.00 ask=0.0100 x6021.00 last=0.0100 vol=538.00 v24=538.00 oi=528.00
+    KXRAIN-26NOV28-DC                  greater    floor=0 cap=None sub=Washington DC                bid=0.0000 x0.00 ask=0.0100 x1610.37 last=0.0100 vol=1186.40 v24=1186.40 oi=964.42
+    KXRAIN-26NOV28-DEN                 greater    floor=0 cap=None sub=Denver                       bid=0.5800 x135.00 ask=0.6100 x3.00 last=0.6100 vol=9073.67 v24=9073.66 oi=5005.49
+    KXRAIN-26NOV28-DTW                 greater    floor=0 cap=None sub=Detroit                      bid=0.0600 x518.77 ask=0.0700 x131.00 last=0.0600 vol=3724.33 v24=3724.33 oi=1389.56
+    KXRAIN-26NOV28-EWR                 greater    floor=0 cap=None sub=Newark                       bid=0.0000 x0.00 ask=0.0100 x1551.00 last=0.0100 vol=257.00 v24=257.00 oi=175.00
+    KXRAIN-26NOV28-HOU                 greater    floor=0 cap=None sub=Houston                      bid=0.0700 x66.77 ask=0.0800 x709.00 last=0.0800 vol=14426.82 v24=14426.82 oi=7045.73
+    KXRAIN-26NOV28-IND                 greater    floor=0 cap=None sub=Indianapolis                 bid=0.0300 x1500.47 ask=0.0500 x311.00 last=0.0400 vol=3085.04 v24=3085.04 oi=2493.04
+    KXRAIN-26NOV28-LAX                 greater    floor=0 cap=None sub=Los Angeles                  bid=0.0000 x0.00 ask=0.0100 x528.00 last=0.0100 vol=665.00 v24=665.00 oi=457.00
+    KXRAIN-26NOV28-LEX                 greater    floor=0 cap=None sub=Lexington                    bid=0.0000 x0.00 ask=0.0100 x1655.00 last=0.0100 vol=63.59 v24=63.59 oi=63.59
+    KXRAIN-26NOV28-LV                  greater    floor=0 cap=None sub=Las Vegas                    bid=0.0000 x0.00 ask=0.0100 x528.00 last=0.0100 vol=18.70 v24=18.70 oi=18.70
+    KXRAIN-26NOV28-MIA                 greater    floor=0 cap=None sub=Miami                        bid=0.0100 x177.61 ask=0.0200 x1615.00 last=0.0200 vol=2162.67 v24=2162.67 oi=772.78
+    KXRAIN-26NOV28-MIN                 greater    floor=0 cap=None sub=Minneapolis                  bid=0.0100 x505.00 ask=0.0300 x206.00 last=0.0100 vol=2335.63 v24=2154.86 oi=1094.63
+    KXRAIN-26NOV28-MKE                 greater    floor=0 cap=None sub=Milwaukee                    bid=0.2700 x944.15 ask=0.3000 x243.05 last=0.2900 vol=9047.30 v24=9026.14 oi=5624.96
+    KXRAIN-26NOV28-NOLA                greater    floor=0 cap=None sub=New Orleans                  bid=0.1300 x20.00 ask=0.1600 x131.00 last=0.1700 vol=13987.87 v24=13987.87 oi=10124.42
+    KXRAIN-26NOV28-NYC                 greater    floor=0 cap=None sub=New York City                bid=0.0000 x0.00 ask=0.0100 x1482.49 last=0.0100 vol=2316.90 v24=2316.90 oi=1234.05
+    KXRAIN-26NOV28-OKC                 greater    floor=0 cap=None sub=Oklahoma City                bid=0.0100 x10426.00 ask=0.0200 x839.00 last=0.0200 vol=6773.42 v24=6726.63 oi=6122.42
+    KXRAIN-26NOV28-PHIL                greater    floor=0 cap=None sub=Philadelphia                 bid=0.0100 x520.00 ask=0.0200 x1707.00 last=0.0200 vol=1232.86 v24=1232.86 oi=820.44
+    KXRAIN-26NOV28-PIT                 greater    floor=0 cap=None sub=Pittsburgh                   bid=0.7600 x114.00 ask=0.7700 x2.00 last=0.7500 vol=8272.90 v24=7841.90 oi=4576.48
+    KXRAIN-26NOV28-PVD                 greater    floor=0 cap=None sub=Providence                   bid=0.0500 x535.96 ask=0.0600 x212.29 last=0.0600 vol=1802.85 v24=1800.29 oi=919.75
+    KXRAIN-26NOV28-SAN                 greater    floor=0 cap=None sub=San Diego                    bid=0.0000 x0.00 ask=0.0200 x556.00 last=0.0300 vol=20.00 v24=20.00 oi=20.00
+    KXRAIN-26NOV28-SATX                greater    floor=0 cap=None sub=San Antonio                  bid=0.0000 x0.00 ask=0.0100 x6548.00 last=0.0100 vol=3.00 v24=3.00 oi=3.00
+    KXRAIN-26NOV28-SDF                 greater    floor=0 cap=None sub=Louisville                   bid=0.0000 x0.00 ask=0.0100 x1531.00 last=0.0300 vol=178.09 v24=178.09 oi=10.93
+    KXRAIN-26NOV28-SEA                 greater    floor=0 cap=None sub=Seattle                      bid=0.0700 x607.86 ask=0.0800 x114.26 last=0.0800 vol=6238.30 v24=6238.30 oi=3468.39
+    KXRAIN-26NOV28-SFO                 greater    floor=0 cap=None sub=San Francisco                bid=0.0100 x392.49 ask=0.0200 x1432.05 last=0.0100 vol=1035.64 v24=1035.64 oi=952.54
+    KXRAIN-26NOV28-SGF                 greater    floor=0 cap=None sub=Springfield                  bid=0.0700 x26.00 ask=0.0800 x614.00 last=0.0800 vol=7860.81 v24=7860.81 oi=4523.30
+    KXRAIN-26NOV28-STL                 greater    floor=0 cap=None sub=St. Louis                    bid=0.1000 x550.00 ask=0.1200 x7.00 last=0.1100 vol=5408.65 v24=5408.65 oi=3188.12
+    KXRAIN-26NOV28-TPA                 greater    floor=0 cap=None sub=Tampa                        bid=0.0400 x543.00 ask=0.0500 x1191.00 last=0.0400 vol=2872.53 v24=2872.53 oi=1674.15
+    KXRAIN-26NOV28-TTN                 greater    floor=0 cap=None sub=Trenton                      bid=0.0000 x0.00 ask=0.0100 x1651.00 last=0.0100 vol=36.00 v24=36.00 oi=36.00
+    KXRAIN-26NOV28-WPB                 greater    floor=0 cap=None sub=West Palm Beach              bid=0.0000 x0.00 ask=0.0100 x1555.00 last=0.0000 vol=0.00 v24=0.00 oi=0.00
+
+###### KXRAINWKND | Where will it rain this weekend? | open markets: 36
+ EVENT KXRAINWKND-26NOV28 | open 2026-11-23T10:10:00Z | close 2026-11-30T05:00:00Z | exp_expected 2026-12-01T04:59:59Z | latest_exp 2026-12-02T05:00:00Z | early_close True
+   title: Will it rain in West Palm Beach between Nov 28 and Nov 29, 2026?
+   rules_primary: If the total precipitation at CLIDJT in West Palm Beach on any day within November 28, 2026 through November 29, 2026 is strictly greater than 0 inches, then the market resolves to Yes.
+   rules_secondary: Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market as reported by the Weather Company.
+
+Reading weather data
+Data for CLIDJT can be found at https://weather.com/kalshi.
+?Trace? amounts (T) and missing daily precipitation values are counted as 0 inches. 
+    KXRAINWKND-26NOV28-ABQ             greater    floor=0 cap=None sub=Albuquerque                  bid=0.0000 x0.00 ask=0.0200 x500.00 last=0.0200 vol=58.61 v24=20.00 oi=58.61
+    KXRAINWKND-26NOV28-ATL             greater    floor=0 cap=None sub=Atlanta                      bid=0.9100 x0.38 ask=0.9900 x13.50 last=0.9900 vol=2831.42 v24=281.53 oi=1568.72
+    KXRAINWKND-26NOV28-AUS             greater    floor=0 cap=None sub=Austin                       bid=0.0000 x0.00 ask=0.0200 x500.00 last=0.0200 vol=385.42 v24=144.42 oi=317.58
+    KXRAINWKND-26NOV28-BOS             greater    floor=0 cap=None sub=Boston                       bid=0.1400 x14.00 ask=0.2200 x3.19 last=0.2300 vol=1791.97 v24=584.93 oi=1047.49
+    KXRAINWKND-26NOV28-CHI             greater    floor=0 cap=None sub=Chicago                      bid=0.9200 x542.26 ask=0.9800 x78.81 last=0.9500 vol=2315.86 v24=35.57 oi=1345.41
+    KXRAINWKND-26NOV28-CLL             greater    floor=0 cap=None sub=College Station              bid=0.0100 x24.00 ask=0.0400 x251.00 last=0.0400 vol=260.07 v24=128.12 oi=233.07
+    KXRAINWKND-26NOV28-CMH             greater    floor=0 cap=None sub=Columbus                     bid=0.9800 x555.86 ask=1.0000 x0.00 last=0.9800 vol=1695.84 v24=0.00 oi=1399.63
+    KXRAINWKND-26NOV28-DAL             greater    floor=0 cap=None sub=Dallas                       bid=0.0100 x749.51 ask=0.0900 x82.00 last=0.0200 vol=945.39 v24=450.42 oi=870.31
+    KXRAINWKND-26NOV28-DC              greater    floor=0 cap=None sub=Washington DC                bid=0.6000 x13.76 ask=0.7200 x15.00 last=0.6100 vol=3878.91 v24=687.39 oi=2205.71
+    KXRAINWKND-26NOV28-DEN             greater    floor=0 cap=None sub=Denver                       bid=0.5500 x16.62 ask=0.6200 x10.00 last=0.6200 vol=3636.50 v24=1612.44 oi=2195.21
+    KXRAINWKND-26NOV28-DTW             greater    floor=0 cap=None sub=Detroit                      bid=0.9500 x526.36 ask=0.9700 x500.00 last=0.9600 vol=1012.97 v24=313.02 oi=591.23
+    KXRAINWKND-26NOV28-EWR             greater    floor=0 cap=None sub=Newark                       bid=0.1400 x80.00 ask=0.2000 x135.35 last=0.1500 vol=3047.23 v24=1021.52 oi=1888.41
+    KXRAINWKND-26NOV28-HOU             greater    floor=0 cap=None sub=Houston                      bid=0.1800 x2.88 ask=0.2700 x25.00 last=0.2100 vol=2187.29 v24=280.27 oi=1496.00
+    KXRAINWKND-26NOV28-IND             greater    floor=0 cap=None sub=Indianapolis                 bid=0.9600 x75.00 ask=1.0000 x0.00 last=0.9600 vol=1945.74 v24=25.07 oi=1500.25
+    KXRAINWKND-26NOV28-LAX             greater    floor=0 cap=None sub=Los Angeles                  bid=0.1900 x19.00 ask=0.2600 x55.80 last=0.2600 vol=2053.51 v24=734.68 oi=1305.77
+    KXRAINWKND-26NOV28-LEX             greater    floor=0 cap=None sub=Lexington                    bid=0.9700 x8.60 ask=1.0000 x0.00 last=0.9700 vol=1242.34 v24=78.40 oi=932.54
+    KXRAINWKND-26NOV28-LV              greater    floor=0 cap=None sub=Las Vegas                    bid=0.0100 x382.60 ask=0.0200 x465.00 last=0.0200 vol=351.77 v24=282.75 oi=349.76
+    KXRAINWKND-26NOV28-MIA             greater    floor=0 cap=None sub=Miami                        bid=0.1900 x25.22 ask=0.2200 x49.53 last=0.2200 vol=3662.94 v24=510.78 oi=1978.96
+    KXRAINWKND-26NOV28-MIN             greater    floor=0 cap=None sub=Minneapolis                  bid=0.0800 x14.00 ask=0.0900 x72.00 last=0.0800 vol=1650.65 v24=33.16 oi=1434.63
+    KXRAINWKND-26NOV28-MKE             greater    floor=0 cap=None sub=Milwaukee                    bid=0.8200 x13.00 ask=0.9500 x39.00 last=0.9300 vol=1574.51 v24=137.28 oi=668.11
+    KXRAINWKND-26NOV28-NOLA            greater    floor=0 cap=None sub=New Orleans                  bid=0.8600 x16.00 ask=0.9600 x63.39 last=0.9600 vol=1414.29 v24=151.04 oi=682.64
+    KXRAINWKND-26NOV28-NYC             greater    floor=0 cap=None sub=New York City                bid=0.1400 x103.00 ask=0.2000 x103.76 last=0.2000 vol=3562.26 v24=1361.25 oi=1889.36
+    KXRAINWKND-26NOV28-OKC             greater    floor=0 cap=None sub=Oklahoma City                bid=0.0800 x14.00 ask=0.1100 x31.88 last=0.0700 vol=1581.41 v24=681.00 oi=1111.35
+    KXRAINWKND-26NOV28-PHIL            greater    floor=0 cap=None sub=Philadelphia                 bid=0.0300 x1.00 ask=0.4200 x5.00 last=0.3400 vol=6476.22 v24=1216.67 oi=3353.01
+    KXRAINWKND-26NOV28-PIT             greater    floor=0 cap=None sub=Pittsburgh                   bid=0.8800 x50.00 ask=0.9800 x30.70 last=0.8900 vol=677.25 v24=495.18 oi=133.56
+    KXRAINWKND-26NOV28-PVD             greater    floor=0 cap=None sub=Providence                   bid=0.0800 x50.00 ask=0.1300 x1.00 last=0.0700 vol=943.65 v24=329.72 oi=581.44
+    KXRAINWKND-26NOV28-SAN             greater    floor=0 cap=None sub=San Diego                    bid=0.0800 x551.00 ask=0.1000 x522.00 last=0.0800 vol=798.40 v24=287.35 oi=453.07
+    KXRAINWKND-26NOV28-SATX            greater    floor=0 cap=None sub=San Antonio                  bid=0.0100 x264.41 ask=0.0200 x500.00 last=0.0200 vol=250.67 v24=78.00 oi=217.45
+    KXRAINWKND-26NOV28-SDF             greater    floor=0 cap=None sub=Louisville                   bid=0.9600 x122.88 ask=1.0000 x0.00 last=0.9900 vol=740.16 v24=173.33 oi=514.61
+    KXRAINWKND-26NOV28-SEA             greater    floor=0 cap=None sub=Seattle                      bid=0.9300 x0.36 ask=0.9700 x18.49 last=0.9700 vol=1835.04 v24=195.09 oi=752.96
+    KXRAINWKND-26NOV28-SFO             greater    floor=0 cap=None sub=San Francisco                bid=0.9300 x150.00 ask=0.9500 x69.70 last=0.9300 vol=512.59 v24=284.31 oi=265.25
+    KXRAINWKND-26NOV28-SGF             greater    floor=0 cap=None sub=Springfield                  bid=0.8400 x527.67 ask=0.9100 x18.54 last=0.8500 vol=3045.40 v24=267.37 oi=1210.27
+    KXRAINWKND-26NOV28-STL             greater    floor=0 cap=None sub=St. Louis                    bid=0.9500 x23.02 ask=0.9900 x65.25 last=0.9600 vol=2018.57 v24=235.10 oi=957.25
+    KXRAINWKND-26NOV28-TPA             greater    floor=0 cap=None sub=Tampa                        bid=0.5600 x20.39 ask=0.6700 x50.00 last=0.6800 vol=2480.35 v24=1299.85 oi=1328.44
+    KXRAINWKND-26NOV28-TTN             greater    floor=0 cap=None sub=Trenton                      bid=0.0900 x54.25 ask=0.2400 x14.00 last=0.1000 vol=4209.14 v24=1819.11 oi=2320.89
+    KXRAINWKND-26NOV28-WPB             greater    floor=0 cap=None sub=West Palm Beach              bid=0.1600 x1.16 ask=0.2000 x29.53 last=0.2000 vol=2962.26 v24=303.01 oi=1707.71
+
+###### KXRAINSNYC | Rainstorm in NYC | open markets: 2
+ EVENT KXRAINSNYC-25NOV26-29NOV26 | open 2026-11-24T00:45:00Z | close 2026-11-30T04:59:00Z | exp_expected 2026-11-30T05:00:00Z | latest_exp 2026-12-06T15:00:00Z | early_close True
+   title: How much will it rain in NYC from November 25?29, 2026?
+   rules_primary: If the total precipitation at Central Park, NYC (KNYC) in NYC from November 25?29, 2026 is strictly greater than 3.00 inches, then the market resolves to Yes.
+   rules_secondary: The total is the sum of The Weather Company's daily precipitation values at Central Park, NYC (KNYC) from November 25, 2026 through November 29, 2026, inclusive, using its reporting days. If The Weather Company publishes a total for that exact period, that total takes precedence. Data: https://weather.com/kalshi.
+    KXRAINSNYC-25NOV26-29NOV26-T2P50   greater    floor=2.5 cap=None sub=Above 2.50 inches            bid=0.4900 x163.26 ask=0.7200 x1.00 last=0.6900 vol=5650.39 v24=1932.77 oi=3078.61
+    KXRAINSNYC-25NOV26-29NOV26-T3P00   greater    floor=3 cap=None sub=Above 3.00 inches            bid=0.0300 x918.00 ask=0.0400 x33.00 last=0.0400 vol=9371.39 v24=4841.52 oi=5901.76
+
+###### KXRAINDSEA | Daily Rain - Seattle | open markets: 1
+ EVENT KXRAINDSEA-261129 | open 2026-10-29T18:52:03Z | close 2026-11-30T04:59:00Z | exp_expected 2026-12-01T04:59:00Z | latest_exp 2026-12-01T04:59:00Z | early_close True
+   title: Rain in Seattle on Nov 29, 2026?
+   rules_primary: If the total precipitation at Seattle-Tacoma, WA (KSEA) in Seattle on Nov 29, 2026 is strictly greater than 0 inches, then the market resolves to Yes.
+   rules_secondary: Data for Seattle-Tacoma, WA (KSEA) can be found by clicking the following URL: https://www.weather.gov/wrh/climate?wfo=sew, navigating to the "Observed Weather" tab, and choosing the location "Seattle-Tacoma, WA" with Daily Climate Report selected. Please use the latest version of the data for the desired date, keeping in mind that different cities update their reports at different frequencies.
+
+Not all weather data is the same. While checking a source like AccuWeather or Google Weather may help guide your decision, the official and final value used to determine this market as reported by the corresponding TWC Report (Daily).
+
+Note: this event is directional.
+    KXRAINDSEA-261129-0                greater    floor=0 cap=None sub=Above 0 inches               bid=0.8500 x12.00 ask=0.9100 x10.00 last=0.8500 vol=255.64 v24=144.34 oi=108.47
