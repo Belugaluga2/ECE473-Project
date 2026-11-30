@@ -4,6 +4,25 @@
 
 Team: Maya, Evan, Jack.
 
+**Completion pass (2026-11-29):** the [final report draft](docs/final/final_paper.pdf) is in
+`docs/final/`, with a [source for every number](docs/final/README.md). The same pass merged the
+research branches into one tree, reconciled the two capital-cost figures
+([doc 38](docs/analysis/38_capital_cost_reconciliation.md)), checked docs 35-37
+([doc 39](docs/analysis/39_fact_check_docs_35_37.md)), and tested Kalshi's new point-settled
+rain contracts against the farm's PRF grid
+([doc 40](docs/analysis/40_point_settled_rain_contracts.md)): settling at the farm lifts hedge
+effectiveness from 0.47 to 0.71 on 2020-2026 rainfall with nothing fitted, and from 0.58 to 0.73
+with a fitted hedge ratio per site. That is six years at eight sites and a comparison of
+settlement sources, not a traded contract.
+
+**Paper-evidence branch (2026-11-22):** start with
+[the paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) for the branch map, offline
+commands, actual PRF curves, matched-budget and PRF-kept comparisons, direct risk
+optimization, loss/liquidity audits, and the Chipata feasibility pilot. The latest
+[direct-optimization study](docs/analysis/34_direct_tail_optimization.md) selects methods
+using earlier years and reports all curve/price/loss sensitivities. These preserve the app and prior results;
+no new team direction is implied. The guide links outreach drafts and calculation sources.
+
 We set out to build a platform that lets a farmer approximate USDA rainfall-index insurance
 (Pasture, Rangeland, Forage, or PRF) with a portfolio of Kalshi weather event contracts, and
 to measure where the remaining coverage error comes from.
@@ -44,10 +63,11 @@ for the evidence index; [docs/MILESTONE_2.md](docs/MILESTONE_2.md) and the
 
 | Path | Contents |
 |---|---|
-| `AGENTS.md` | Handoff for new contributors and agents |
+| `AGENTS.md` | Contribution and reproduction guidance |
 | `docs/00_OVERVIEW.md` | Milestone overview, status, headline findings |
 | `docs/DEMO.md`, `docs/MILESTONE_2.md` | Demo script + roadmap; Milestone II summary |
 | `docs/milestone2/` | Milestone II write-up, November 12 update, and PDFs |
+| `docs/final/` | Final report draft (TeX and PDF), its figures, and a source for every number |
 | `docs/presentation/` | Ten-minute presentation and handoff |
 | `docs/research/` | Sourced research documents, one topic each |
 | `docs/analysis/` | Results produced by our own code |

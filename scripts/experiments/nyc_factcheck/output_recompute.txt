@@ -1,0 +1,65 @@
+holiday flag: panel 489 days, my list 489, disagreements 0
+
+=== A. my code, same specification as the doc (local same-weekday baseline, weather filtered the same way); own Newey-West 28 lags
+series | stat | doc pct [lo, hi] (n_obs, n_term) | mine pct [lo, hi] (n_obs, n_term) | diff
+subway_eve_dining | any rain | -4.22 [-5.23, -3.21] (1804, 587) | -4.22 [-5.23, -3.21] (1804, 587) | -0.000
+subway_eve_dining | snow day | -10.00 [-15.75, -4.26] (1804, 37) | -10.00 [-15.75, -4.26] (1804, 37) | +0.000
+subway_eve_dining | 0.5 in+  | -9.65 [-11.64, -7.66] (1804, 146) | -9.65 [-11.64, -7.66] (1804, 146) | -0.000
+subway_eve_dining | <0.1 in  | -0.51 [-1.57, 0.55] (1804, 209) | -0.51 [-1.57, 0.55] (1804, 209) | -0.000
+subway_eve_dining | any rain, month-block bootstrap 95%: [-5.19, -3.29]
+bb_peds | any rain | -23.30 [-28.55, -18.06] (589, 214) | -23.30 [-28.55, -18.06] (589, 214) | +0.000
+bb_peds | snow day | -38.87 [-54.02, -23.72] (589, 26) | -38.87 [-54.02, -23.72] (589, 26) | +0.000
+bb_peds | 0.5 in+  | -53.42 [-62.75, -44.09] (589, 57) | -53.42 [-62.75, -44.09] (589, 57) | +0.000
+bb_peds | <0.1 in  | -4.55 [-11.55, 2.45] (589, 87) | -4.55 [-11.55, 2.45] (589, 87) | +0.000
+bb_peds | any rain, month-block bootstrap 95%: [-28.76, -17.94]
+ferry | any rain | -23.89 [-26.43, -21.36] (2615, 886) | -23.89 [-26.43, -21.36] (2615, 886) | -0.000
+ferry | snow day | -27.45 [-33.73, -21.17] (2615, 63) | -27.45 [-33.73, -21.17] (2615, 63) | +0.000
+ferry | 0.5 in+  | -41.12 [-45.05, -37.19] (2615, 233) | -41.12 [-45.05, -37.19] (2615, 233) | +0.000
+ferry | <0.1 in  | -10.74 [-13.73, -7.75] (2615, 323) | -10.74 [-13.73, -7.75] (2615, 323) | -0.000
+ferry | any rain, month-block bootstrap 95%: [-26.29, -21.31]
+subway | any rain | -2.69 [-3.38, -2.00] (1759, 574) | -2.69 [-3.38, -2.00] (1759, 574) | +0.000
+subway | snow day | -10.22 [-15.80, -4.63] (1759, 36) | -10.22 [-15.80, -4.63] (1759, 36) | +0.000
+subway | 0.5 in+  | -5.63 [-6.98, -4.28] (1759, 145) | -5.63 [-6.98, -4.28] (1759, 145) | +0.000
+subway | <0.1 in  | -0.77 [-1.58, 0.03] (1759, 207) | -0.77 [-1.58, 0.03] (1759, 207) | -0.000
+subway | any rain, month-block bootstrap 95%: [-3.35, -2.10]
+bike_bridges | any rain | -23.92 [-26.08, -21.77] (3649, 1169) | -23.92 [-26.08, -21.77] (3649, 1169) | -0.000
+bike_bridges | snow day | -47.12 [-54.53, -39.71] (3649, 112) | -47.12 [-54.53, -39.71] (3649, 112) | +0.000
+bike_bridges | 0.5 in+  | -44.39 [-47.89, -40.89] (3649, 308) | -44.39 [-47.89, -40.89] (3649, 308) | +0.000
+bike_bridges | <0.1 in  | -7.93 [-10.47, -5.40] (3649, 434) | -7.93 [-10.47, -5.40] (3649, 434) | +0.000
+bike_bridges | any rain, month-block bootstrap 95%: [-26.11, -21.80]
+
+=== B. my alternative estimator: baseline from DRY same-weekday neighbours only (no rain/snow day in the baseline), difference of means, month-block bootstrap
+B1: at least 1 dry neighbour (keeps nearly every day)
+  subway_eve_dining | n=1808 rain=585 | any rain -4.26 [-5.32, -3.20] vs doc -4.22 [-5.23, -3.21] inside | 0.5in+ -10.07 [-12.01, -7.98] vs doc -9.65 [-11.64, -7.66] inside | <0.1in -0.37 [-1.53, 1.02] vs doc -0.51 | dry-day mean dev 0.19
+  bb_peds | n=600 rain=216 | any rain -21.63 [-25.99, -17.39] vs doc -23.30 [-28.55, -18.06] inside | 0.5in+ -44.53 [-52.72, -37.42] vs doc -53.42 [-62.75, -44.09] inside | <0.1in -6.24 [-12.81, -0.82] vs doc -4.55 | dry-day mean dev 1.05
+  ferry | n=2618 rain=885 | any rain -21.59 [-24.19, -19.16] vs doc -23.89 [-26.43, -21.36] inside | 0.5in+ -36.97 [-40.47, -33.40] vs doc -41.12 [-45.05, -37.19] OUTSIDE | <0.1in -10.42 [-13.28, -7.86] vs doc -10.74 | dry-day mean dev 0.40
+  subway | n=1758 rain=572 | any rain -2.73 [-3.49, -1.97] vs doc -2.69 [-3.38, -2.00] inside | 0.5in+ -5.95 [-7.48, -4.45] vs doc -5.63 [-6.98, -4.28] inside | <0.1in -0.68 [-1.66, 0.16] vs doc -0.77 | dry-day mean dev 0.06
+  bike_bridges | n=3681 rain=1178 | any rain -21.06 [-23.48, -18.01] vs doc -23.92 [-26.08, -21.77] OUTSIDE | 0.5in+ -40.35 [-43.37, -37.55] vs doc -44.39 [-47.89, -40.89] OUTSIDE | <0.1in -6.55 [-9.79, -2.21] vs doc -7.93 | dry-day mean dev 0.23
+B3: at least 3 dry neighbours (drops days in wet spells)
+  subway_eve_dining | n=1663 rain=540 | any rain -3.78 [-4.81, -2.83] vs doc -4.22 [-5.23, -3.21] inside | 0.5in+ -9.23 [-10.90, -7.24] vs doc -9.65 [-11.64, -7.66] inside | <0.1in -0.16 [-1.43, 0.97] vs doc -0.51 | dry-day mean dev -0.01
+  bb_peds | n=518 rain=184 | any rain -20.05 [-24.94, -14.98] vs doc -23.30 [-28.55, -18.06] inside | 0.5in+ -44.42 [-53.69, -34.40] vs doc -53.42 [-62.75, -44.09] inside | <0.1in -4.67 [-11.15, 1.09] vs doc -4.55 | dry-day mean dev 0.38
+  ferry | n=2382 rain=803 | any rain -20.52 [-22.90, -18.33] vs doc -23.89 [-26.43, -21.36] OUTSIDE | 0.5in+ -35.32 [-39.11, -31.58] vs doc -41.12 [-45.05, -37.19] OUTSIDE | <0.1in -9.53 [-12.28, -6.83] vs doc -10.74 | dry-day mean dev -0.18
+  subway | n=1626 rain=529 | any rain -2.51 [-3.24, -1.82] vs doc -2.69 [-3.38, -2.00] inside | 0.5in+ -5.48 [-6.80, -4.00] vs doc -5.63 [-6.98, -4.28] inside | <0.1in -0.62 [-1.58, 0.28] vs doc -0.77 | dry-day mean dev -0.00
+  bike_bridges | n=3383 rain=1077 | any rain -21.35 [-23.36, -19.34] vs doc -23.92 [-26.08, -21.77] OUTSIDE | 0.5in+ -39.06 [-42.63, -35.81] vs doc -44.39 [-47.89, -40.89] OUTSIDE | <0.1in -7.69 [-9.86, -5.22] vs doc -7.93 | dry-day mean dev -0.14
+
+=== C. hedge effectiveness of the yes/no rain-day payout, leave one calendar year out (my code)
+series | doc HE [90%] (n, folds) | mine HE (n, folds) | mine 90% fixed-hedge month bootstrap | mine 90% with hedge REFIT inside the bootstrap
+subway_eve_dining | 0.0507 [0.032, 0.069] (1804, 7 years) | 0.0507 (1804, 7 years) | [0.032, 0.070] | [0.035, 0.069] | diff +0.0000
+bb_peds | 0.1318 [0.087, 0.190] (589, 3 years) | 0.1318 (589, 3 years) | [0.090, 0.188] | [0.081, 0.187] | diff +0.0000
+ferry | 0.1878 [0.159, 0.218] (2615, 10 years) | 0.1878 (2615, 10 years) | [0.161, 0.216] | [0.163, 0.216] | diff +0.0000
+subway | 0.0485 [0.031, 0.065] (1759, 6 years) | 0.0485 (1759, 6 years) | [0.030, 0.066] | [0.033, 0.063] | diff +0.0000
+bike_bridges | 0.2018 [0.172, 0.235] (3649, 14 years) | 0.2018 (3649, 14 years) | [0.173, 0.233] | [0.170, 0.236] | diff +0.0000
+
+=== D. extra (a): simpler specification, no local baseline: log(activity) on rain day + snow day + day-of-week FE + month-by-year FE; SE clustered by month
+subway_eve_dining | n=1810 | any rain -4.40% [-5.41, -3.39] vs doc -4.22 [-5.23, -3.21] | 0.5in+ -10.16% [-12.03, -8.25] vs doc -9.65 | <0.1in -0.36% [-1.43, 0.71]
+bb_peds | n=600 | any rain -28.07% [-32.94, -22.84] vs doc -23.30 [-28.55, -18.06] | 0.5in+ -51.58% [-60.07, -41.29] vs doc -53.42 | <0.1in -8.39% [-14.21, -2.18]
+ferry | n=2620 | any rain -24.28% [-26.73, -21.75] vs doc -23.89 [-26.43, -21.36] | 0.5in+ -41.35% [-45.18, -37.25] vs doc -41.12 | <0.1in -10.62% [-13.78, -7.35]
+subway | n=1760 | any rain -3.11% [-3.83, -2.38] vs doc -2.69 [-3.38, -2.00] | 0.5in+ -6.22% [-7.51, -4.92] vs doc -5.63 | <0.1in -0.92% [-1.78, -0.04]
+bike_bridges | n=3697 | any rain -24.34% [-26.30, -22.33] vs doc -23.92 [-26.08, -21.77] | 0.5in+ -43.06% [-46.06, -39.89] vs doc -44.39 | <0.1in -7.16% [-9.37, -4.90]
+
+=== E. extra (b): weekend against weekday, any-rain effect, my code (spec A), with the CSV rows the doc does not print
+subway_eve_dining | weekday: mine -3.65 [-4.60, -2.70] (n=1316, rain=421); CSV -3.65 [-4.60, -2.70] | weekend: mine -5.77 [-8.16, -3.37] (n=488, rain=166); CSV -5.77 [-8.16, -3.37]
+bb_peds | weekday: mine -22.57 [-28.46, -16.68] (n=431, rain=160); CSV -22.57 [-28.46, -16.68] | weekend: mine -25.17 [-33.63, -16.72] (n=158, rain=54); CSV -25.17 [-33.63, -16.72]
+ferry | weekday: mine -19.30 [-21.72, -16.87] (n=1902, rain=641); CSV -19.30 [-21.72, -16.87] | weekend: mine -36.14 [-41.63, -30.64] (n=713, rain=245); CSV -36.14 [-41.63, -30.64]
+subway | weekday: mine -1.77 [-2.49, -1.04] (n=1281, rain=409); CSV -1.77 [-2.49, -1.04] | weekend: mine -5.16 [-6.42, -3.89] (n=478, rain=165); CSV -5.16 [-6.42, -3.89]
+bike_bridges | weekday: mine -24.07 [-26.35, -21.79] (n=2662, rain=850); CSV -24.07 [-26.35, -21.79] | weekend: mine -23.63 [-27.45, -19.80] (n=987, rain=319); CSV -23.63 [-27.45, -19.80]

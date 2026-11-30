@@ -1,6 +1,6 @@
 # Kalshi order-book depth after the liquidity rewards ended
 
-**Proposal cell:** follow-up to W2 Kalshi weather markets (05b) and W3 PRF vs Kalshi payouts (09); overview "Next steps" item 3  |  **Status:** DRAFT (two snapshots, computed; not independently fact-checked)  |  **Last updated:** 2026-11-02
+**Proposal cell:** follow-up to W2 Kalshi weather markets (05b) and W3 PRF vs Kalshi payouts (09); overview "Next steps" item 3  |  **Status:** DRAFT (three snapshots, computed; not independently fact-checked)  |  **Last updated:** 2026-11-29 (third snapshot added below; the first two are unchanged)
 
 On 2026-10-29 the five PRF sites whose Kalshi rain markets were listed on 2026-10-25 (San Antonio,
 Oklahoma City, Springfield MO, Albuquerque, Tampa) had much deeper order books than Dallas, Denver
@@ -164,6 +164,56 @@ How to read this:
   "sensible" column is the one that matters.
 - The two DFW farms read off the same book, and so do the OKC, SGF and TPA pairs, so the farms at
   one site cannot both fill what the table shows.
+
+## Third snapshot: the December ladders, ten hours after their rewards ended (2026-11-29)
+
+The first test above had one "after" snapshot. The December 2026 ladders gave a second cycle to
+check it against. Kalshi paid "new_event" liquidity rewards on the December ladder of 34
+monthly-rain series from 2026-11-27 06:01 UTC to 2026-11-29 05:00 UTC, $55 per market and
+$13,090 in all (238 programs, all marked paid). A snapshot of every open monthly-rain book was
+taken at 2026-11-29 14:51 UTC, 9.9 hours after those rewards ended.
+
+Drought payout buyable at $0.95 or less, whole ladder:
+
+| City | November ladder, 2026-10-29 (rewards running) | November ladder, 2026-11-02 (21.6 h after) | December ladder, 2026-11-29 (9.9 h after) |
+|---|---|---|---|
+| San Antonio | $18,810 | $859 | $1,653 |
+| Oklahoma City | $12,836 | $416 | $2,405 |
+| Springfield MO | $39,859 | $1,237 | $1,521 |
+| Albuquerque | $10,456 | $1,585 | $50 |
+| Tampa | $7,431 | $1,680 | $5,188 |
+| Dallas | $436 | $663 | $3,688 |
+| Denver | $4,017 | $2,878 | $753 |
+| Chicago | $428 | $497 | $2,253 |
+| Five new sites together | $89,391 | $5,776 | $10,816 |
+| All 36 series | $597,772 | $87,363 | $156,571 |
+| Median series | $9,262 | $1,418 | $3,746 |
+
+What this adds:
+
+- **The order of magnitude holds.** Without rewards a city's whole drought ladder offers hundreds
+  to a few thousand dollars of cover. The median series held $3,746 on the December ladder against
+  $1,418 on the November ladder, and 28 of 36 series were deeper.
+- **It does not show that depth is recovering.** The December snapshot is 9.9 hours after the
+  rewards ended and the November one 21.6 hours after, so December had less time to drain. The
+  reward was also smaller ($55 against $170 a market) and shorter (two days against six).
+- **Depth moves between cities.** Dallas rose from $663 to $3,688 while Albuquerque fell from
+  $1,585 to $50 and Denver from $2,878 to $753. A farm's fill depends on the month it asks in.
+- **Docs 22 to 24 still use the 2026-11-02 book.** `kalshi_rain_orderbook_summary.csv` was not
+  replaced, so every depth-capped result in the project is unchanged. The new snapshot is
+  `kalshi_rain_orderbook_summary_20261129.csv`.
+
+A fourth snapshot taken a day or more after 2026-11-29 05:00 UTC would make the December figure
+comparable with the November one: `python scripts/pull_kalshi.py --orderbooks-only`, then restore
+`kalshi_rain_orderbook_summary.csv` from git if the docs 22 to 24 numbers should stay fixed.
+
+| Quantity | Value | Source | Verification |
+|---|---|---|---|
+| December-ladder reward programs | 238 programs on 34 series; start 2026-11-27T06:01:33Z; end 2026-11-29T05:00:00Z; $55 each, $13,090 in all; all paid | `kalshi_rain_incentive_programs_20261129.csv`, rows with `end_date` 2026-11-29 | Kalshi API, pulled 2026-11-29 |
+| Third snapshot time; books | 2026-11-29T14:51:55Z; 436 open books, 251 on December ladders in 36 series | `kalshi_rain_orderbook_summary_20261129.csv` | Kalshi API |
+| Hours from the end of rewards to the snapshot | 9.9 | 14:51:55 less 05:00:00 | computed |
+| Drought payout buyable at $0.95 or less, by city and in total | table above | `kalshi_post_rewards_second_snapshot.csv` (sum over strikes of resting YES bids at $0.05 or more) | computed; same metric as `no_payout_useful` above |
+| Series deeper on the December ladder than on the November ladder of 2026-11-02 | 28 of 36; median ratio 2.92 | same file | computed |
 
 ## What this implies
 

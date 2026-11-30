@@ -1,0 +1,264 @@
+
+=== one month, all months (n=568) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.473            0.391      0.705      0.754                0.232                0.232                0.281
+                                  A0w ratio 1, within-site HE    0.477            0.447      0.709      0.759                0.232                0.232                0.282
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.575            0.523      0.735      0.772                0.160                0.160                0.197
+                                  A2b pooled ratio, in sample    0.577            0.526      0.737      0.773                0.160                0.160                0.196
+                            A3 per-site ratio LOYO, pooled HE    0.583            0.554      0.733      0.776                0.150                0.150                0.193
+                      A3w per-site ratio LOYO, within-site HE    0.580            0.561      0.736      0.777                0.156                0.156                0.197
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.580            0.563      0.738      0.777                0.158                0.158                0.197
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.569            0.551      0.731      0.771                0.162                0.162                0.202
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.601            0.582      0.751      0.790                0.150                0.150                0.189
+                           A5w same, within-site HE (ceiling)    0.590            0.570      0.744      0.784                0.154                0.154                0.194
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.472            0.447      0.691      0.754                0.219                0.219                0.282
+                                        A6w same, within-site    0.471            0.443      0.694      0.754                0.223                0.223                0.283
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.471            0.393      0.699      0.755                0.228                0.228                0.284
+                    A7 oracle trigger+ratio in sample, pooled    0.579            0.526      0.739      0.779                0.160                0.160                0.200
+   oracle triggers/ratios: {'airport': (np.float64(0.85), np.float64(0.71)), 'airport_prfnorm': (np.float64(0.9), np.float64(0.66)), 'mrms_farm': (np.float64(0.96), np.float64(0.82)), 'mrms_cell': (np.float64(1.0), np.float64(0.85))}
+
+=== one month, Nov-Feb (n=192) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.587            0.543      0.737      0.745                0.150                0.150                0.158
+                                  A0w ratio 1, within-site HE    0.606            0.596      0.799      0.815                0.193                0.193                0.209
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.621            0.585      0.757      0.767                0.136                0.136                0.146
+                                  A2b pooled ratio, in sample    0.626            0.590      0.759      0.768                0.133                0.133                0.142
+                            A3 per-site ratio LOYO, pooled HE    0.565            0.555      0.779      0.789                0.214                0.214                0.224
+                      A3w per-site ratio LOYO, within-site HE    0.573            0.578      0.798      0.811                0.225                0.220                0.233
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.566            0.569      0.796      0.807                0.230                0.227                0.238
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.556            0.559      0.792      0.802                0.236                0.233                0.243
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.649            0.643      0.825      0.836                0.176                0.176                0.187
+                           A5w same, within-site HE (ceiling)    0.642            0.635      0.821      0.833                0.179                0.179                0.191
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.588            0.579      0.790      0.815                0.202                0.202                0.227
+                                        A6w same, within-site    0.595            0.586      0.806      0.832                0.211                0.211                0.237
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.582            0.538      0.737      0.747                0.155                0.155                0.165
+                    A7 oracle trigger+ratio in sample, pooled    0.626            0.591      0.761      0.771                0.135                0.135                0.145
+   oracle triggers/ratios: {'airport': (np.float64(0.9), np.float64(0.8)), 'airport_prfnorm': (np.float64(0.92), np.float64(0.78)), 'mrms_farm': (np.float64(0.95), np.float64(0.85)), 'mrms_cell': (np.float64(0.98), np.float64(0.85))}
+
+=== one month, Mar-May (n=144) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.558            0.523      0.782      0.797                0.224                0.224                0.239
+                                  A0w ratio 1, within-site HE    0.513            0.493      0.776      0.799                0.263                0.263                0.286
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.614            0.590      0.795      0.810                0.181                0.181                0.196
+                                  A2b pooled ratio, in sample    0.626            0.605      0.797      0.811                0.171                0.171                0.185
+                            A3 per-site ratio LOYO, pooled HE    0.527            0.488      0.792      0.781                0.265                0.265                0.254
+                      A3w per-site ratio LOYO, within-site HE    0.486            0.441      0.784      0.783                0.298                0.298                0.297
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.521            0.486      0.791      0.789                0.270                0.270                0.268
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.457            0.417      0.763      0.761                0.306                0.306                0.304
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.643            0.622      0.833      0.842                0.190                0.190                0.199
+                           A5w same, within-site HE (ceiling)    0.595            0.572      0.811      0.821                0.216                0.216                0.226
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.557            0.520      0.756      0.809                0.199                0.199                0.252
+                                        A6w same, within-site    0.513            0.469      0.751      0.806                0.238                0.238                0.293
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.552            0.523      0.774      0.805                0.222                0.222                0.253
+                    A7 oracle trigger+ratio in sample, pooled    0.627            0.607      0.799      0.826                0.172                0.172                0.199
+   oracle triggers/ratios: {'airport': (np.float64(0.87), np.float64(0.76)), 'airport_prfnorm': (np.float64(0.82), np.float64(0.75)), 'mrms_farm': (np.float64(0.93), np.float64(0.87)), 'mrms_cell': (np.float64(1.06), np.float64(0.86))}
+
+=== one month, Jun-Sep (n=192) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.207            0.079      0.584      0.717                0.377                0.377                0.510
+                                  A0w ratio 1, within-site HE    0.142            0.160      0.559      0.689                0.417                0.399                0.529
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.455            0.396      0.636      0.721                0.181                0.181                0.266
+                                  A2b pooled ratio, in sample    0.476            0.417      0.644      0.726                0.168                0.168                0.250
+                            A3 per-site ratio LOYO, pooled HE    0.555            0.557      0.603      0.703                0.048                0.046                0.146
+                      A3w per-site ratio LOYO, within-site HE    0.511            0.521      0.594      0.681                0.083                0.073                0.160
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.535            0.550      0.627      0.707                0.092                0.077                0.157
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.459            0.476      0.566      0.659                0.107                0.090                0.183
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.611            0.619      0.684      0.750                0.073                0.065                0.131
+                           A5w same, within-site HE (ceiling)    0.548            0.557      0.632      0.709                0.084                0.075                0.152
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.233            0.233      0.618      0.729                0.385                0.385                0.496
+                                        A6w same, within-site    0.168            0.168      0.566      0.686                0.398                0.398                0.518
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.214            0.093      0.566      0.706                0.352                0.352                0.492
+                    A7 oracle trigger+ratio in sample, pooled    0.481            0.417      0.650      0.734                0.169                0.169                0.253
+   oracle triggers/ratios: {'airport': (np.float64(0.77), np.float64(0.58)), 'airport_prfnorm': (np.float64(0.89), np.float64(0.53)), 'mrms_farm': (np.float64(1.0), np.float64(0.75)), 'mrms_cell': (np.float64(1.0), np.float64(0.86))}
+
+=== two months, all months (n=512) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.478            0.314      0.685      0.745                0.207                0.207                0.267
+                                  A0w ratio 1, within-site HE    0.479            0.421      0.692      0.755                0.213                0.213                0.276
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.584            0.488      0.718      0.756                0.134                0.134                0.172
+                                  A2b pooled ratio, in sample    0.589            0.494      0.719      0.759                0.130                0.130                0.170
+                            A3 per-site ratio LOYO, pooled HE    0.586            0.518      0.703      0.753                0.117                0.117                0.167
+                      A3w per-site ratio LOYO, within-site HE    0.588            0.549      0.707      0.756                0.119                0.119                0.168
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.587            0.551      0.713      0.762                0.126                0.126                0.175
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.568            0.531      0.700      0.751                0.132                0.132                0.183
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.621            0.584      0.737      0.786                0.116                0.116                0.165
+                           A5w same, within-site HE (ceiling)    0.604            0.566      0.725      0.776                0.121                0.121                0.172
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.497            0.443      0.678      0.756                0.181                0.181                0.259
+                                        A6w same, within-site    0.485            0.428      0.682      0.757                0.197                0.197                0.272
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.477            0.320      0.671      0.738                0.194                0.194                0.261
+                    A7 oracle trigger+ratio in sample, pooled    0.590            0.495      0.725      0.766                0.135                0.135                0.176
+   oracle triggers/ratios: {'airport': (np.float64(0.93), np.float64(0.69)), 'airport_prfnorm': (np.float64(0.93), np.float64(0.62)), 'mrms_farm': (np.float64(0.98), np.float64(0.79)), 'mrms_cell': (np.float64(0.98), np.float64(0.85))}
+
+=== two months, Nov-Feb (n=144) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.632            0.524      0.719      0.733                0.087                0.087                0.101
+                                  A0w ratio 1, within-site HE    0.668            0.633      0.787      0.800                0.119                0.119                0.132
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.649            0.557      0.739      0.747                0.090                0.090                0.098
+                                  A2b pooled ratio, in sample    0.653            0.559      0.746      0.754                0.093                0.093                0.101
+                            A3 per-site ratio LOYO, pooled HE    0.612            0.539      0.747      0.765                0.135                0.135                0.153
+                      A3w per-site ratio LOYO, within-site HE    0.625            0.595      0.757      0.781                0.132                0.132                0.156
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.643            0.599      0.762      0.781                0.119                0.119                0.138
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.610            0.562      0.740      0.760                0.130                0.130                0.150
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.724            0.695      0.820      0.831                0.096                0.096                0.107
+                           A5w same, within-site HE (ceiling)    0.699            0.667      0.803      0.816                0.104                0.104                0.117
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.710            0.715      0.821      0.835                0.111                0.106                0.120
+                                        A6w same, within-site    0.701            0.706      0.821      0.835                0.120                0.115                0.129
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.633            0.526      0.721      0.734                0.088                0.088                0.101
+                    A7 oracle trigger+ratio in sample, pooled    0.658            0.570      0.758      0.760                0.100                0.100                0.102
+   oracle triggers/ratios: {'airport': (np.float64(0.98), np.float64(0.83)), 'airport_prfnorm': (np.float64(1.07), np.float64(0.77)), 'mrms_farm': (np.float64(1.01), np.float64(0.82)), 'mrms_cell': (np.float64(1.0), np.float64(0.84))}
+
+=== two months, Mar-May (n=144) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.521            0.398      0.718      0.784                0.197                0.197                0.263
+                                  A0w ratio 1, within-site HE    0.491            0.434      0.735      0.795                0.244                0.244                0.304
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.569            0.502      0.731      0.780                0.162                0.162                0.211
+                                  A2b pooled ratio, in sample    0.597            0.546      0.731      0.787                0.134                0.134                0.190
+                            A3 per-site ratio LOYO, pooled HE    0.300            0.170      0.636      0.776                0.336                0.336                0.476
+                      A3w per-site ratio LOYO, within-site HE    0.269            0.146      0.623      0.766                0.354                0.354                0.497
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.288            0.182      0.627      0.765                0.339                0.339                0.477
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.212            0.095      0.587      0.739                0.375                0.375                0.527
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.642            0.596      0.804      0.840                0.162                0.162                0.198
+                           A5w same, within-site HE (ceiling)    0.604            0.553      0.783      0.823                0.179                0.179                0.219
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.528            0.525      0.704      0.804                0.176                0.176                0.276
+                                        A6w same, within-site    0.495            0.495      0.708      0.813                0.213                0.213                0.318
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.512            0.421      0.689      0.792                0.177                0.177                0.280
+                    A7 oracle trigger+ratio in sample, pooled    0.600            0.549      0.740      0.808                0.140                0.140                0.208
+   oracle triggers/ratios: {'airport': (np.float64(0.8), np.float64(0.8)), 'airport_prfnorm': (np.float64(0.85), np.float64(0.68)), 'mrms_farm': (np.float64(0.97), np.float64(0.84)), 'mrms_cell': (np.float64(1.03), np.float64(0.87))}
+
+=== two months, Jun-Sep (n=184) ===
+                                                    treatment  airport  airport_prfnorm  mrms_farm  mrms_cell  farm - airport(own)  farm - best airport  cell - best airport
+                                  A0 ratio 1, pooled HE (doc)    0.252            0.007      0.595      0.720                0.343                0.343                0.468
+                                  A0w ratio 1, within-site HE    0.191            0.190      0.596      0.702                0.405                0.405                0.511
+          A2 pooled ratio, leave-one-year-out (doc's 2nd col)    0.500            0.383      0.642      0.718                0.142                0.142                0.218
+                                  A2b pooled ratio, in sample    0.515            0.409      0.653      0.727                0.138                0.138                0.212
+                            A3 per-site ratio LOYO, pooled HE    0.529            0.488      0.573      0.623                0.044                0.044                0.094
+                      A3w per-site ratio LOYO, within-site HE    0.517            0.494      0.581      0.616                0.064                0.064                0.099
+                  A4 per-site ratio+intercept LOYO, pooled HE    0.536            0.524      0.611      0.646                0.075                0.075                0.110
+A4w per-site ratio+intercept LOYO, within-site (MSE/SSwithin)    0.459            0.445      0.546      0.587                0.087                0.087                0.128
+   A5 per-site ratio+intercept IN SAMPLE, pooled HE (ceiling)    0.627            0.624      0.718      0.776                0.091                0.091                0.149
+                           A5w same, within-site HE (ceiling)    0.565            0.561      0.671      0.738                0.106                0.106                0.173
+   A6 index rescaled per site to target mean, ratio 1, pooled    0.263            0.247      0.658      0.743                0.395                0.395                0.480
+                                        A6w same, within-site    0.169            0.152      0.608      0.703                0.439                0.439                0.534
+    A6p index rescaled pooled to target mean, ratio 1, pooled    0.264            0.044      0.561      0.692                0.297                0.297                0.428
+                    A7 oracle trigger+ratio in sample, pooled    0.515            0.409      0.655      0.728                0.140                0.140                0.213
+   oracle triggers/ratios: {'airport': (np.float64(0.9), np.float64(0.58)), 'airport_prfnorm': (np.float64(0.91), np.float64(0.5)), 'mrms_farm': (np.float64(0.99), np.float64(0.73)), 'mrms_cell': (np.float64(0.93), np.float64(0.89))}
+
+=== MRMS farm at RATIO ONE (nothing fitted) minus the airport under its most favourable treatment ===
+('one month', 'all months'): MRMS farm unit 0.705, cell unit 0.754 | airport best out-of-sample-or-unfitted 0.583 (A3 per-site ratio LOYO, pooled HE) -> gain farm +0.122, cell +0.171 | airport best incl. in-sample pooled-HE ceilings 0.601
+('one month', 'Nov-Feb'): MRMS farm unit 0.737, cell unit 0.745 | airport best out-of-sample-or-unfitted 0.621 (A2 pooled ratio, leave-one-year-out (doc's 2nd col)) -> gain farm +0.116, cell +0.124 | airport best incl. in-sample pooled-HE ceilings 0.649
+('one month', 'Mar-May'): MRMS farm unit 0.782, cell unit 0.797 | airport best out-of-sample-or-unfitted 0.614 (A2 pooled ratio, leave-one-year-out (doc's 2nd col)) -> gain farm +0.168, cell +0.183 | airport best incl. in-sample pooled-HE ceilings 0.643
+('one month', 'Jun-Sep'): MRMS farm unit 0.584, cell unit 0.717 | airport best out-of-sample-or-unfitted 0.557 (A3 per-site ratio LOYO, pooled HE) -> gain farm +0.027, cell +0.160 | airport best incl. in-sample pooled-HE ceilings 0.619
+('two months', 'all months'): MRMS farm unit 0.685, cell unit 0.745 | airport best out-of-sample-or-unfitted 0.587 (A4 per-site ratio+intercept LOYO, pooled HE) -> gain farm +0.098, cell +0.158 | airport best incl. in-sample pooled-HE ceilings 0.621
+('two months', 'Nov-Feb'): MRMS farm unit 0.719, cell unit 0.733 | airport best out-of-sample-or-unfitted 0.715 (A6 index rescaled per site to target mean, ratio 1, pooled) -> gain farm +0.004, cell +0.018 | airport best incl. in-sample pooled-HE ceilings 0.724
+('two months', 'Mar-May'): MRMS farm unit 0.718, cell unit 0.784 | airport best out-of-sample-or-unfitted 0.569 (A2 pooled ratio, leave-one-year-out (doc's 2nd col)) -> gain farm +0.149, cell +0.215 | airport best incl. in-sample pooled-HE ceilings 0.642
+('two months', 'Jun-Sep'): MRMS farm unit 0.595, cell unit 0.720 | airport best out-of-sample-or-unfitted 0.536 (A4 per-site ratio+intercept LOYO, pooled HE) -> gain farm +0.059, cell +0.184 | airport best incl. in-sample pooled-HE ceilings 0.627
+
+=== mean payout factor by site (one month) and MSE-based fit 1 - E[(t-h)^2]/Var(t) ===
+site  target  airport  airport_prfnorm  mrms_farm  mrms_cell  mse_fit_airport  mse_fit_farm  mse_fit_cell  mean idx target  mean idx airport  mean idx farm  mean idx cell  sd idx target  sd idx airport  sd idx farm  sd idx cell
+ ABQ   0.274    0.398            0.494      0.319      0.324            0.132         0.610         0.648            0.952             0.858          1.217          1.048          0.764           0.927        1.609        1.065
+ DEN   0.224    0.308            0.367      0.152      0.151            0.123         0.632         0.669            1.025             1.047          1.335          1.335          0.768           0.952        1.184        1.084
+ DFW   0.274    0.303            0.282      0.263      0.253            0.398         0.696         0.753            0.875             0.937          0.933          0.930          0.600           0.813        0.639        0.609
+ OKC   0.271    0.272            0.264      0.295      0.239            0.785         0.869         0.845            0.881             0.873          0.858          0.939          0.670           0.725        0.658        0.679
+ ORD   0.213    0.229            0.232      0.194      0.196            0.697         0.755         0.862            0.973             0.916          1.017          1.017          0.549           0.508        0.589        0.576
+ SAT   0.371    0.390            0.333      0.376      0.365            0.420         0.457         0.538            0.764             0.768          0.770          0.781          0.635           0.714        0.692        0.683
+ SGF   0.200    0.243            0.236      0.183      0.170            0.651         0.854         0.885            0.941             0.919          0.997          1.006          0.509           0.572        0.529        0.524
+ TPA   0.248    0.243            0.254      0.255      0.244            0.467         0.799         0.870            0.866             1.093          0.922          0.944          0.558           0.972        0.657        0.659
+ ALL   0.259    0.299            0.308      0.255      0.243            0.457         0.705         0.751            0.910             0.926          1.006          1.000          0.639           0.791        0.904        0.772
+
+=== pooling: per-site HE at ratio one, median and mean; within-site pooled ===
+one month
+      airport  airport_prfnorm  mrms_farm  mrms_cell
+site                                                
+DFW     0.406            0.398      0.697      0.758
+SAT     0.423            0.453      0.458      0.539
+OKC     0.785            0.817      0.875      0.855
+SGF     0.681            0.629      0.858      0.898
+DEN     0.209            0.100      0.695      0.735
+ABQ     0.264            0.173      0.627      0.669
+TPA     0.467            0.408      0.800      0.870
+ORD     0.701            0.708      0.760      0.866
+  median {'airport': 0.445, 'airport_prfnorm': 0.431, 'mrms_farm': 0.729, 'mrms_cell': 0.806} 
+  mean {'airport': 0.492, 'airport_prfnorm': 0.461, 'mrms_farm': 0.721, 'mrms_cell': 0.774}
+  within-site pooled {'airport': np.float64(0.477), 'airport_prfnorm': np.float64(0.447), 'mrms_farm': np.float64(0.709), 'mrms_cell': np.float64(0.759)}
+  sites where MRMS farm beats airport: 8 of 8; beats best-of-two airport: 8
+two months
+      airport  airport_prfnorm  mrms_farm  mrms_cell
+site                                                
+DFW     0.337            0.235      0.703      0.799
+SAT     0.280            0.374      0.624      0.637
+OKC     0.881            0.892      0.864      0.879
+SGF     0.605            0.637      0.853      0.910
+DEN     0.115           -0.062      0.467      0.504
+ABQ     0.446            0.297      0.622      0.680
+TPA     0.558            0.436      0.734      0.864
+ORD     0.715            0.622      0.720      0.871
+  median {'airport': 0.502, 'airport_prfnorm': 0.405, 'mrms_farm': 0.711, 'mrms_cell': 0.832} 
+  mean {'airport': 0.492, 'airport_prfnorm': 0.429, 'mrms_farm': 0.698, 'mrms_cell': 0.768}
+  within-site pooled {'airport': np.float64(0.479), 'airport_prfnorm': np.float64(0.421), 'mrms_farm': np.float64(0.692), 'mrms_cell': np.float64(0.755)}
+  sites where MRMS farm beats airport: 7 of 8; beats best-of-two airport: 7
+
+=== leave one site out (one month, ratio one) ===
+drop DFW: airport 0.483 farm 0.706 cell 0.754  gain farm +0.223
+drop SAT: airport 0.470 farm 0.741 cell 0.786  gain farm +0.271
+drop OKC: airport 0.425 farm 0.679 cell 0.738  gain farm +0.254
+drop SGF: airport 0.450 farm 0.689 cell 0.739  gain farm +0.239
+drop DEN: airport 0.508 farm 0.713 cell 0.762  gain farm +0.206
+drop ABQ: airport 0.524 farm 0.724 cell 0.777  gain farm +0.200
+drop TPA: airport 0.477 farm 0.692 cell 0.739  gain farm +0.215
+drop ORD: airport 0.450 farm 0.699 cell 0.742  gain farm +0.249
+=== leave one year out (one month, ratio one) ===
+site-months per year: {2020: 16, 2021: 96, 2022: 96, 2023: 96, 2024: 96, 2025: 96, 2026: 72}
+drop 2020: airport 0.469 farm 0.701 cell 0.753  gain farm +0.232
+drop 2021: airport 0.514 farm 0.736 cell 0.779  gain farm +0.222
+drop 2022: airport 0.456 farm 0.707 cell 0.757  gain farm +0.251
+drop 2023: airport 0.473 farm 0.700 cell 0.743  gain farm +0.227
+drop 2024: airport 0.504 farm 0.681 cell 0.741  gain farm +0.177
+drop 2025: airport 0.460 farm 0.701 cell 0.743  gain farm +0.241
+drop 2026: airport 0.436 farm 0.711 cell 0.764  gain farm +0.274
+=== each year alone ===
+only 2020 (n=16): airport 0.656 farm 0.894 cell 0.834
+only 2021 (n=96): airport 0.284 farm 0.561 cell 0.637
+only 2022 (n=96): airport 0.554 farm 0.700 cell 0.743
+only 2023 (n=96): airport 0.484 farm 0.732 cell 0.812
+only 2024 (n=96): airport 0.263 farm 0.831 cell 0.820
+only 2025 (n=96): airport 0.536 farm 0.724 cell 0.812
+only 2026 (n=72): airport 0.687 farm 0.680 cell 0.727
+=== Jun-Sep: leave one year / one site out ===
+drop 2021: airport 0.308 farm 0.653 cell 0.769
+drop 2022: airport 0.165 farm 0.555 cell 0.707
+drop 2023: airport 0.187 farm 0.543 cell 0.670
+drop 2024: airport 0.251 farm 0.568 cell 0.715
+drop 2025: airport 0.231 farm 0.611 cell 0.736
+drop 2026: airport 0.072 farm 0.563 cell 0.695
+drop DFW: airport 0.201 farm 0.566 cell 0.725
+drop SAT: airport 0.134 farm 0.594 cell 0.710
+drop OKC: airport 0.071 farm 0.542 cell 0.708
+drop SGF: airport 0.165 farm 0.568 cell 0.699
+drop DEN: airport 0.309 farm 0.641 cell 0.761
+drop ABQ: airport 0.357 farm 0.614 cell 0.718
+drop TPA: airport 0.204 farm 0.570 cell 0.707
+drop ORD: airport 0.172 farm 0.567 cell 0.702
+
+=== coverage level ===
+one month cov 0.70: target pays 42% | ratio one: airport 0.427 airport/PRFnorm 0.326 farm 0.679 cell 0.728 | pooled-ratio LOYO: airport 0.552 farm 0.712 cell 0.746
+one month cov 0.75: target pays 47% | ratio one: airport 0.440 airport/PRFnorm 0.344 farm 0.684 cell 0.736 | pooled-ratio LOYO: airport 0.558 farm 0.717 cell 0.754
+one month cov 0.80: target pays 50% | ratio one: airport 0.452 airport/PRFnorm 0.362 farm 0.690 cell 0.744 | pooled-ratio LOYO: airport 0.564 farm 0.722 cell 0.762
+one month cov 0.85: target pays 54% | ratio one: airport 0.464 airport/PRFnorm 0.377 farm 0.698 cell 0.750 | pooled-ratio LOYO: airport 0.570 farm 0.730 cell 0.768
+one month cov 0.90: target pays 57% | ratio one: airport 0.473 airport/PRFnorm 0.391 farm 0.705 cell 0.754 | pooled-ratio LOYO: airport 0.575 farm 0.735 cell 0.772
+   one month Jun-Sep cov 0.70: airport 0.035 farm 0.557 cell 0.684
+   one month Jun-Sep cov 0.80: airport 0.132 farm 0.573 cell 0.714
+   one month Jun-Sep cov 0.90: airport 0.207 farm 0.584 cell 0.717
+   one month Nov-Feb cov 0.70: airport 0.595 farm 0.695 cell 0.698
+   one month Nov-Feb cov 0.80: airport 0.581 farm 0.712 cell 0.721
+   one month Nov-Feb cov 0.90: airport 0.587 farm 0.737 cell 0.745
+two months cov 0.70: target pays 35% | ratio one: airport 0.342 airport/PRFnorm 0.140 farm 0.671 cell 0.702 | pooled-ratio LOYO: airport 0.509 farm 0.710 cell 0.716
+two months cov 0.75: target pays 38% | ratio one: airport 0.383 airport/PRFnorm 0.188 farm 0.679 cell 0.721 | pooled-ratio LOYO: airport 0.528 farm 0.714 cell 0.732
+two months cov 0.80: target pays 44% | ratio one: airport 0.420 airport/PRFnorm 0.238 farm 0.683 cell 0.737 | pooled-ratio LOYO: airport 0.548 farm 0.715 cell 0.746
+two months cov 0.85: target pays 51% | ratio one: airport 0.452 airport/PRFnorm 0.281 farm 0.685 cell 0.743 | pooled-ratio LOYO: airport 0.567 farm 0.717 cell 0.753
+two months cov 0.90: target pays 55% | ratio one: airport 0.478 airport/PRFnorm 0.314 farm 0.685 cell 0.745 | pooled-ratio LOYO: airport 0.584 farm 0.718 cell 0.756
+   two months Jun-Sep cov 0.70: airport -0.040 farm 0.565 cell 0.681
+   two months Jun-Sep cov 0.80: airport 0.138 farm 0.595 cell 0.720
+   two months Jun-Sep cov 0.90: airport 0.252 farm 0.595 cell 0.720
+   two months Nov-Feb cov 0.70: airport 0.582 farm 0.696 cell 0.695
+   two months Nov-Feb cov 0.80: airport 0.604 farm 0.712 cell 0.721
+   two months Nov-Feb cov 0.90: airport 0.632 farm 0.719 cell 0.733

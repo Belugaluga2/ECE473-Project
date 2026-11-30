@@ -1,0 +1,9 @@
+horizon,season,farm_minus_airport,farm_lo,farm_hi,cell_minus_airport,cell_lo,cell_hi
+one month,all months,0.2320,0.1334,0.3387,0.2811,0.1840,0.3780
+one month,Nov-Feb,0.1501,0.0582,0.2404,0.1582,0.0575,0.2558
+one month,Mar-May,0.2238,0.0505,0.4618,0.2393,0.0668,0.4878
+one month,Jun-Sep,0.3769,0.2131,0.5894,0.5098,0.3437,0.7159
+two months,all months,0.2061,0.1025,0.3269,0.2665,0.1733,0.3695
+two months,Nov-Feb,0.0871,-0.0259,0.2189,0.1009,-0.0258,0.2295
+two months,Mar-May,0.1971,0.0522,0.4055,0.2627,0.0988,0.5055
+two months,Jun-Sep,0.3425,0.2118,0.5160,0.4674,0.3412,0.6359

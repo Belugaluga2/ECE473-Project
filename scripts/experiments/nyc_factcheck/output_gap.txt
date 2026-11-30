@@ -1,0 +1,12 @@
+series | A doc | A in logs -> exp-1 | A on B's sample | B (dry baseline, diff of means) | B via OLS on rain,snow | B needing only 1 dry neighbour | mean rain share of baseline | A / (B) ratio
+subway_eve_dining | -4.22 | -4.25 | -3.63 | -3.78 | -3.78 | -4.26 (n=1808) | 0.323 | 1.116 | median diff -3.06
+bb_peds | -23.30 | -25.56 | -21.59 | -20.18 | -20.18 | -21.63 (n=600) | 0.361 | 1.155 | median diff -15.54
+ferry | -23.89 | -23.90 | -22.24 | -20.47 | -20.47 | -21.59 (n=2618) | 0.338 | 1.167 | median diff -17.89
+subway | -2.69 | -2.73 | -2.48 | -2.51 | -2.51 | -2.73 (n=1758) | 0.325 | 1.069 | median diff -1.89
+bike_bridges | -23.92 | -24.10 | -22.94 | -21.35 | -21.35 | -21.06 (n=3681) | 0.320 | 1.121 | median diff -20.70
+rain_day autocorrelation lag 1/2/7/14/21/28: [np.float64(0.183), np.float64(-0.005), np.float64(0.025), np.float64(0.036), np.float64(0.032), np.float64(0.006)]
+subway_eve_dining dry-day deviation from dry baseline, by share of rainy neighbours: {'(-0.01, 0.2]': (np.float64(-0.12), 381), '(0.2, 0.4]': (np.float64(-0.16), 449), '(0.4, 1.0]': (np.float64(0.41), 258)}
+bb_peds dry-day deviation from dry baseline, by share of rainy neighbours: {'(-0.01, 0.2]': (np.float64(0.59), 82), '(0.2, 0.4]': (np.float64(-0.57), 129), '(0.4, 1.0]': (np.float64(1.45), 100)}
+ferry dry-day deviation from dry baseline, by share of rainy neighbours: {'(-0.01, 0.2]': (np.float64(-2.15), 492), '(0.2, 0.4]': (np.float64(0.27), 619), '(0.4, 1.0]': (np.float64(1.48), 415)}
+subway dry-day deviation from dry baseline, by share of rainy neighbours: {'(-0.01, 0.2]': (np.float64(-0.16), 363), '(0.2, 0.4]': (np.float64(-0.08), 445), '(0.4, 1.0]': (np.float64(0.36), 256)}
+bike_bridges dry-day deviation from dry baseline, by share of rainy neighbours: {'(-0.01, 0.2]': (np.float64(-1.87), 762), '(0.2, 0.4]': (np.float64(0.58), 897), '(0.4, 1.0]': (np.float64(1.11), 544)}

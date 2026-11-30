@@ -1,0 +1,20 @@
+check,value,note
+OpenTable capture 20231003082059 could not be parsed (truncated page),1.0,skipped
+OpenTable: dates present in more than one capture,615.0,later captures win
+OpenTable 2023: largest and median difference between captures on the same date (percentage points),0.0,median 0.00 over 243 dates; 0 = captures agree exactly
+OpenTable 2024: largest and median difference between captures on the same date (percentage points),7.79,median 0.00 over 366 dates; 0 = captures agree exactly
+OpenTable 2025: largest and median difference between captures on the same date (percentage points),0.0,median 0.00 over 6 dates; 0 = captures agree exactly
+card_food: autocorrelation of the recovered week-over-week change at lag 1 days,0.0276644358208596,a trailing 7-day average of independent days gives 0 at lags 1 and 14 and -0.5 at lag 7
+card_food: autocorrelation of the recovered week-over-week change at lag 7 days,-0.30549895812570704,a trailing 7-day average of independent days gives 0 at lags 1 and 14 and -0.5 at lag 7
+card_food: autocorrelation of the recovered week-over-week change at lag 14 days,0.03166316322352097,a trailing 7-day average of independent days gives 0 at lags 1 and 14 and -0.5 at lag 7
+card_retail: autocorrelation of the recovered week-over-week change at lag 1 days,0.02111977903238718,a trailing 7-day average of independent days gives 0 at lags 1 and 14 and -0.5 at lag 7
+card_retail: autocorrelation of the recovered week-over-week change at lag 7 days,-0.2767642696650507,a trailing 7-day average of independent days gives 0 at lags 1 and 14 and -0.5 at lag 7
+card_retail: autocorrelation of the recovered week-over-week change at lag 14 days,-0.0669233488370439,a trailing 7-day average of independent days gives 0 at lags 1 and 14 and -0.5 at lag 7
+"OpenTable change on 2022-02-14 (Valentine's Day), percent",-16.79,numerator is Valentine's Day
+"OpenTable change on 2023-02-14 (Valentine's Day), percent",123.53,numerator is Valentine's Day
+"OpenTable change on 2024-02-14 (Valentine's Day), percent",112.31,numerator is Valentine's Day
+"OpenTable change on 2025-02-14 (Valentine's Day), percent",89.38,numerator is Valentine's Day
+"OpenTable change on 2022-02-10, whose base day under the 364-day rule is 2019-02-14, percent",-64.19,strongly negative if the rule is right: the denominator is a Valentine's Day
+"OpenTable change on 2023-02-13, whose base day under the 364-day rule is 2022-02-14, percent",-30.11,strongly negative if the rule is right: the denominator is a Valentine's Day
+"OpenTable change on 2024-02-13, whose base day under the 364-day rule is 2023-02-14, percent",-72.75,strongly negative if the rule is right: the denominator is a Valentine's Day
+"OpenTable change on 2025-02-12, whose base day under the 364-day rule is 2024-02-14, percent",-60.34,strongly negative if the rule is right: the denominator is a Valentine's Day

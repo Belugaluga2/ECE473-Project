@@ -1,0 +1,131 @@
+=== 1. Block C from the panel (rain_dinner, hourly total and wet-hour count are not in the committed panel)
+days 4981 (doc 4,981); payout days 1749 = 0.351 (doc 1,749, 35%); no rain 11-22 on payout days 0.3545 (doc 35%, CSV 0.3545); under 1 mm 18-01 0.6295 (doc 63%); days with rain 11-22: 1130 (doc 1,130); of those not paid: 1 day(s)
+old rule: payout days 2194 (doc 2,194); no rain 11-22 0.485 (doc 48%); under 1mm 18-01 0.703 (doc 70%)
+  0.10 in: payout days 1096, no rain 11-22 0.238, bh days missed 0.261
+  0.25 in: payout days 756, no rain 11-22 0.184, bh days missed 0.454
+  0.50 in: payout days 458, no rain 11-22 0.144, bh days missed 0.653
+May-Sep listed rule: no rain 11-22 0.343 (doc36 34%), under 1mm 18-01 0.597 (doc36 60%); old rule 18-01 0.682 (doc 68%)
+  share of payout days by daily amount: <0.1in 0.373; mean daily rain on payout days with rain 11-22: 0.498 in, with none 11-22: 0.181 in; medians 0.28 / 0.07
+
+=== 2. Fold sizes (block I): Brooklyn Bridge usable days per year
+{2017: 72, 2018: 196, 2019: 321} (doc: 72 in 2017, 196 in 2018, 321 in 2019)
+
+=== 3. Look-ahead in the hedge test. HE of the yes/no rain payout, leave one year out, three definitions
+V0 = doc: target = deviation from two-sided baseline; payout net of its own two-sided local mean
+V1 = same target; payout net of a premium known in advance (wet frequency of that calendar month in the OTHER years)
+V2 = ex-ante target too: deviation from the same weekday in the previous 4 weeks only (>=3 usable); premium as V1
+subway_eve_dining: V0 HE 0.0507 (sd of target 10.0%) | V1 HE 0.0432 | V2 HE 0.0350 (n=1674, sd of target 11.2%)
+bb_peds: V0 HE 0.1318 (sd of target 35.9%) | V1 HE 0.1160 | V2 HE 0.0958 (n=537, sd of target 43.0%)
+ferry: V0 HE 0.1878 (sd of target 28.0%) | V1 HE 0.1563 | V2 HE 0.1099 (n=2424, sd of target 36.6%)
+subway: V0 HE 0.0485 (sd of target 6.9%) | V1 HE 0.0431 | V2 HE 0.0350 (n=1650, sd of target 8.1%)
+bike_bridges: V0 HE 0.2018 (sd of target 29.0%) | V1 HE 0.1720 | V2 HE 0.1176 (n=3429, sd of target 38.0%)
+
+=== 4. What a three-year, ~700-day sample does (the OpenTable situation), using evening subway entries on the OpenTable window 2021-07-01 to 2023-12-31
+evening subway, OT window: any rain -4.87 [-6.30, -3.45] n=818 rain days=272; snow day -8.19 [-13.67, -2.72] (11 days)
+  HE yes/no, 3 folds: 0.0541; 90% fixed hedge [0.035, 0.075]; 90% hedge refit [0.035, 0.076]
+  by calendar year, any-rain effect (spec A) and HE fitted on the other years:
+   subway_eve_dining 2020: -0.7 (n=49), HE -0.052; 2021: -5.7 (n=162), HE 0.069; 2022: -3.8 (n=329), HE 0.039; 2023: -5.5 (n=327), HE 0.064; 2024: -2.7 (n=330), HE 0.031; 2025: -3.9 (n=328), HE 0.051; 2026: -5.4 (n=279), HE 0.060
+   bb_peds 2017: -33.1 (n=72), HE 0.328; 2018: -21.9 (n=196), HE 0.149; 2019: -22.3 (n=321), HE 0.092
+   ferry 2017: -26.3 (n=162), HE 0.305; 2018: -22.0 (n=329), HE 0.171; 2019: -16.4 (n=330), HE 0.076; 2020: -7.8 (n=51), HE -0.027; 2021: -23.6 (n=162), HE 0.256; 2022: -24.2 (n=328), HE 0.177; 2023: -29.3 (n=328), HE 0.205; 2024: -23.8 (n=330), HE 0.229; 2025: -25.0 (n=329), HE 0.276; 2026: -30.7 (n=266), HE 0.175
+   subway 2021: -3.7 (n=162), HE 0.059; 2022: -2.3 (n=329), HE 0.044; 2023: -3.2 (n=328), HE 0.069; 2024: -1.8 (n=330), HE 0.034; 2025: -2.0 (n=329), HE 0.017; 2026: -4.0 (n=281), HE 0.057
+   bike_bridges 2013: -34.1 (n=8), HE 0.123; 2014: -30.7 (n=329), HE 0.193; 2015: -27.4 (n=328), HE 0.200; 2016: -24.8 (n=330), HE 0.192; 2017: -28.7 (n=328), HE 0.220; 2018: -25.7 (n=328), HE 0.222; 2019: -22.4 (n=327), HE 0.215; 2020: -17.1 (n=51), HE 0.098; 2021: -19.4 (n=162), HE 0.244; 2022: -21.7 (n=329), HE 0.198; 2023: -25.0 (n=328), HE 0.297; 2024: -21.1 (n=330), HE 0.252; 2025: -21.2 (n=329), HE 0.255; 2026: -9.6 (n=142), HE 0.007
+
+=== 5. Timing against amount. Rain days with rain 11:00-22:00 are also much wetter days
+all rain days 2013-2026: with rain 11-22: n=1033, mean daily total 0.50 in, median 0.28, share >=0.5in 0.34, share <0.1in 0.27
+                           rain only outside:  n=570, mean daily total 0.18 in, median 0.07, share >=0.5in 0.11, share <0.1in 0.58
+OpenTable window only:     with rain 11-22: n=199, mean 0.56, median 0.30; outside only: n=99, mean 0.28, median 0.08
+timing split within amount bins (spec A, own NW): terms = amount bin x timing
+   subway_eve_dining r_lt01_in: -0.8±1.6 (n=90) | r_lt01_off: 0.1±1.3 (n=115) | r_01_05_in: -5.3±1.5 (n=164) | r_01_05_off: -1.9±1.4 (n=66) | r_05p_in: -11.5±2.1 (n=122) | r_05p_off: -0.3±2.4 (n=23)
+   bb_peds r_lt01_in: -13.6±10.6 (n=40) | r_lt01_off: 2.5±6.6 (n=47) | r_01_05_in: -36.4±7.4 (n=47) | r_01_05_off: 1.6±9.8 (n=23) | r_05p_in: -56.7±8.9 (n=49) | r_05p_off: -35.2±14.3 (n=8)
+   ferry r_lt01_in: -12.9±4.2 (n=145) | r_lt01_off: -8.9±3.2 (n=174) | r_01_05_in: -30.8±3.6 (n=228) | r_01_05_off: -12.8±3.7 (n=100) | r_05p_in: -46.2±4.1 (n=194) | r_05p_off: -15.7±7.1 (n=38)
+   subway r_lt01_in: -0.5±0.8 (n=89) | r_lt01_off: -0.8±1.1 (n=114) | r_01_05_in: -3.1±0.9 (n=156) | r_01_05_off: -1.5±1.3 (n=64) | r_05p_in: -6.4±1.5 (n=120) | r_05p_off: -1.9±2.1 (n=24)
+   bike_bridges r_lt01_in: -11.4±3.1 (n=190) | r_lt01_off: -4.8±3.1 (n=236) | r_01_05_in: -31.1±3.2 (n=286) | r_01_05_off: -14.4±3.6 (n=136) | r_05p_in: -48.0±3.4 (n=257) | r_05p_off: -24.5±6.2 (n=48)
+
+=== 6. 'Share of the weather-driven part' against what the contract removes from the real series (from nyc_hedge_daily.csv)
+series/sample | full model score W | yes-no HE | yes-no HE / W | doc 'share of weather part' yes-no | amount HE | amount HE / W | doc share, amount
+ot_diners/all | 0.107 | 0.063 | 0.59 | 0.237 | 0.071 [0.034, 0.121] | 0.67 | 0.694
+ot_diners/apr_oct | 0.104 | 0.097 | 0.93 | 0.367 | 0.118 [0.053, 0.176] | 1.13 | 0.721
+ot_diners/weekend | 0.044 | 0.096 | 2.21 | 0.278 | 0.041 [-0.079, 0.125] | 0.95 | 0.510
+ot_online_only/all | -0.183 | -0.003 | 0.01 | 0.027 | -0.036 [-0.118, 0.023] | 0.20 | 0.414
+gmob_retail_rec/all | 0.394 | 0.164 | 0.42 | 0.295 | 0.380 [0.245, 0.485] | 0.96 | 0.872
+subway_eve_dining/all | 0.157 | 0.051 | 0.32 | 0.270 | 0.128 [0.075, 0.180] | 0.81 | 0.809
+bb_peds/all | 0.307 | 0.132 | 0.43 | 0.284 | 0.239 [0.171, 0.317] | 0.78 | 0.735
+ferry/all | 0.456 | 0.188 | 0.41 | 0.399 | 0.268 [0.236, 0.298] | 0.59 | 0.590
+subway/all | 0.186 | 0.049 | 0.26 | 0.239 | 0.176 [0.089, 0.262] | 0.95 | 0.893
+bike_bridges/all | 0.625 | 0.202 | 0.32 | 0.319 | 0.327 [0.291, 0.364] | 0.52 | 0.521
+
+=== 7. Weather-only checks on the OpenTable samples (OpenTable itself is not in the panel)
+OT all channels window: calendar days 914, non-holiday 819, minus 4 Dec-28 Jan: 774 (doc usable 722); rain days among those 252 (doc 239); snow days 11 (doc 11)
+  snow days in window (non-holiday, not dropped): ['2022-01-07 5.8in', '2022-01-16 0.8in', '2022-01-23 0.2in', '2022-01-28 1.2in', '2022-01-29 7.3in', '2022-02-25 0.4in', '2022-03-09 0.4in', '2023-02-01 0.4in', '2023-02-27 0.9in', '2023-02-28 0.9in', '2023-03-07 0.1in']
+  freezing days (tmax<=32): ['2022-01-08', '2022-01-11', '2022-01-15', '2022-01-21', '2022-01-22', '2022-01-26', '2022-01-27', '2022-01-28', '2022-01-29', '2022-01-30', '2022-01-31', '2022-02-05', '2022-02-06', '2022-02-15', '2023-02-04']
+outdoor-only summer spell: calendar days 100, non-holiday 95 (doc usable 80), rain days non-holiday 34 (doc 29), with >=0.5in 11 (doc 10); winter spell non-holiday 48 (doc 30), rain 9 (doc 7), snow 8 (doc: 2 in sample)
+            prcp  tmax  rain_bh  holiday  dow  week_of_spell
+date                                                        
+2020-06-27  0.09  80.0     0.10    False  Sat              1
+2020-06-28  0.11  90.0     0.11    False  Sun              1
+2020-06-29  0.58  87.0     0.58    False  Mon              2
+2020-07-01  0.03  80.0     0.03    False  Wed              2
+2020-07-03  0.13  90.0     0.13     True  Fri              2
+2020-07-06  0.54  96.0     0.54    False  Mon              3
+2020-07-08  0.02  83.0     0.02    False  Wed              3
+2020-07-10  2.54  77.0     2.09    False  Fri              3
+2020-07-11  0.76  83.0     0.75    False  Sat              3
+2020-07-12  0.04  87.0     0.04    False  Sun              3
+2020-07-13  0.02  86.0     0.00    False  Mon              4
+2020-07-17  0.03  84.0     0.00    False  Fri              4
+2020-07-22  1.42  92.0     1.39    False  Wed              5
+2020-07-24  0.19  80.0     0.00    False  Fri              5
+2020-07-30  0.08  92.0     0.00    False  Thu              6
+2020-07-31  0.78  82.0     0.00    False  Fri              6
+2020-08-03  0.54  88.0     0.54    False  Mon              7
+2020-08-04  0.55  79.0     0.48    False  Tue              7
+2020-08-07  0.46  81.0     0.16    False  Fri              7
+2020-08-12  1.76  90.0     1.76    False  Wed              8
+2020-08-13  0.24  79.0     0.04    False  Thu              8
+2020-08-16  0.21  72.0     0.10    False  Sun              8
+2020-08-17  0.14  81.0     0.14    False  Mon              9
+2020-08-18  0.20  82.0     0.00    False  Tue              9
+2020-08-19  0.14  75.0     0.01    False  Wed              9
+2020-08-25  0.36  89.0     0.36    False  Tue             10
+2020-08-27  0.42  90.0     0.36    False  Thu             10
+2020-08-29  0.01  81.0     0.00    False  Sat             10
+2020-09-01  0.23  77.0     0.11    False  Tue             11
+2020-09-02  0.14  79.0     0.00    False  Wed             11
+2020-09-03  0.71  85.0     0.68    False  Thu             11
+2020-09-10  1.20  82.0     0.53    False  Thu             12
+2020-09-27  0.03  79.0     0.00    False  Sun             14
+2020-09-28  0.02  77.0     0.00    False  Mon             15
+2020-09-29  0.47  74.0     0.18    False  Tue             15
+  rain days by week of the 15-week summer spell: {1: 2, 2: 2, 3: 5, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 1, 14: 1, 15: 2}
+  share of rain days in first 4 weeks (one-sided future-only baseline): 0.34; last 4 weeks (past-only): 0.11
+
+=== 8. Multiple comparisons in nyc_effects.csv
+effect rows 1639; nominally significant at 5% 993 (61%); |t|<3 among significant 223
+  ot_diners: 148 estimated terms, 89 significant at 5%, 40 survive Bonferroni within the series (|t|>3.58)
+  ot_outdoor_only: 65 estimated terms, 30 significant at 5%, 14 survive Bonferroni within the series (|t|>3.36)
+  ot_online_only: 147 estimated terms, 27 significant at 5%, 6 survive Bonferroni within the series (|t|>3.58)
+  card_food: 148 estimated terms, 36 significant at 5%, 3 survive Bonferroni within the series (|t|>3.58)
+  card_retail: 148 estimated terms, 15 significant at 5%, 3 survive Bonferroni within the series (|t|>3.58)
+  t-statistics of quoted results (and the n_obs the 28-lag Newey-West rests on; b = lags/n; fixed-b 5% critical value from Kiefer-Vogelsang 2005, Bartlett: 1.96 + 2.9694b + 0.4160b^2 - 0.5324b^3)
+   ot_diners/occurrence/all/rain_day: -4.7 [-6.1, -3.3] t=-6.58, n_obs=722, treated days=239, fixed-b cv=2.08 -> interval [-6.2, -3.2]
+   ot_diners/amount3/all/rain3 0.5+ in: -8.7 [-11.6, -5.8] t=-5.96, n_obs=722, treated days=70, fixed-b cv=2.08 -> interval [-11.7, -5.7]
+   ot_diners/amount/all/rain 1+ in: -13.5 [-18.0, -9.0] t=-5.86, n_obs=722, treated days=27, fixed-b cv=2.08 -> interval [-18.2, -8.7]
+   ot_diners/timing/all/rain_in_bh: -6.6 [-8.2, -5.0] t=-8.05, n_obs=704, treated days=159, fixed-b cv=2.08 -> interval [-8.3, -4.9]
+   ot_diners/occurrence/all/snow_day: -13.8 [-21.8, -5.9] t=-3.41, n_obs=722, treated days=11, fixed-b cv=2.08 -> interval [-22.3, -5.4]
+   ot_diners/cold/nov_mar/cold_day_le32: -7.1 [-12.7, -1.4] t=-2.44, n_obs=229, treated days=14, fixed-b cv=2.33 -> interval [-13.8, -0.3]
+   ot_outdoor_only/occurrence/apr_oct/rain_day: -20.4 [-28.2, -12.7] t=-5.18, n_obs=80, treated days=29, fixed-b cv=3.03 -> interval [-32.4, -8.5]
+   ot_outdoor_only/occurrence/all/rain_day: -13.3 [-24.0, -2.6] t=-2.43, n_obs=110, treated days=36, fixed-b cv=2.73 -> interval [-28.2, 1.6]
+   ot_outdoor_only/amount3/apr_oct/rain3 0.5+ in: -36.3 [-47.9, -24.6] t=-6.09, n_obs=80, treated days=10, fixed-b cv=3.03 -> interval [-54.3, -18.2]
+   ot_outdoor_only/full_abs/apr_oct/tmax 90+F: -20.3 [-39.7, -1.0] t=-2.06, n_obs=80, treated days=17, fixed-b cv=3.03 -> interval [-50.2, 9.5]
+   ot_outdoor_only/lags/all/rain_day lags 1-3: 24.8 [11.4, 38.2] t=3.63, n_obs=110, treated days=34, fixed-b cv=2.73 -> interval [6.1, 43.5]
+   card_food/occurrence/all/snow_day: -6.8 [-13.5, -0.1] t=-1.98, n_obs=577, treated days=16, fixed-b cv=2.11 -> interval [-14.0, 0.4]
+   card_food/amount3/weekend/rain3 0.5+ in: -4.6 [-9.0, -0.2] t=-2.04, n_obs=140, treated days=9, fixed-b cv=2.57 -> interval [-10.4, 1.2]
+   ot_diners/full_abs/apr_oct/tmax 80 to 90F: 3.3 [0.2, 6.3] t=2.09, n_obs=493, treated days=162, fixed-b cv=2.13 -> interval [-0.1, 6.6]
+   ot_online_only/occurrence/all/snow_day: -8.0 [-14.5, -1.5] t=-2.41, n_obs=388, treated days=9, fixed-b cv=2.18 -> interval [-15.2, -0.8]
+
+=== 9. Baseline edges: effect when the baseline must have at least 2 days on each side (drops days next to gaps and sample ends)
+  subway_eve_dining: any rain -4.11 [-5.12, -3.09] n=1750 (doc -4.22, n=1804)
+  bb_peds: any rain -23.54 [-29.06, -18.02] n=542 (doc -23.30, n=589)
+  ferry: any rain -23.71 [-26.24, -21.18] n=2548 (doc -23.89, n=2615)
+  subway: any rain -2.60 [-3.29, -1.91] n=1728 (doc -2.69, n=1759)
+  bike_bridges: any rain -23.88 [-26.07, -21.68] n=3602 (doc -23.92, n=3649)

@@ -1,0 +1,8 @@
+step,change,capital_cost,share_of,times_previous
+0,"Doc 35 as published: Companion hedges, each month's collateral locked 31.6 days, 8% required return",0.006321398722981411,fair premium,
+1,Required return 8% to 12% (doc 26's maker),0.011899451424114478,fair premium,1.882407983672045
+2,Book: Companion hedges to doc 26's ranch puts (collateral per $1 of premium 1.63 to 6.40),0.04669709497434323,fair premium,3.924306533972703
+3,Hold: each month's collateral for 31.6 days to the peak month's collateral for the whole season plus a month (5 months),0.05881634658083183,fair premium,1.2595290266588806
+4,Add doc 26's reserve: the 1-in-200 loss on months already settled (requirement 1.66 to 4.16 per $1 of expected payout),0.14722759057828394,fair premium,2.5031746978018727
+5,Solve for the break-even price (a 14.2% load lowers the collateral a little),0.1421916367758199,fair premium,0.9657947686117547
+6,Doc 26 as published: the same cost as a share of the loaded premium,0.12449017502631926,loaded premium,0.8755098249736808
