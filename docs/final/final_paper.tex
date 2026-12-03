@@ -56,12 +56,14 @@ We find five things.
   \item \textbf{Full collateral is a small cost for monthly contracts.} A
     seller's locked cash adds about 1\% to the premium of the hedges we
     recommend, and 4\% to 9\% if the same cover is sold a year ahead.
-  \item \textbf{The exchange has started to list the contract our diagnosis
-    asks for, and a first test supports it.} Since 20 November 2026 Kalshi
-    lists rain contracts settled at any point in the country. On 2020 to 2026
+  \item \textbf{The exchange now settles rain where our diagnosis asks, but
+    only for a day.} Since 19 November 2026 Kalshi lists rain contracts
+    settled at any point in the country, sold to the public as ``Cover''.
+    On 2020 to 2026
     rainfall, settling a PRF-style payout at the farm lifts fit from 0.47 to
     0.71 with nothing fitted, and from 0.58 to 0.73 when each hedge gets a
-    fitted ratio. No such contract longer than 25 hours has been listed.
+    fitted ratio. But Kalshi's system accepts windows of at most one day, so
+    a month of drought cover cannot yet be bought.
 \end{enumerate}
 Every result measures how well a payout tracks a rainfall-index payout. None
 shows that a farm's income would have been steadier.
@@ -100,8 +102,9 @@ coverage level, productivity factor, and the two-month intervals it insures.
 published payment factor we checked\doc{1}. PRF's rain index is rebuilt from
 NOAA gridded data for 1951 to 2025; station records reproduce all 922 settled
 Kalshi monthly-rain outcomes we checked\doc{6c}. Prices come from Kalshi's
-public order books, saved on 29 October, 2 November and 29 November 2026.
-A web prototype quotes each hedge from live books where they exist, and 442
+public order books saved on 29 October, 2 November and 29 November 2026,
+and settled trades in the point-settled markets to 2 December.
+A web prototype quotes each hedge from live books where they exist, and 461
 automated tests cover the code.
 
 \textbf{Measure.} Hedge effectiveness (HE) is $1-\mathrm{Var}(\text{target} -
@@ -217,11 +220,13 @@ conclusion the farm case reaches from the other side.
 On 19 November 2026 Kalshi certified rain contracts that settle on NOAA's
 radar-and-gauge rainfall estimate (MRMS) for the one-kilometre cell containing
 any point in the contiguous United States, over any window of whole
-hours~\cite{kalshicert}. In ten days it listed 148,746 such markets at 44,196
-points; 2,755 traded 385,496 contracts. Every window so far is 25 hours or
-shorter, and 86\% of contracts are on ``any rain''. This serves a rain day or
-an evening. The terms state no maximum window, so a month of rain at the farm
-is a contract the exchange could list.
+hours~\cite{kalshicert}. By 30 November it sold them to the public as
+``Cover'': pick a place, a time and a rain threshold, and get paid if it
+rains~\cite{horizon}. By 2 December it had
+listed 234,464 rain-total markets at 72,286 points; 4,849 traded 442,874
+contracts, 84\% of them on ``any rain''. The terms state no maximum window, but the system that creates the markets
+accepts at most one day (25 hours on the night clocks fall back)~\cite{kalshiapi},
+so a month of rain at the farm cannot be requested today.
 
 To see what that would be worth, we collected daily MRMS rainfall at each farm
 for November 2020 to September 2026~\cite{mrms} and settled PRF's payout formula
@@ -251,8 +256,8 @@ at Albuquerque, so strikes would need calibrating by site from a short record.
 Four changes to the market would matter, and we can put a number on each.
 \begin{itemize}
   \item \textbf{Settle at the farm.} Worth $+0.15$ to $+0.23$ of HE for a
-    one-month payout on 2020 to 2026 data (Section 7). The contract class exists; a
-    month-long listing does not.
+    one-month payout on 2020 to 2026 data (Section 7). The contract class exists,
+    but its windows are capped at one day.
   \item \textbf{List two-month contracts.} They raise HE for PRF's own
     intervals from 0.34 to 0.48\doc{17}. Half-inch strikes add little for
     a straight-line payout and matter for convex ones\doc{23}.
@@ -273,6 +278,9 @@ Limits of this study:
   \item \textbf{Saved books.} Depth results rest on three snapshots of one
     exchange in one autumn. Capital results are break-even prices from a
     model, not observed markups.
+  \item \textbf{Day prices.} Two weeks of trades, nearly all before the
+    consumer page, cannot measure a load: quote-takers buying rain cover got
+    \$1.13 per dollar paid, all rain-side holders less than a dollar\doc{41}.
   \item \textbf{Sources.} Facts from Kalshi's own filings and market data were
     read directly. Other outside facts in our supporting notes were re-checked
     against search summaries only\doc{39}.
@@ -280,20 +288,19 @@ Limits of this study:
 
 Next steps:
 \begin{itemize}
-  \item Request a quote for a month of rain at a study farm, the
-    one-step test of whether the new contract class can carry drought cover.
+  \item Ask Kalshi to accept windows longer than a day; a month-long quote is
+    the one-step test of drought cover.
   \item Rerun the Companion on MRMS, and extend the MRMS record so that a
     holdout is possible.
-  \item Track depth weekly; the repository's tracker script records a dated
-    snapshot each run.
 \end{itemize}
 
 \textbf{Conclusion.} Today's Kalshi rain contracts cannot replace subsidized
 PRF. They can cover the months PRF leaves open, at a size the order book does
 not yet support. The gaps that matter are in the design of the
 contract (where it settles, how long it runs, what it pays on) and in who
-supplies the other side, and the exchange has just made the first of those
-fixable.
+supplies the other side. The exchange has now fixed where its rain contracts
+settle, but only for a day; whether day cover pays off for its buyers is
+untested.
 
 {\small
 \begin{thebibliography}{9}
@@ -304,6 +311,10 @@ fixable.
   precipitation at \textless location\textgreater{} be \ldots{} inches in
   \textless time period\textgreater ?'' contracts (rulebook USPRECIPTOTAL2),
   filed with the CFTC, 19 November 2026.
+\bibitem{horizon} D.~Gouker, ``Kalshi Cover,'' \emph{The Event Horizon},
+  30 November 2026.
+\bibitem{kalshiapi} KalshiEX LLC, ``Weather Cover Markets'' (docs.kalshi.com)
+  and Trade API v2, read 2 December 2026.
 \bibitem{mrms} NOAA National Severe Storms Laboratory, Multi-Radar/Multi-Sensor
   system, Multi-Sensor QPE Pass~2, archived under NOAA Open Data Dissemination,
   2020--2026.
@@ -353,8 +364,9 @@ PRF rules are from~\cite{rma}.
   intervals from resampling whole years. With a ratio fitted for each site the
   gap narrows to 0.58 against 0.73 over all months, and to 0.56 against 0.60
   in June to September. Kalshi has listed point-settled
-  contracts since 20 November 2026 but none longer than 25 hours, so this is a
-  test of the settlement source, not of a traded contract. Source: doc 40.}
+  contracts since 19 November 2026, but its system accepts windows of at most
+  one day, so this is a test of the settlement source, not of a contract that
+  can be bought. Sources: docs 40 and 41.}
 \end{figure}
 
 \begin{figure}[p]

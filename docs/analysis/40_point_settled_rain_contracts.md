@@ -1,6 +1,6 @@
 # 40: Kalshi now lists rain contracts that settle at any point, and settling at the farm lifts fit by 0.15 to 0.23
 
-**Proposal cell:** none (follow-up for the final paper, team)  |  **Status:** first look, 2026-11-29. Contract terms read in Kalshi's own filing; market data pulled from Kalshi's API on 2026-11-29; the rainfall test runs from committed data (`scripts/run_mrms_basis.py`) and was recomputed independently on 2026-11-29 ("Independent check" below).  |  **Last updated:** 2026-11-29
+**Proposal cell:** none (follow-up for the final paper, team)  |  **Status:** first look, 2026-11-29. Contract terms read in Kalshi's own filing; market data pulled from Kalshi's API on 2026-11-29; the rainfall test runs from committed data (`scripts/run_mrms_basis.py`) and was recomputed independently on 2026-11-29 ("Independent check" below).  |  **Last updated:** 2026-12-02 (window-cap correction from [doc 41](41_kalshi_cover.md))
 
 **Short answer.** The project's largest measured loss of hedge fit was distance: Kalshi's monthly
 rain contracts settle on an airport gauge 26 to 55 miles from the farm
@@ -10,7 +10,9 @@ certified a class of custom rain contracts that settle on NOAA's radar-and-gauge
 States, over any window of whole hours. In the ten days to 2026-11-29 it listed 148,746 such
 markets at 44,196 points, and 2,755 of them traded 385,496 contracts. Every window listed so far
 is 25 hours or shorter, so today the class serves a rain day or an evening and not a month of
-drought. The terms set no maximum window. To see what a month-long version would be worth, this
+drought. The terms set no maximum window, but Kalshi's market-creation API accepts at most one
+local day (24 hours, 25 on the night clocks fall back; read 2026-12-02, [doc 41](41_kalshi_cover.md)),
+so a month-long window cannot be requested today. To see what a month-long version would be worth, this
 doc settles a PRF-style payout on MRMS at each study farm for November 2020 to September 2026 and
 compares it with the same payout settled on the airport gauge. With nothing fitted, hedge
 effectiveness against the farm's PRF-grid payout rises from 0.47 to 0.71 (0.75 if MRMS is averaged
@@ -21,6 +23,14 @@ to September it depends on the treatment: 0.21 to 0.58 with nothing fitted, but 
 with fitted ratios, because a single one-kilometre cell is itself a noisy stand-in for a 17-mile
 grid cell in storm season. This is six years of data at eight sites. It compares settlement sources and says nothing
 about price, depth or whether anyone would quote a month-long window.
+
+**Update, 2026-12-02 ([doc 41](41_kalshi_cover.md)).** Kalshi has put a consumer page, "Cover"
+(kalshi.com/weather), on these contracts, first reported on 2026-11-30. The live availability
+endpoint caps a window at one local day, so the month-long contract this doc tests cannot be
+requested; the rulebook still sets no maximum, so the cap can change without a new filing. Doc 41
+also measures the first 14 days of prices, names Sensible Weather as the listed settlement source,
+records that MRMS hours still missing 24 hours after the window are filled from NOAA's HRRR model,
+and finds no liquidity incentive posted on these series.
 
 **Terms.**
 - **MRMS.** NOAA's Multi-Radar/Multi-Sensor system. The contracts use its Multi-Sensor QPE Pass 2
@@ -36,12 +46,13 @@ about price, depth or whether anyone would quote a month-long window.
 
 - **Kalshi's new class settles where the buyer is.** The class "Will precipitation at <location>
   be <above/below/at least/at most/between> <value> inches in <time period>?" (rulebook
-  USPRECIPTOTAL2, certified 2026-11-19, listed after the close on 2026-11-20) sums MRMS hourly
+  USPRECIPTOTAL2, certified 2026-11-19, listed after the close on 2026-11-20; the tracker's first
+  rain-total market opened 2026-11-19 at 18:51 UTC, doc 41) sums MRMS hourly
   values for the cell containing a point given to three decimals of latitude and longitude. A
   sister class counts hours with rain (USPRECIPHOURS2). The contract named in the filing is at
   40.779°N, 73.969°W, which is Central Park, from 8:00 a.m. to 8:00 p.m. Eastern.
 - **The window can be any whole number of hours, and none listed is longer than 25.** The terms
-  require a window that "is no shorter than one hour" and state no maximum. Of 148,746 rain-total
+  require a window that "is no shorter than one hour" and state no maximum; the creation API caps a window at one local day (doc 41). Of 148,746 rain-total
   markets, every one has a window of 25 hours or less, and the median is 24.
 - **Trading is real but small, and mostly on "any rain".** 2,755 rain-total markets traded 385,496
   contracts, and 1,921 rain-hours markets traded 344,645. The median traded market is 50
@@ -252,10 +263,10 @@ season by its first month.
 
 | The project's diagnosis | What Kalshi's point-settled class does | What is still missing |
 |---|---|---|
-| Distance from the airport to the farm is the largest loss (doc 16: -0.35, plus -0.13 for the settlement source) | Settles on the cell containing the farm. On 2020-2026 that is worth +0.15 to +0.23 of HE for one month, depending on whether a hedge ratio is fitted | A month-long window has not been listed; the test here is on rainfall, not on a traded contract |
-| Monthly contracts against PRF's two-month intervals (doc 16: -0.19; doc 17 proposes two-month contracts) | Any window of whole hours is allowed by the terms | Every listed window is 25 hours or shorter |
+| Distance from the airport to the farm is the largest loss (doc 16: -0.35, plus -0.13 for the settlement source) | Settles on the cell containing the farm. On 2020-2026 that is worth +0.15 to +0.23 of HE for one month, depending on whether a hedge ratio is fitted | A month-long window cannot be requested (the creation API caps windows at one local day, doc 41); the test here is on rainfall, not on a traded contract |
+| Monthly contracts against PRF's two-month intervals (doc 16: -0.19; doc 17 proposes two-month contracts) | Any window of whole hours is allowed by the terms | Every listed window is 25 hours or shorter, and the creation API refuses longer ones (doc 41) |
 | Whole-inch strikes; no strike below 1 inch (docs 05, 08, 17) | The strike is any value in hundredths of an inch | 86% of traded contracts are on "any rain" |
-| Thin order books (docs 12, 22) | Quotes on request from a market maker, with a position accountability level of $25,000 per strike per member | No public depth to measure; the price a maker would quote for a month of drought cover is unknown |
+| Thin order books (docs 12, 22) | Quotes on request from a market maker, with a position accountability level of $25,000 per strike per member | No public depth to measure; the price a maker would quote for a month of drought cover is unknown. Day prices in the first 14 days are measured in doc 41 |
 | Rain day against rain in service hours for a New York business (docs 36-37) | The window is the buyer's hours, at the buyer's address | Only 720 contracts had traded within 25 miles of Central Park |
 | The seller's locked collateral grows with the lock-up (doc 35) | Day-long windows lock cash for a day | A month-long or season-long window brings doc 35's load back |
 
@@ -290,13 +301,18 @@ good enough to be worth testing as a product. It does not say the product exists
 - **Day boundary.** Days end at 06:00 UTC at every site, an hour off local midnight at Denver,
   Albuquerque, Tampa and New York. This moves at most one hour of rain across a month boundary.
 - **Market data are one snapshot.** The request-for-quote counts are from 2026-11-29 14:59 UTC,
-  ten days after launch. Volume may come from a launch incentive; none was checked.
+  ten days after launch. Volume may come from a launch incentive; on 2026-12-02 none was posted on
+  either series, and whether one ran during the 22-24 November volume is unknown (doc 41).
 - **Who quotes.** The filing's appendices on risk and pricing are confidential. The identity and
   capital of the market maker behind the quotes is not public.
 
 ## What to do next
 
-1. **Ask for a month.** Request a quote for total rain at a study farm over a calendar month,
+1. **Ask for longer windows.** (Rewritten 2026-12-02.) The creation API refuses windows longer than
+   one local day (doc 41), so a month-long quote cannot be requested yet. Ask Kalshi whether longer
+   windows are planned (the user's step; the project places no orders), and track
+   `max_window_hours` weekly with `scripts/track_kalshi_weather.py`. Once the cap is lifted:
+   request a quote for total rain at a study farm over a calendar month,
    with a strike near 50% of normal, and record whether a price comes back and at what load. This
    is the one-step test of whether the class can carry drought cover. It needs a funded Kalshi
    account; the project has not placed orders.
@@ -317,7 +333,9 @@ good enough to be worth testing as a product. It does not say the product exists
 | Underlying | sum of MRMS Multi-Sensor QPE Pass 2 one-hour accumulations for the grid cell containing the point, in inches to the hundredth | same, Appendix A "Underlying" | READ |
 | Location | latitude and longitude to three decimal places, anywhere in the MRMS contiguous-US domain | same, "<location>" | READ |
 | Window | begins and ends on a UTC hour, "is no shorter than one hour"; no maximum stated | same, "<time period>" | READ |
+| Window the creation API accepts | at most one local day: `max_window_hours` 24, `max_window_days` 2 (25 hours on the night clocks fall back) | `GET /trade-api/v2/weather_point_markets/availability`; docs.kalshi.com/getting_started/weather_rfqs.md | READ 2026-12-02 (doc 41) |
 | Data route | the exchange receives MRMS through Sensible Weather; NCEP's published file governs | same, "Source Agency" | READ |
+| Listed settlement source; missing hours | Sensible Weather (`settlement_sources` on `/series/KXRFQRAIN`); an MRMS hour still missing 24 hours after the window is taken from NOAA's HRRR analysis | Kalshi API; weather_rfqs.md | READ 2026-12-02 (doc 41) |
 | Position accountability level | $25,000 per strike, per member | same | READ |
 | Referenced contract | 40.779°N, 73.969°W, 1:00 PM UTC 28 November to 1:00 AM UTC 29 November 2026 | same, cover letter | READ; 8:00 a.m. to 8:00 p.m. Eastern is this doc's conversion |
 | Rain-hours class | hours with precipitation at or above (or below) a value, at a point, in a window; rulebook USPRECIPHOURS2 | [posted copy](https://kalshi-public-docs.s3.amazonaws.com/regulatory/product-certifications/USPRECIPHOURS2.pdf) | READ |

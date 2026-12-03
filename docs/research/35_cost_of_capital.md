@@ -42,7 +42,7 @@ numbers table ([doc 39](../analysis/39_fact_check_docs_35_37.md)), and the model
   strike. The model's early-close row covers the Dallas legs only, so the headline loads here take
   no credit for that and are on the high side for strikes passed in mid-month.
 - **A day-long contract class now exists.** Kalshi's point-settled rain contracts, listed from
-  2026-11-20, have windows of 25 hours or less
+  2026-11-20, have windows of 25 hours or less (the creation API caps a window at one local day; doc 41)
   ([doc 40](../analysis/40_point_settled_rain_contracts.md)). At that lock-up the load in this
   document is negligible. A month-long or season-long window would bring it back.
 - **Small corrections applied below:** the chief executive's quotation; the JFK trade executed on

@@ -23,6 +23,8 @@ Outputs (data/processed; rows are appended, one snapshot per run, nothing is ove
     kalshi_rfq_rain_summary.csv          one row per request-for-quote series per snapshot
     kalshi_rfq_rain_windows.csv          markets and contracts by window length, per snapshot
     kalshi_rfq_rain_traded_<date>.csv    every request-for-quote market with a trade (latest pull)
+    kalshi_cover_availability.csv        what Kalshi's Cover API accepts: longest window, variables by domain
+                                         (doc 41; a longer window is the condition for drought cover)
 Raw JSON goes to data/raw/kalshi/tracker_<UTC>.json (gitignored). Prints markdown tables.
 The request-for-quote lists are large (about 250,000 markets on 2026-11-29); that part takes a few
 minutes. Use --skip-rfq for a quick New York-only snapshot.
@@ -206,6 +208,21 @@ def md(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def availability_row(av: dict, stamp: str) -> dict:
+    """One row from GET /weather_point_markets/availability: the window limits and which variables each
+    domain offers. A max_window_hours above 24 would make month-long drought cover requestable (doc 41)."""
+    by_domain = {}
+    for v in av.get("variables", []):
+        for d in v.get("domains", []):
+            by_domain.setdefault(d, []).append(v.get("variable"))
+    domains = [d.get("name") for d in av.get("domains", [])]
+    return {"snapshot_utc": stamp, "enabled": av.get("enabled"),
+            "max_window_hours": av.get("max_window_hours"), "max_window_days": av.get("max_window_days"),
+            "variables": ";".join(sorted({v.get("variable") for v in av.get("variables", [])})),
+            "domains_with_variables": ";".join(f"{d}:{'+'.join(sorted(by_domain[d]))}" for d in domains if d in by_domain),
+            "domains_without_variables": ";".join(d for d in domains if d not in by_domain)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--skip-rfq", action="store_true", help="skip the request-for-quote series (large)")
@@ -232,6 +249,14 @@ def main(argv=None) -> int:
             open_interest=("open_interest", "sum")).reset_index()
         log("\n**Season-long count classes, all cities**\n")
         log(md(g))
+
+    try:
+        av = availability_row(client.get("/weather_point_markets/availability"), stamp)
+        append(PROCESSED / "kalshi_cover_availability.csv", pd.DataFrame([av]))
+        log(f"\n**Cover availability at {stamp}**: longest window {av['max_window_hours']} h "
+            f"(max_window_days {av['max_window_days']}); {av['domains_with_variables']}")
+    except K.KalshiAPIError as e:
+        log(f"Cover availability not read: {e}")
 
     if not a.skip_rfq:
         for s in RFQ_SERIES:

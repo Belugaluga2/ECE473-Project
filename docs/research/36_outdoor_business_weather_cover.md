@@ -38,7 +38,7 @@ researchers is a lawyer.
   radar-and-gauge product. The contract named in the filing is Central Park from 8:00 a.m. to
   8:00 p.m. Eastern. By 2026-11-29 the rain-total class had 148,746 markets and 385,496 contracts
   traded nationally, with 1,024 markets and 720 contracts within 25 miles of Central Park. Every
-  window was 25 hours or shorter, 86% of contracts were on "any rain", and traded markets opened
+  window was 25 hours or shorter (the creation API caps a window at one local day; doc 41), 86% of contracts were on "any rain", and traded markets opened
   a median 22 hours before their window. So time of day and place are now choosable; the small
   exposure, the forecast already in the price and the size available are unchanged. Details and
   sources are in [doc 40](../analysis/40_point_settled_rain_contracts.md).

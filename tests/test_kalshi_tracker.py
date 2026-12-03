@@ -57,3 +57,15 @@ def test_committed_snapshot_matches_doc_40():
     s = pd.read_csv(tk.PROCESSED / "kalshi_rfq_rain_summary.csv").set_index("series_ticker")
     r = s.loc["KXRFQRAIN"] if s.index.is_unique else s.loc["KXRFQRAIN"].iloc[0]
     assert int(r["markets"]) == 148746 and int(r["markets_traded"]) == 2755 and int(r["window_hours_max"]) == 25
+
+
+def test_availability_row_records_window_cap_and_domains():
+    av = {"enabled": True, "max_window_hours": 24, "max_window_days": 2,
+          "domains": [{"name": "conus"}, {"name": "carib"}],
+          "variables": [{"variable": "precip_total", "domains": ["conus"]},
+                        {"variable": "precip_hours", "domains": ["conus"]}]}
+    r = tk.availability_row(av, "20261202T000000Z")
+    assert r["max_window_hours"] == 24 and r["max_window_days"] == 2
+    assert r["domains_with_variables"] == "conus:precip_hours+precip_total"
+    assert r["domains_without_variables"] == "carib"
+    assert r["variables"] == "precip_hours;precip_total"

@@ -14,17 +14,28 @@ Read this first, then [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) (index of every
 - **Doc 39:** independent check of docs 35-37. Computed numbers hold. The "69% against 24%"
   comparison is withdrawn. Outside facts were checked against search summaries only, except
   Kalshi's own filings and data, so docs 35-37 stay DRAFT.
-- **Doc 40:** since 2026-11-20 Kalshi lists rain contracts settled on NOAA MRMS at any point over
+- **Doc 40:** since 2026-11-19 Kalshi lists rain contracts settled on NOAA MRMS at any point over
   any window of hours (none longer than 25 hours so far). Settling a PRF-style payout at the farm
   lifts HE from 0.47 to 0.71 on 2020-2026 with nothing fitted, and from 0.58 to 0.73 with a hedge
   ratio fitted per site: quote the gain as +0.15 to +0.23 and name the treatment. In June to
   September the fitted gain is only +0.05 for a single farm point. Six years, eight sites, a
   rainfall comparison and not a traded contract. Independently recomputed
   (`scripts/experiments/mrms_check/`).
+- **Doc 41 (2026-12-02):** Kalshi sells the doc 40 contracts to the public as "Cover"
+  (kalshi.com/weather, plus concert cancellation cover). The market-creation API caps a window at
+  one local day, so the month-long contract doc 40 tests cannot be requested; doc 40 and the
+  paper were corrected. First 14 days of prices (`scripts/run_rfq_pricing.py`): the taker side
+  (taken to be the requesters) came out ahead, buyers of rain cover got $1.13 per $1 paid, sister contracts on the same rain were
+  quoted far apart; about 5 effective days, nearly all before the consumer page, so no load is
+  quoted. Farm short windows (`scripts/run_short_window_cover.py`): hay curing is the use case.
+  Evidence notes and the adversarial review are in `docs/research/cover_notes/`.
 - **Doc 12:** a third order-book snapshot (2026-11-29). The saved 2026-11-02 book that docs
   22-24 use was deliberately not replaced.
 - New scripts: `run_capital_reconciliation.py` (doc 38), `run_mrms_basis.py` (doc 40),
-  `track_kalshi_weather.py` (dated Kalshi snapshots; run weekly), `pull_mrms_points.py` (needs
+  `track_kalshi_weather.py` (dated Kalshi snapshots and the Cover window limit; run weekly),
+  `run_rfq_pricing.py` (doc 41; `--offline` needs the gitignored trade cache in
+  `data/raw/kalshi_rfq/`, the online pull takes about an hour under Kalshi's rate limit),
+  `run_short_window_cover.py` (doc 41, committed data only), `pull_mrms_points.py` (needs
   `pip install eccodes`; the committed `mrms_daily_points.csv` is enough for doc 40).
 
 **Paper evidence branch (2026-11-22):** `maya-paper-evidence` is based on PR 12 (`492c274`),
@@ -96,7 +107,7 @@ ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall i
 ## Run it
 
 ```bash
-.venv/bin/python -m pytest              # 442 passed, 2026-11-29 (~30 s)
+.venv/bin/python -m pytest              # 461 passed, 2026-12-02 (~12 s)
 .venv/bin/python scripts/run_app.py     # http://localhost:8473/?demo  (PRF Companion, Dallas hay farm); ?demo=exotic, ?demo=advisor
 ```
 
@@ -130,7 +141,7 @@ In the Claude desktop app, `.claude/launch.json` defines the `agrihedge` preview
 
 ## Good first tasks for a new agent
 
-1. Ask Kalshi for a quote on a month of rain at a study farm (doc 40, "What to do next"). It needs a funded account and is the one-step test of whether the point-settled class can carry drought cover. Then rerun the Companion on MRMS.
+1. A month-long quote cannot be requested: Kalshi's Cover API caps windows at one day (doc 41). Watch `max_window_hours` in `data/processed/kalshi_cover_availability.csv` (the tracker appends it); the user can ask Kalshi whether longer windows are planned. Meanwhile rerun the Companion on MRMS, and add a one-day farm quote (hay curing) to the app from `short_window_cover_rates.csv`.
 1b. Pick up a roadmap item from DEMO.md. Most direct: the liquidity plan (simulate a market maker / pooled orders across ranches) and the two-month contract mock market.
 2. Take a fourth order-book snapshot a day or more after 2026-11-29 05:00 UTC (doc 12 explains why), and run `scripts/track_kalshi_weather.py` weekly.
 2b. Open the source pages behind docs 35-36 from a machine with web access (doc 39 lists them) and move those docs from DRAFT.
