@@ -13,7 +13,9 @@ rain contracts against the farm's PRF grid
 ([doc 40](docs/analysis/40_point_settled_rain_contracts.md)): settling at the farm lifts hedge
 effectiveness from 0.47 to 0.71 on 2020-2026 rainfall with nothing fitted, and from 0.58 to 0.73
 with a fitted hedge ratio per site. That is six years at eight sites and a comparison of
-settlement sources, not a traded contract.
+settlement sources, not a traded contract. Since 2026-12-02,
+[doc 41](docs/analysis/41_kalshi_cover.md) covers Kalshi's consumer "Cover" page on those
+contracts: its API caps a window at one day, so farm drought cover still cannot be bought.
 
 **Paper-evidence branch (2026-11-22):** start with
 [the paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) for the branch map, offline

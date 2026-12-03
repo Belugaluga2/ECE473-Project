@@ -1,0 +1,2 @@
+snapshot_utc,enabled,max_window_hours,max_window_days,variables,domains_with_variables,domains_without_variables
+20261202T205942Z,True,24,2,precip_hours;precip_total,conus:precip_hours+precip_total,alaska;hawaii;carib;guam
