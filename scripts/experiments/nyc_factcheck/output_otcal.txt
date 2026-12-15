@@ -1,0 +1,23 @@
+summer 2020 outdoor-only spell: calendar rules keep 82 days; rain days 30; snow days 0; >=0.5in rain days 11
+winter 2020-21 outdoor-only spell: calendar rules keep 34 days; rain days 7; snow days 4; >=0.5in rain days 1
+   snow days in the spell: [('2020-12-16', 6.5, 'dropped by calendar rules'), ('2020-12-17', 4.0, 'dropped by calendar rules'), ('2021-01-26', 0.1, 'kept by calendar rules'), ('2021-01-31', 2.0, 'dropped by calendar rules'), ('2021-02-01', 14.8, 'kept by calendar rules'), ('2021-02-02', 0.4, 'kept by calendar rules'), ('2021-02-03', 0.2, 'kept by calendar rules'), ('2021-02-07', 4.5, 'dropped by calendar rules'), ('2021-02-11', 1.3, 'dropped by calendar rules')]
+all channels 2021-07 to 2023: calendar rules keep 722 days (doc 722); rain days 239 (doc 239); snow days 11 (doc 11); >=0.5in 70 (doc 70); >=1in 27 (doc 27); <0.1in 74 (doc 74)
+   per year: {2021: 153, 2022: 285, 2023: 284} (doc block I: 153 / 285 / 284)
+online-only 2024-01 to 2025-05-24: calendar rules keep 388 days (doc 388); rain days 123 (doc 123); snow days 9 (doc 9)
+
+OpenTable all channels, counts from calendar rules (doc value in brackets):
+  Apr-Oct days 493 [493], rain 177 [177]; Nov-Mar 229 [229], rain 62 [62]; weekday 536 [536], rain 168 [168]; weekend 186 [186], rain 71 [71]; Apr-Oct weekend 129 [129], rain 54 [54]
+  0.1-0.5in 95 [95]; Apr-Oct 0.5in+ 59 [59]; freezing days Nov-Mar (tmax<=32) 14 [14]; tmax<32 12 [12]; Apr-Oct tmax>=90 42 [42]; 80-89 162 [162]; payout (wet) days 250 [250]
+  timing sample 704 [704]; rain 11-22 159 [159]; rain only outside 73 [73]
+timing     outside only  rain 11-22  All
+bin                                     
+0.01-0.09            38          32   70
+0.10-0.49            17          77   94
+0.50+                18          50   68
+All                  73         159  232
+  mean daily total: rain 11-22 0.57 in (median 0.28); outside only 0.32 in (median 0.08)
+  snow days in the sample and their snowfall: [('2022-01-07', 5.8), ('2022-01-16', 0.8), ('2022-01-23', 0.2), ('2022-01-28', 1.2), ('2022-01-29', 7.3), ('2022-02-25', 0.4), ('2022-03-09', 0.4), ('2023-02-01', 0.4), ('2023-02-27', 0.9), ('2023-02-28', 0.9), ('2023-03-07', 0.1)]
+
+summer 2020 spell, rain days kept by calendar rules: 30; in weeks 1-4: 10; in weeks 12-15: 2; >=0.5in: 11, of which weeks 1-4: 4
+  >=0.5in days: [('2020-06-29', 0.58), ('2020-07-06', 0.54), ('2020-07-10', 2.54), ('2020-07-11', 0.76), ('2020-07-22', 1.42), ('2020-07-31', 0.78), ('2020-08-03', 0.54), ('2020-08-04', 0.55), ('2020-08-12', 1.76), ('2020-09-03', 0.71), ('2020-09-10', 1.2)]
+  usable days by calendar rules on 2020-06-22: True | rain days dropped by calendar rules: ['2020-06-27', '2020-07-03', '2020-08-29', '2020-09-27', '2020-09-28']

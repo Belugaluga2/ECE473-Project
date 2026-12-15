@@ -1,0 +1,194 @@
+pull window: 2026-11-28T05:33:41.978622+00:00 -> 2026-11-28T05:35:37.094707+00:00
+series                freq    title                                          ev  mk        vol    vol24h        OI  first_close        last_close        cert
+KXRAIN                daily   Where will it rain daily                        2  56     554240    523810    285037  2026-11-28T06:00  2026-11-29T08:00  RAINGLOBALPERIOD.pdf
+KXLOWTNYC             daily   Lowest temperature in NYC                       2  12     157740    155953     39180  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHNY              daily   Highest temperature in NYC                      2  12     140332    121237    107392  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHLAX             daily   Highest temperature in Los Angeles              2  12     124493    110849     80320  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXHIGHPHIL            daily   Highest temperature in Philadelphia             2  12     112594     99292     93641  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHMIA             daily   Highest temperature in Miami                    2  12      71709     66948     58723  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHMONTH              monthly Hottest month instance                          2   2     472375     43556    252540  2026-12-16T04:59  2027-01-16T04:59  HMONTH.pdf
+KXHIGHCHI             daily   Highest temperature in Chicago                  2  12      44979     40163     33686  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXHIGHAUS             daily   Highest temperature in Austin                   2  12      41117     34555     29636  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXHIGHTDC             daily   Washington DC Daily Max Temp                    2  12      37506     30544     24106  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXRAINPHXM            monthly Rain in Phoenix                                 2  13      88038     29873     41244  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXHIGHTATL            daily   Atlanta Max Temperature                         2  12      31887     28571     27226  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHTDAL            daily   Dallas Maximum Temperature                      2  12      31698     27334     24272  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXHIGHTBOS            daily   Boston Maximum Daily Temperature                2  12      27055     25513     17633  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHTSFO            daily   San Francisco High Temperature Daily            2  12      25901     23059     17599  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXLOWTDAL             daily   Lowest temperature Dallas                       2  12      22060     21305     21458  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXHIGHTHOU            daily   Daily High Temperature Houston                  2  12      21723     19137     16803  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTDC              daily   Lowest Temperature DC                           2  12      21112     17795     17010  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHDEN             daily   Highest temperature in Denver                   2  12      19038     17442     13857  2026-11-28T08:00  2026-11-29T08:00  GLOBALTEMPERATURE.pdf
+KXHIGHTOKC            daily   Oklahoma City Maximum High Temperature          2  12      19185     16823     15074  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXRAINWKND            weekly  Where will it rain this weekend?                1  36      70037     16539     40867  2026-11-30T05:00  2026-11-30T08:00  RAINGLOBALPERIOD.pdf
+KXLOWTMIA             daily   Lowest temperature in Miami                     2  12      15761     15247     15266  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHTMIN            daily   Minneapolis Daily High Temperature              2  12      16251     15065     11598  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXHIGHTLV             daily   Las Vegas Max Daily Temperature                 2  12      15931     14941     10039  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXHIGHTSEA            daily   Seattle Maximum Temperature Daily               2  12      15725     14775     11298  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXGTEMP               annual  Hottest year ever                               3   3     755601     12278    216368  2027-01-01T04:59  2028-01-01T04:59  GLBTEMP.pdf
+KXHIGHTPHX            daily   Phoenix High Temperature Daily                  2  12      13259     11567      9234  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTATL             daily   Low Temperature Atlanta                         2  12      12307     11069     11432  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHTSAN            daily   High Temperature San Diego                      2  12      11494     10067     10352  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXHIGHTNOLA           daily   New Orleans Max temp Daily                      2  12      10061      8881      7612  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTAUS             daily   Lowest temperature in Austin                    2  12       9576      8475      9207  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTPHX             daily   Low Temperature Phoenix                         2  12       9195      8460      6630  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTCHI             daily   Lowest Temperature Chicago                      2  12       8382      7605      6016  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTNOLA            daily   NOLA Low Temperature                            2  12       7765      6964      7236  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXRAINSNYC            custom  Rainstorm in NYC                                1   2      15022      6774      8980  2026-11-30T04:59  2026-11-30T04:59  RAINGLOBALPERIOD.pdf
+KXHIGHTTTN            daily   Trenton, NJ Daily Max Temp                      2  12       7293      6610      6945  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXTEMPMIAH            hourly  Hourly Directional Miami Temperature            1  10       6955      6585      6151  2026-11-28T06:00  2026-11-28T06:00  MIAWINDEX.pdf
+KXLOWTMIN             daily   Low temperature Minneapolis                     2  12       7149      6067      6493  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTLAX             daily   Lowest Temperature in LA                        2  12       6618      5791      5674  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXLOWTSFO             daily   Lowest Temperature San Francisco                2  12       6018      5723      5714  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXLOWTTTN             daily   Trenton Daily low temp                          2  12       6062      5647      2793  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHTEWR            daily   Newark, NJ (EWR) Daily Max Temp                 2  12       6095      5607      5817  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXRAINLAXM            custom  Rain Los Angeles                                2  13      88882      5567     32430  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXHIGHTSATX           daily   San Antonio Daily Maximum Temperature           2  12       7211      5520      5611  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTBOS             daily   Low Temperature Boston                          2  12       5087      4588      3697  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHIGHTSDF            daily   HIGHEST Temperature Louisville                  2  12       4775      4318      4256  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXLOWTSAN             daily   Low Temperature San Diego                       2  12       4475      4124      3118  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXLOWTEWR             daily   Newark, NJ (EWR) Daily Low Temp                 2  12       4637      4061      2716  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXLOWTPHIL            daily   Lowest temperature in Philadelphia              2  12       4425      3659      3753  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXHMONTHRANGE         custom  Monthly Temperature Increase (?C)               2  12      37261      3167     34469  2026-12-16T04:59  2027-01-16T04:59  HMONTHRANGE.pdf
+KXRONI                one_off RONI                                            3  16     226130      3159     66928  2027-04-05T14:00  2027-08-15T14:00  ELNINOSTRENGTH.pdf
+KXLOWTDEN             daily   Lowest temperature in Denver                    2  12       3697      2864      2982  2026-11-28T08:00  2026-11-29T08:00  GLOBALTEMPERATURE.pdf
+KXRAINCHIM            monthly Rain Chicago                                    2  14      13747      2572      4176  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXLOWTOKC             daily   Low Temperature Oklahoma City                   2  12       2911      2288      2539  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTLV              daily   Las Vegas Daily Low Temperature                 2  12       3003      2253      2653  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXLOWTSDF             daily   Lowest Temperature SDF                          2  12       6158      2119      2779  2026-11-28T06:00  2026-11-29T06:00  GLOBALTEMPERATURE.pdf
+KXRAINNYCM            monthly Monthly rain in New York                        2   6       2847      2100      1619  2026-12-01T04:59  2027-01-01T04:59  RAINNYCM.pdf
+KXEARTHQUAKECALIFORNIAcustom  Earthquake in California                        3   3     693592      2095    314683  2027-01-01T04:59  2035-12-31T04:59  EARTHQUAKEAREA.pdf
+KXRAINMIAM            custom  Rain Miami                                      2  11       5449      1955      4499  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXLOWTHOU             daily   Low Temperature Houston                         2  12       2588      1836      2246  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXRAINSATXM           monthly Rain in San Antonio                             2  13      17663      1629      6652  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXLOWTSATX            daily   Lowest Temperature SATX                         2  12       1859      1622      1751  2026-11-28T07:00  2026-11-29T07:00  GLOBALTEMPERATURE.pdf
+KXLOWTSEA             daily   Low Temperature Seattle                         2  12       1764      1502      1567  2026-11-28T09:00  2026-11-29T09:00  GLOBALTEMPERATURE.pdf
+KXRAINAUSM            custom  RAIN AUSTIN                                     2  11       5813      1452      2842  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXTEMPLAXHS           hourly  Hourly Directional Coastal LA Temperature       1  10       1773      1412      1676  2026-11-28T06:00  2026-11-28T06:00  LAWINDEX.pdf
+KXTEMPNYCHS           hourly  Hourly Directional NYC Temperature              1  10       1757      1384      1539  2026-11-28T06:00  2026-11-28T06:00  NYCWINDEX.pdf
+KXDEERVALLEYOPEN      annual  Deer Valley opening                             1   4       7189      1304      4075  2026-12-05T15:00  2026-12-26T15:00  SKIOPENIKON.pdf
+KXRAINBOSM            monthly Rain in Boston                                  2  11       6070      1191      2646  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXBIGGESTQUAKE        daily   Biggest earthquake                              1   9       1181      1181      1061  2026-11-28T23:59  2026-11-28T23:59  BIGGESTQUAKE.pdf
+KXRAINSEAM            custom  RAIN SEATTLE                                    2   9      12653      1157      6066  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINLEXM            custom  RAIN LEXINGTON                                  2  10       1148       919       906  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINDALM            custom  Rain Dallas                                     2  14       9665       880      3935  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXHURRICANENAMES      custom  Hurricane Names                                 3  31     413830       846    274733  2026-12-01T15:00  2026-12-01T15:00  HURRICANENAME.pdf
+KXSTRATTONOPEN        annual  Stratton opening                                1   4       7973       762      4756  2026-12-05T15:00  2026-12-26T15:00  SKIOPENIKON.pdf
+KXRAINEWRM            monthly Rain in Newark                                  2  10       4885       739      1616  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXNYCSNOWXMAS         one_off NYC Snow christmas                              1   1       2741       727      2009  2026-12-26T04:59  2026-12-26T04:59  SNOWOVERTIME.pdf
+KXHURRICANE           custom  Hurricanes                                      4   7      28135       644      9867  2026-12-01T15:00  2026-12-01T15:00  HURRICANE.pdf
+KXDCSNOWM             monthly DC Monthly Snow                                 1   6       6838       608      3674  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXBEAVEROPEN          annual  Beaver Creek Resort Opening                     1   4       2407       604      1796  2026-11-29T04:59  2026-12-20T04:59  SKIOPEN.pdf
+KXRAINTPAM            monthly Rain in Tampa                                   2  11      13612       592      3761  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXSUGARBUSHOPEN       annual  Sugarbush opening                               1   3       4120       586      2534  2026-12-05T15:00  2026-12-19T15:00  SKIOPENIKON.pdf
+KXRAININDM            monthly Rain in Indianapolis                            2  13       2728       558      1326  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXTORNADO             monthly Number of Tornadoes                             2  22      24889       547     14694  2026-12-01T04:59  2027-01-01T04:59  TORNADO.pdf
+KXRAINSFOM            custom  RAIN SAN FRANCISCO                              2  10      28550       546     11626  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINDTWM            monthly Rain in Detroit                                 2  13       4503       542      2900  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINDCM             monthly Rain in Washington DC                           2  12       7693       439      2347  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXBACHELOROPEN        annual  Mt. Bachelor Opening                            1   5      12824       434      1564  2026-12-12T15:00  2027-01-09T15:00  BACHELOROPEN.pdf
+KXSNOWCHRISTMAS       annual  Snow on Christmas                               1  23        738       407       677  2026-12-26T04:59  2026-12-26T07:59  SNOWOVERTIME.pdf
+KXSJCLOWT             monthly Monthly minimum temperature in San Jose         1   1      10033       376      3256  2027-01-01T07:59  2027-01-01T07:59  TEMPTHRESHOLD.pdf
+KXRAINMKEM            custom  RAIN MILWAUKEE                                  2  14       2802       370      1150  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINDENM            monthly RAIN DENVER                                     2  14      11908       364      8038  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXMAMMOTHSNOW         annual  Mammoth Main Lodge seasonal snowfall            1   9      13544       359      3917  2026-12-24T20:59  2026-12-24T20:59  IKONSNOW.pdf
+KXRAINPITM            monthly Rain in Pittsburgh                              2  12       1685       344      1135  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINLVM             monthly Rain in Las Vegas                               2  14      33430       344     20088  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINPVDM            custom  RAIN PROVIDENCE                                 2  10        493       339       102  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINSTLM            monthly Rain in St. Louis                               2  11        584       321       496  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINATLM            monthly Rain in Atlanta                                 2  13      13057       259      2775  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXTEMPCHIHS           hourly  Hourly Directional Chicago Metro Temperature    1  10        232       227       177  2026-11-28T06:00  2026-11-28T06:00  CHIMETROWINDEX.pdf
+KXRAINTTNM            monthly Rain in Trenton                                 2  12       2265       211       981  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINHOUM            custom  Rain Houston                                    2  12       7852       196      1771  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINWPBM            monthly Rain in West Palm Beach                         2  13       4556       193      4098  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXNAMEDSTORM          custom  Named Storms                                    1   4       7542       173      4364  2026-12-01T15:00  2026-12-01T15:00  HURRICANE.pdf
+KXRAINPHILM           monthly Rain in Philadelphia                            2  11       4042       160      2089  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXARCTICICEMAX        custom  Arctic sea ice max extent                       1  11       4135       153      2468  2027-04-02T03:59  2027-04-02T03:59  ARCTICICE.pdf
+KXVEI4                one_off VEI 4                                           1   3      21945       146      5979  2027-06-29T15:00  2027-06-29T15:00  GVPERUPT.pdf
+KXRAINDSEA            daily   Daily Rain - Seattle                            1   1        256       144       108  2026-11-30T04:59  2026-11-30T04:59  RAINGLOBALPERIOD.pdf
+KXERUPTSUPER          custom  Supervolcano                                    1   1      35619       116     10756  2050-01-01T04:59  2050-01-01T04:59  ERUPT.pdf
+KXRAINCMHM            custom  RAIN COLUMBUS                                   2  12       1360       112       634  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXPHILSNOWM           monthly Philadelphia Monthly Snow                       1   6      80262       101     61609  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXRAINNAPAM           monthly Napa rainfall totals                            3  17      52219       100     17513  2026-12-01T07:59  2027-04-01T06:59  RAINGLOBALPERIOD.pdf
+KXMEAD                monthly Lake Mead water levels                          1   8      33754       100      9248  2027-01-07T15:00  2027-01-07T15:00  MEAD.pdf
+KXCHISNOWM            monthly Chicago Snowfall Monthly                        1   6      12089        80      2242  2027-01-01T05:59  2027-01-01T05:59  SNOWOVERTIME.pdf
+KXSNOWDAYS            custom  Cumulative snow days in cities                  1  23      14437        75      8067  2027-04-02T04:59  2027-04-02T07:59  SNOWDAYSSCALAR.pdf
+KXSTOWEOPEN           annual  Stowe Mountain Resort Opening                   1   3      15441        69      4773  2026-11-29T04:59  2026-12-13T04:59  SKIOPEN.pdf
+KXTROPSTORM           annual  Number of tropical storms                       1   8     136913        68     52115  2026-12-02T04:59  2026-12-02T04:59  LTHUR.pdf
+KXRAINDSAN            daily   Daily Rain - San Diego                          2   2         99        50        83  2026-12-05T07:59  2026-12-06T07:59  RAINGLOBALPERIOD.pdf
+KXRAINABQM            monthly Rain in Albuquerque                             2  14      28935        47     12014  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINMINM            monthly Rain in Minneapolis                             2  12       3226        46      1341  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXPARKCSNOW           custom  Park City Mountain snowfall                     1   7      19517        43     13977  2026-12-24T20:59  2026-12-24T20:59  VAILSNOW.pdf
+KXSNOWXMASPHIL        annual  Philadelphia Christmas snowfall                 1   1        306        43       193  2026-12-26T04:59  2026-12-26T04:59  SNOWOVERTIME.pdf
+KXRAINSGFM            monthly Rain in Springfield                             2  13       1724        41       899  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXTSNOWFALLBIGSKYM    monthly Big Sky monthly snowfall                        1  10     146925        39     82965  2027-01-01T06:59  2027-01-01T06:59  SNOWOVERTIME.pdf
+KXHDDCVG              custom  Cincinnati heating degree days                  1   9      24695        30      1511  2027-01-01T04:59  2027-01-01T04:59  HDDAREA.pdf
+KXBIGGESTQUAKEMONTH   monthly Biggest earthquake in a given month             1   9       1530        25      1412  2026-11-30T23:59  2026-11-30T23:59  BIGGESTQUAKE.pdf
+KXSNOWXMASDC          annual  DC Christmas snowfall                           1   1         35        21        34  2026-12-26T04:59  2026-12-26T04:59  SNOWOVERTIME.pdf
+KXNYCSNOWM            monthly NYC Snowfall monthly                            1   6       7545        20      5266  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXDETSNOWM            monthly Detroit Monthly Snow                            1   6      14346        15      1943  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXHURCTOTMAJ          annual  Number of major hurricanes                      1   7     213955         8     78435  2026-12-02T04:59  2026-12-02T04:59  LTHUR.pdf
+KXSNOWXMASSEA         annual  Seattle Christmas snowfall                      1   1        202         7       121  2026-12-26T07:59  2026-12-26T07:59  SNOWOVERTIME.pdf
+KXTXURI               one_off Will the average minimum temperature in Texa    1   3       1424         6       399  2027-01-01T15:00  2029-01-01T15:00  URI.pdf
+KXSNOWXMASDEN         annual  Denver Christmas snowfall                       1   1        509         5       237  2026-12-26T06:59  2026-12-26T06:59  SNOWOVERTIME.pdf
+KXSEASNOWM            monthly Seattle Snowfall Monthly                        1   6      29057         4     13990  2027-01-01T07:59  2027-01-01T07:59  SNOWOVERTIME.pdf
+KXHURPATHHAWAII       custom  HURRICANE HITS HAWAII                           1   1     182104         3     52526  2027-01-01T04:59  2027-01-01T04:59  HURPATH.pdf
+KXRAINDDAL            daily   Daily Rain - Dallas                             1   1         38         2         3  2026-12-14T04:59  2026-12-14T04:59  RAINGLOBALPERIOD.pdf
+KXUSCLIMATE           one_off US climate goals                                1   2      65165         2      8686  2030-12-31T15:00  2035-12-31T15:00  USCLIMATE.pdf
+KXSNOWXMASPIT         annual  Pittsburgh Christmas snowfall                   1   1        225         2       204  2026-12-26T04:59  2026-12-26T04:59  SNOWOVERTIME.pdf
+KXWARMING             one_off Global warming                                  1   1      21890         1      4093  2050-01-01T04:59  2050-01-01T04:59  WARMING.pdf
+KXRAINDAUS            daily   Daily Rain - Austin                             1   1          4         1         4  2027-02-15T05:59  2027-02-15T05:59  RAINGLOBALPERIOD.pdf
+KXEUCLIMATE           one_off EU hits climate goals                           1   1       4728         0      1588  2032-12-31T15:00  2032-12-31T15:00  EUCLIMATE.pdf
+KXRAINNYE             custom  Rain on New Year's Eve                          1  51          0         0         0  2027-01-01T04:59  2027-01-01T09:59  RAINGLOBALPERIOD.pdf
+KXRAINDMIA            daily   Daily Rain - Miami                              1   1          3         0         3  2027-02-01T04:59  2027-02-01T04:59  RAINGLOBALPERIOD.pdf
+KXSKPRECPERIOD        custom  Saskatchewan precipitation                      1   1          0         0         0  2027-08-31T14:00  2027-08-31T14:00  RAINAVGPERIOD.pdf
+KXRAINDNYC            daily   Daily Rain - NYC                                1   1          0         0         0  2027-01-01T04:59  2027-01-01T04:59  RAINGLOBALPERIOD.pdf
+KXSNOWXMASBOS         annual  Boston Christmas snowfall                       1   1         32         0        27  2026-12-26T04:59  2026-12-26T04:59  SNOWOVERTIME.pdf
+KXTTNSNOWM            monthly Trenton monthly snowfall                        1   6        466         0       221  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXSTOWESNOW           custom  Stowe snowfall                                  1  11      11428         0       720  2026-12-24T20:59  2026-12-24T20:59  VAILSNOW.pdf
+KXHURPATHNC           one_off Hurricane hits north carolina                   1   1      11952         0      8183  2027-01-01T04:59  2027-01-01T04:59  HURPATH.pdf
+KXSNOWNYE             annual  Snow on New Year's Eve                          1  23          0         0         0  2027-01-01T04:59  2027-01-01T07:59  SNOWOVERTIME.pdf
+KXHURRLANDTX3         custom  Texas Category 3+ hurricane landfall            1   1        162         0       162  2028-01-01T04:58  2028-01-01T04:58  HURRLANDFALL.pdf
+KXRAINDNOLA           daily   Daily Rain - New Orleans                        1   1          0         0         0  2027-02-10T04:59  2027-02-10T04:59  RAINGLOBALPERIOD.pdf
+KXSNOWXMASMKE         annual  Milwaukee Christmas snowfall                    1   1         58         0        33  2026-12-26T05:59  2026-12-26T05:59  SNOWOVERTIME.pdf
+KXHURCAT              custom  Hurricane category                             16  80      14527         0      9190  2026-12-02T04:59  2026-12-02T04:59  HURCAT.pdf
+KXPRECIPNIGHTSWEEKENDScustom  Weekend evenings with precipitation             1  33          4         0         4  2027-05-31T01:50  2027-05-31T04:50  PRECIPDAYSSCALAR.pdf
+KXRAINDPARIS          daily   Daily Rain - Paris                              1   1      23389         0      1330  2027-09-04T05:59  2027-09-04T05:59  RAINGLOBALPERIOD.pdf
+KXHURCTOT             annual  Number of hurricanes                            1   9     109896         0     46290  2026-12-02T04:59  2026-12-02T04:59  LTHUR.pdf
+KXLANINA              custom  Will La Ni?a conditions be declared?            1   1          0         0         0  2027-07-01T03:59  2027-07-01T03:59  ENSO.pdf
+KXMSPSNOWM            monthly Minneapolis monthly snowfall                    1   6       4550         0      1115  2027-01-01T05:59  2027-01-01T05:59  SNOWOVERTIME.pdf
+KXNEXTCAT5HURDATE     custom  Next CAT 5 hurricane date                       1   1       6763         0      2943  2026-12-01T04:59  2026-12-01T04:59  STORMDATE.pdf
+KXINDIACLIMATE        custom  India climate goals                             1   1      13537         0      2769  2032-12-31T15:00  2032-12-31T15:00  INDIACLIMATE.pdf
+KXNORTHSTARSNOW       custom  Northstar snowfall                              1   7        900         0       819  2026-12-24T20:59  2026-12-24T20:59  VAILSNOW.pdf
+KXHURRLANDNE3         one_off Northeast Category 3+ hurricane landfall        1   1      72143         0     24247  2027-01-01T04:58  2027-01-01T04:58  HURRLANDFALL.pdf
+KXMKESNOWM            monthly Milwaukee monthly snowfall                      1   6      12786         0       502  2027-01-01T05:59  2027-01-01T05:59  SNOWOVERTIME.pdf
+KXRAINDBOS            daily   Daily Rain - Boston                             1   1          0         0         0  2027-01-01T04:59  2027-01-01T04:59  RAINGLOBALPERIOD.pdf
+KXRAINDSATX           daily   Daily Rain - San Antonio                        1   1          1         0         1  2026-11-28T05:59  2026-11-28T05:59  RAINGLOBALPERIOD.pdf
+KXEARTHQUAKEJAPAN     custom  Earthquake in Japan                             1   1      46860         0     13940  2030-01-01T04:59  2030-01-01T04:59  EARTHQUAKEAREA.pdf
+KXRAINGTF             custom  Great Falls, MT Rainfall                        2  10          0         0         0  2027-05-01T06:59  2027-07-01T06:59  RAINGLOBALPERIOD.pdf
+KXRAINONT             daily   Rain in Ontario, California                     1   1      27858         0      3488  2027-02-28T07:59  2027-02-28T07:59  RAINGLOBALPERIOD.pdf
+KXHURRLANDFL4         one_off Florida Category 4+ hurricane landfall          1   1      53763         0     19699  2027-01-01T04:58  2027-01-01T04:58  HURRLANDFALL.pdf
+KXRAINCOACHELLA       custom  Rain during Coachella?                          1   2        113         0       113  2027-04-12T07:59  2027-04-19T07:59  RAINGLOBALPERIOD.pdf
+KXBOSSNOWM            monthly Boston Snow Monthly                             1   6       7401         0      4400  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXRAINCHRISTMAS       custom  Rain on Christmas                               1  51          0         0         0  2026-12-26T04:59  2026-12-26T09:59  RAINGLOBALPERIOD.pdf
+KXDENSNOWM            monthly Denver snowfall monthly                         1   6      10620         0       722  2027-01-01T06:59  2027-01-01T06:59  SNOWOVERTIME.pdf
+KXRAINSSFO            custom  Rainstorm in San Francisco                      1   7          0         0         0  2026-11-28T07:59  2026-11-28T07:59  RAINGLOBALPERIOD.pdf
+KXRAINDSFO            daily   Daily Rain - San Francisco                      1   1         10         0         3  2027-02-21T04:59  2027-02-21T04:59  RAINGLOBALPERIOD.pdf
+KXSNOWXMASCHI         annual  Chicago Christmas snowfall                      1   1        232         0       139  2026-12-26T05:59  2026-12-26T05:59  SNOWOVERTIME.pdf
+KXBEAVERSNOW          custom  Beaver Creek snowfall                           1   9       4906         0      3162  2026-12-24T20:59  2026-12-24T20:59  VAILSNOW.pdf
+KXHURCITYTPA          custom  Tampa hurricane landfall                        6   6     165868         0    130518  2026-12-01T04:59  2027-01-01T04:59  HURRLANDFALL.pdf
+KXRAINOKCM            monthly Rain in Oklahoma City                           2  12       1603         0       706  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINNOLAM           monthly Rain in New Orleans                             2  14       4390         0      2465  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXRAINDCLL            daily   Daily Rain - College Station                    1   1          0         0         0  2026-11-28T05:59  2026-11-28T05:59  RAINGLOBALPERIOD.pdf
+KXKEYSTONESNOW        custom  Keystone snowfall                               1  13        951         0       298  2026-12-24T20:59  2026-12-24T20:59  VAILSNOW.pdf
+KXPRECIPDAYSWEEKDAYS  custom  Weekdays with precipitation                     1  33          1         0         1  2027-06-01T20:50  2027-06-01T23:50  PRECIPDAYSSCALAR.pdf
+KXRAINDHOU            daily   Daily Rain - Houston                            1   1          3         0         3  2027-01-18T04:59  2027-01-18T04:59  RAINGLOBALPERIOD.pdf
+KXRAINCLLM            custom  RAIN COLLEGE STATION                            2  13        965         0       267  2026-12-01T04:59  2027-01-01T04:59  RAINM.pdf
+KXPITSNOWM            monthly Pittsburgh monthly snowfall                     1   6       9015         0      1766  2027-01-01T04:59  2027-01-01T04:59  SNOWOVERTIME.pdf
+KXSNOWXMASMSP         annual  Minneapolis Christmas snowfall                  1   1         87         0        47  2026-12-26T05:59  2026-12-26T05:59  SNOWOVERTIME.pdf
+KXRAINDDC             daily   Daily Rain - Washington, DC                     1   1          0         0         0  2026-12-04T04:59  2026-12-04T04:59  RAINGLOBALPERIOD.pdf
+KXSNOWXMASDET         annual  Detroit Christmas snowfall                      1   1         34         0        34  2026-12-26T04:59  2026-12-26T04:59  SNOWOVERTIME.pdf
+KXALTASNOW            monthly Snowfall in Alta Ski Resort                     1   8        436         0       221  2027-01-01T04:59  2027-01-01T04:59  ALTASNOW.pdf
+KXCO2LEVEL            custom  CO2 level                                       1   5      16411         0      5294  2030-01-01T04:59  2030-01-01T04:59  CO2LEVEL.pdf
+KXRAINDTPA            daily   Daily Rain - Tampa                              1   1         89         0        30  2027-01-31T04:59  2027-01-31T04:59  RAINGLOBALPERIOD.pdf
+TOTAL open markets 1883 24h vol 1753921.44 OI 3305656.81

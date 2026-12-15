@@ -1,0 +1,41 @@
+== ORDER BOOKS, snapshot start 2026-11-28T05:54:23.534691+00:00
+Buying YES fills against resting NO bids (YES ask = 1 - NO bid). avg = average price paid per contract incl. 7% taker fee; '-' = not fillable at <= $0.99
+ticker                                side    bid   ask  spr  @best  <=+2c  <=+5c   avg@100   avg@500  avg@1000  avg@2500  avg@5000
+KXHIGHNY-26NOV28-T52                  YES    0.74  0.79 0.05     29    193    547     0.808     0.830     0.850     0.892     0.933
+KXHIGHNY-26NOV28-T52                  NO     0.21  0.26 0.05     21    251    466     0.283     0.304     0.331     0.583     0.768
+KXHIGHNY-26NOV28-B52.5                YES    0.20  0.23 0.03     96    232    458     0.243     0.271     0.303     0.427     0.585
+KXHIGHNY-26NOV28-B52.5                NO     0.77  0.80 0.03     14    141    366     0.826     0.850     0.874     0.933         -
+KXHIGHNY-26NOV28-B54.5                YES    0.03  0.04 0.01    213    782    921     0.043     0.050     0.064     0.218     0.412
+KXHIGHNY-26NOV28-B54.5                NO     0.96  0.97 0.01    117   2169   2169     0.972     0.979     0.985         -         -
+KXHIGHNY-26NOV28-B56.5                YES     nan  0.01  nan    585    948   1160     0.011     0.011     0.017     0.142     0.344
+KXHIGHNY-26NOV28-B56.5                NO     0.99  none
+KXHIGHNY-26NOV28-B58.5                YES     nan  0.01  nan   4832   5106   5298     0.011     0.011     0.011     0.011     0.011
+KXHIGHNY-26NOV28-B58.5                NO     0.99  none
+KXHIGHNY-26NOV28-T59                  YES     nan  0.01  nan   6606   7044   7300     0.011     0.011     0.011     0.011     0.011
+KXHIGHNY-26NOV28-T59                  NO     0.99  none
+KXRAIN-26NOV28-NYC                    YES     nan  0.01  nan   1502   3623   5095     0.011     0.011     0.011     0.017     0.027
+KXRAIN-26NOV28-NYC                    NO     0.99  none
+KXRAINWKND-26NOV28-NYC                YES    0.14  0.20 0.06    104    157    208     0.211     0.589     0.748     0.876     0.932
+KXRAINWKND-26NOV28-NYC                NO     0.80  0.86 0.06    103    108    111     0.868         -         -         -         -
+KXRAINDNYC-261231-0                   YES    0.28  0.48 0.20     50     50     50     0.692     0.903         -         -         -
+KXRAINDNYC-261231-0                   NO     0.52  0.72 0.20     50     50     50         -         -         -         -         -
+KXPRECIPDAYSWEEKDAYS-01DEC26-01JUN27-NYCYES     nan  0.99  nan      1      1      1         -         -         -         -         -
+KXPRECIPDAYSWEEKDAYS-01DEC26-01JUN27-NYCNO     0.01  none
+KXSNOWDAYS-01DEC26-01APR27-NYC        YES    0.37  0.37 0.00   1682   1682   1782     0.389     0.389     0.389     0.555     0.772
+KXSNOWDAYS-01DEC26-01APR27-NYC        NO     0.63  0.63 0.00   2600   2650   2750     0.644     0.644     0.644     0.644     0.795
+KXNYCSNOWM-26DEC-2                    YES    0.46  0.53 0.07    148    173    348     0.547     0.602     0.670     0.825     0.908
+KXNYCSNOWM-26DEC-2                    NO     0.47  0.54 0.07      5    110    123     0.567     0.728     0.830     0.923     0.957
+KXRAINNYCM-26DEC-3                    YES    0.72  0.90 0.18     67    117    117     0.913         -         -         -         -
+KXRAINNYCM-26DEC-3                    NO     0.10  0.28 0.18     90     90     90     0.351     0.769     0.868         -         -
+snapshot end 2026-11-28T05:54:26.571078+00:00
+
+== KXHIGHNY hourly-candle quotes, last 30 settled events (KXHIGHNY-26NOV15 .. KXHIGHNY-26OCT31), 7114 candles
+time                             n bins two-sided contested n med spread   mean   p90 median event OI
+open+2h (noon ET day before)        180      0.81          75      0.010  0.016  0.03            1356
+open+8h (6pm ET day before)         180      0.75          77      0.010  0.012  0.02            5008
+open+23h (9am ET on the day)        180      0.61          68      0.010  0.016  0.03           24229
+open+26h (noon ET on the day)       180      0.51          56      0.010  0.019  0.04           41660
+
+== KXHIGHNY trade sizes, two most recent settled events
+  KXHIGHNY-26OCT30: trades=7746 contracts=150899 median=4.0 p90=34 p99=239 max=9043 trades>=1000: 6
+  KXHIGHNY-26OCT31: trades=11369 contracts=150277 median=4.0 p90=33 p99=125 max=2266 trades>=1000: 4

@@ -1,0 +1,250 @@
+{
+ "New York (Central Park)": {
+  "rows": 48359,
+  "days_with_any_record": 2173,
+  "daily>=0.01in": {
+   "wet_days_per_season": 52.2,
+   "pct_with_rain_11am_10pm": 67,
+   "pct_with_rain_5pm_10pm": 47,
+   "pct_with_rain_11am_3pm": 32,
+   "share_of_rain_volume_11am_10pm_pct": 53,
+   "share_of_rain_volume_5pm_10pm_pct": 28,
+   "mean_wet_hours_of_11_service_hours": 2.1
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 35.1,
+   "pct_with_rain_11am_10pm": 75,
+   "pct_with_rain_5pm_10pm": 55,
+   "pct_with_rain_11am_3pm": 40,
+   "share_of_rain_volume_11am_10pm_pct": 53,
+   "share_of_rain_volume_5pm_10pm_pct": 28,
+   "mean_wet_hours_of_11_service_hours": 2.7
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 24.6,
+   "pct_with_rain_11am_10pm": 79,
+   "pct_with_rain_5pm_10pm": 60,
+   "pct_with_rain_11am_3pm": 46,
+   "share_of_rain_volume_11am_10pm_pct": 53,
+   "share_of_rain_volume_5pm_10pm_pct": 28,
+   "mean_wet_hours_of_11_service_hours": 3.2
+  }
+ },
+ "Boston (Logan)": {
+  "rows": 51190,
+  "days_with_any_record": 2246,
+  "daily>=0.01in": {
+   "wet_days_per_season": 49.6,
+   "pct_with_rain_11am_10pm": 63,
+   "pct_with_rain_5pm_10pm": 43,
+   "pct_with_rain_11am_3pm": 31,
+   "share_of_rain_volume_11am_10pm_pct": 51,
+   "share_of_rain_volume_5pm_10pm_pct": 27,
+   "mean_wet_hours_of_11_service_hours": 2.0
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 29.9,
+   "pct_with_rain_11am_10pm": 75,
+   "pct_with_rain_5pm_10pm": 55,
+   "pct_with_rain_11am_3pm": 40,
+   "share_of_rain_volume_11am_10pm_pct": 51,
+   "share_of_rain_volume_5pm_10pm_pct": 28,
+   "mean_wet_hours_of_11_service_hours": 2.9
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 19.6,
+   "pct_with_rain_11am_10pm": 81,
+   "pct_with_rain_5pm_10pm": 62,
+   "pct_with_rain_11am_3pm": 47,
+   "share_of_rain_volume_11am_10pm_pct": 52,
+   "share_of_rain_volume_5pm_10pm_pct": 28,
+   "mean_wet_hours_of_11_service_hours": 3.5
+  }
+ },
+ "Washington (Reagan)": {
+  "rows": 51492,
+  "days_with_any_record": 2241,
+  "daily>=0.01in": {
+   "wet_days_per_season": 52.9,
+   "pct_with_rain_11am_10pm": 70,
+   "pct_with_rain_5pm_10pm": 50,
+   "pct_with_rain_11am_3pm": 26,
+   "share_of_rain_volume_11am_10pm_pct": 58,
+   "share_of_rain_volume_5pm_10pm_pct": 35,
+   "mean_wet_hours_of_11_service_hours": 1.9
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 33.9,
+   "pct_with_rain_11am_10pm": 79,
+   "pct_with_rain_5pm_10pm": 59,
+   "pct_with_rain_11am_3pm": 32,
+   "share_of_rain_volume_11am_10pm_pct": 59,
+   "share_of_rain_volume_5pm_10pm_pct": 35,
+   "mean_wet_hours_of_11_service_hours": 2.5
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 24.0,
+   "pct_with_rain_11am_10pm": 82,
+   "pct_with_rain_5pm_10pm": 65,
+   "pct_with_rain_11am_3pm": 34,
+   "share_of_rain_volume_11am_10pm_pct": 59,
+   "share_of_rain_volume_5pm_10pm_pct": 36,
+   "mean_wet_hours_of_11_service_hours": 2.9
+  }
+ },
+ "Chicago (O'Hare)": {
+  "rows": 52029,
+  "days_with_any_record": 2295,
+  "daily>=0.01in": {
+   "wet_days_per_season": 52.9,
+   "pct_with_rain_11am_10pm": 61,
+   "pct_with_rain_5pm_10pm": 38,
+   "pct_with_rain_11am_3pm": 30,
+   "share_of_rain_volume_11am_10pm_pct": 42,
+   "share_of_rain_volume_5pm_10pm_pct": 23,
+   "mean_wet_hours_of_11_service_hours": 1.6
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 33.6,
+   "pct_with_rain_11am_10pm": 67,
+   "pct_with_rain_5pm_10pm": 45,
+   "pct_with_rain_11am_3pm": 34,
+   "share_of_rain_volume_11am_10pm_pct": 42,
+   "share_of_rain_volume_5pm_10pm_pct": 23,
+   "mean_wet_hours_of_11_service_hours": 2.0
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 23.1,
+   "pct_with_rain_11am_10pm": 70,
+   "pct_with_rain_5pm_10pm": 50,
+   "pct_with_rain_11am_3pm": 35,
+   "share_of_rain_volume_11am_10pm_pct": 42,
+   "share_of_rain_volume_5pm_10pm_pct": 23,
+   "mean_wet_hours_of_11_service_hours": 2.2
+  }
+ },
+ "Atlanta": {
+  "rows": 51458,
+  "days_with_any_record": 2230,
+  "daily>=0.01in": {
+   "wet_days_per_season": 51.9,
+   "pct_with_rain_11am_10pm": 77,
+   "pct_with_rain_5pm_10pm": 52,
+   "pct_with_rain_11am_3pm": 28,
+   "share_of_rain_volume_11am_10pm_pct": 66,
+   "share_of_rain_volume_5pm_10pm_pct": 39,
+   "mean_wet_hours_of_11_service_hours": 1.8
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 33.4,
+   "pct_with_rain_11am_10pm": 81,
+   "pct_with_rain_5pm_10pm": 59,
+   "pct_with_rain_11am_3pm": 33,
+   "share_of_rain_volume_11am_10pm_pct": 65,
+   "share_of_rain_volume_5pm_10pm_pct": 39,
+   "mean_wet_hours_of_11_service_hours": 2.3
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 21.8,
+   "pct_with_rain_11am_10pm": 86,
+   "pct_with_rain_5pm_10pm": 66,
+   "pct_with_rain_11am_3pm": 37,
+   "share_of_rain_volume_11am_10pm_pct": 66,
+   "share_of_rain_volume_5pm_10pm_pct": 40,
+   "mean_wet_hours_of_11_service_hours": 2.7
+  }
+ },
+ "Miami": {
+  "rows": 52146,
+  "days_with_any_record": 2357,
+  "daily>=0.01in": {
+   "wet_days_per_season": 84.8,
+   "pct_with_rain_11am_10pm": 75,
+   "pct_with_rain_5pm_10pm": 41,
+   "pct_with_rain_11am_3pm": 44,
+   "share_of_rain_volume_11am_10pm_pct": 71,
+   "share_of_rain_volume_5pm_10pm_pct": 26,
+   "mean_wet_hours_of_11_service_hours": 1.9
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 57.2,
+   "pct_with_rain_11am_10pm": 83,
+   "pct_with_rain_5pm_10pm": 49,
+   "pct_with_rain_11am_3pm": 51,
+   "share_of_rain_volume_11am_10pm_pct": 72,
+   "share_of_rain_volume_5pm_10pm_pct": 26,
+   "mean_wet_hours_of_11_service_hours": 2.4
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 41.9,
+   "pct_with_rain_11am_10pm": 88,
+   "pct_with_rain_5pm_10pm": 53,
+   "pct_with_rain_11am_3pm": 56,
+   "share_of_rain_volume_11am_10pm_pct": 73,
+   "share_of_rain_volume_5pm_10pm_pct": 26,
+   "mean_wet_hours_of_11_service_hours": 2.8
+  }
+ },
+ "Dallas-Fort Worth": {
+  "rows": 51343,
+  "days_with_any_record": 2190,
+  "daily>=0.01in": {
+   "wet_days_per_season": 30.6,
+   "pct_with_rain_11am_10pm": 62,
+   "pct_with_rain_5pm_10pm": 37,
+   "pct_with_rain_11am_3pm": 30,
+   "share_of_rain_volume_11am_10pm_pct": 45,
+   "share_of_rain_volume_5pm_10pm_pct": 20,
+   "mean_wet_hours_of_11_service_hours": 1.6
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 20.7,
+   "pct_with_rain_11am_10pm": 65,
+   "pct_with_rain_5pm_10pm": 39,
+   "pct_with_rain_11am_3pm": 35,
+   "share_of_rain_volume_11am_10pm_pct": 45,
+   "share_of_rain_volume_5pm_10pm_pct": 20,
+   "mean_wet_hours_of_11_service_hours": 2.0
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 14.5,
+   "pct_with_rain_11am_10pm": 68,
+   "pct_with_rain_5pm_10pm": 43,
+   "pct_with_rain_11am_3pm": 39,
+   "share_of_rain_volume_11am_10pm_pct": 45,
+   "share_of_rain_volume_5pm_10pm_pct": 19,
+   "mean_wet_hours_of_11_service_hours": 2.4
+  }
+ },
+ "Denver": {
+  "rows": 51452,
+  "days_with_any_record": 2220,
+  "daily>=0.01in": {
+   "wet_days_per_season": 39.4,
+   "pct_with_rain_11am_10pm": 79,
+   "pct_with_rain_5pm_10pm": 59,
+   "pct_with_rain_11am_3pm": 19,
+   "share_of_rain_volume_11am_10pm_pct": 69,
+   "share_of_rain_volume_5pm_10pm_pct": 41,
+   "mean_wet_hours_of_11_service_hours": 1.8
+  },
+  "daily>=0.10in": {
+   "wet_days_per_season": 17.9,
+   "pct_with_rain_11am_10pm": 87,
+   "pct_with_rain_5pm_10pm": 68,
+   "pct_with_rain_11am_3pm": 30,
+   "share_of_rain_volume_11am_10pm_pct": 69,
+   "share_of_rain_volume_5pm_10pm_pct": 41,
+   "mean_wet_hours_of_11_service_hours": 2.7
+  },
+  "daily>=0.25in": {
+   "wet_days_per_season": 9.6,
+   "pct_with_rain_11am_10pm": 92,
+   "pct_with_rain_5pm_10pm": 75,
+   "pct_with_rain_11am_3pm": 34,
+   "share_of_rain_volume_11am_10pm_pct": 70,
+   "share_of_rain_volume_5pm_10pm_pct": 41,
+   "mean_wet_hours_of_11_service_hours": 3.5
+  }
+ }
+}

@@ -1,0 +1,20 @@
+=== 1a. reproduce the metric, evening subway, all days (CSV: W 0.157, yes/no HE 0.051, amount HE 0.128, share yes/no 0.270, share amount 0.809)
+{'W': np.float64(0.157), 'he_yes': np.float64(0.051), 'he_amt': np.float64(0.128), 'share_yes': np.float64(0.27), 'share_amt': np.float64(0.809), 'var_w_over_var_d': np.float64(0.189)} n = 1804
+=== 1b. same series on the OpenTable window (2021-07 to 2023, three folds)
+{'W': np.float64(0.085), 'he_yes': np.float64(0.054), 'he_amt': np.float64(0.09), 'share_yes': np.float64(0.241), 'share_amt': np.float64(0.688), 'var_w_over_var_d': np.float64(0.197)} n = 818
+    OpenTable all channels, from the CSV: W 0.107, yes/no HE 0.063, amount HE 0.071, share yes/no 0.237, share amount 0.694
+=== 1c. placebo on the OpenTable-window weather design (days of the evening-subway sample in that window, three year folds):
+    outcome = TRUE yes/no effect of -4.7% on any wet day + white noise with sd 10.8% (so a rain-amount contract has NO true advantage)
+    mean over 400 draws: {'W': -0.047, 'he_yes': 0.043, 'he_amt': -0.027, 'share_yes': 0.389, 'share_amt': 0.837, 'var_w_over_var_d': 0.135}
+    5th-95th pct: share_yes [0.152 0.392 0.66 ]  share_amt [0.676 0.853 0.949]
+    share of draws where the amount contract 'tracks more of the weather-driven part' than the true yes/no payout: 1.00; share where its HE on the real series is higher: 0.01
+    outcome = pure noise (no weather effect at all)
+    mean over 400 draws: {'W': -0.104, 'he_yes': -0.002, 'he_amt': -0.082, 'share_yes': 0.028, 'share_amt': 0.709, 'var_w_over_var_d': 0.104}
+
+=== 2. Premium and baseline look-ahead, yes/no payout, leave one year out
+V0 doc definition | V1 doc target, premium = other-years wet frequency of the calendar month | V3 target = deviation from DRY same-weekday neighbours (two-sided), premium as V1 | V2 target = deviation from previous 4 weeks only, premium as V1
+subway_eve_dining V0 0.0507 (n=1804) | V1 0.0432 (n=1804) | V3 0.0475 (n=1808) | V2 0.0350 (n=1674)
+bb_peds V0 0.1318 (n=589) | V1 0.1160 (n=589) | V3 0.1323 (n=600) | V2 0.0958 (n=537)
+ferry V0 0.1878 (n=2615) | V1 0.1563 (n=2615) | V3 0.1608 (n=2618) | V2 0.1099 (n=2424)
+subway V0 0.0485 (n=1759) | V1 0.0431 (n=1759) | V3 0.0470 (n=1758) | V2 0.0350 (n=1650)
+bike_bridges V0 0.2018 (n=3649) | V1 0.1720 (n=3649) | V3 0.1239 (n=3681) | V2 0.1176 (n=3429)

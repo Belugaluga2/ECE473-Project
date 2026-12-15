@@ -53,6 +53,9 @@ November 13. Later research supporting the final report is still under review:
 | [Final-report source guide](docs/FINAL_REPORT_GUIDE.md) | Claim-to-evidence map and fixed research snapshots |
 | [PR 13](https://github.com/Belugaluga2/ECE473-Project/pull/13) | Integrated later research, including `maya-paper-evidence`, capital costs, and urban activity |
 | [PR 14](https://github.com/Belugaluga2/ECE473-Project/pull/14) | Cover and local-settlement follow-up, based on PR 13's branch |
+| [Paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) | Docs 30-34: actual PRF curves, matched-budget and PRF-kept comparisons, direct risk optimization, loss and liquidity audits, Chipata pilot, offline commands |
+| [Doc 38](docs/analysis/38_capital_cost_reconciliation.md), [doc 39](docs/analysis/39_fact_check_docs_35_37.md), [doc 40](docs/analysis/40_point_settled_rain_contracts.md) | November 29 completion pass: capital-cost figures reconciled, independent check of docs 35-37, and the farm-settlement test |
+| [Older report draft](docs/final/README.md) | Working draft with a source for every number in it; not the final submission |
 | [Milestone overview](docs/00_OVERVIEW.md) | Earlier study index and project progression |
 | [Milestone II summary](docs/MILESTONE_2.md) / [submitted update](docs/milestone2/milestone2_update.pdf) | November milestone results |
 | [Demo guide](docs/DEMO.md) | Presentation and app walkthrough |

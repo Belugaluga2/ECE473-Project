@@ -1,0 +1,25 @@
+item,value,note
+KXHIGHNY events pulled,1936.0,2021-08-06 to 2026-11-27
+KXHIGHNY events with the standard ladder (2 tails + 4 two-degree brackets) and one winner,1408.0,used in the hedge test
+"ladder width, low-tail cap to high-tail floor (F), median",8.0,the four brackets span 8F
+share of days settling in low tail,0.08451704545454546,
+share of days settling in bracket 1,0.15411931818181818,
+share of days settling in bracket 2,0.2606534090909091,
+share of days settling in bracket 3,0.2606534090909091,
+share of days settling in bracket 4,0.15838068181818182,
+share of days settling in high tail,0.08167613636363637,
+"KXHIGHNY settlement value equals ACIS Central Park tmax, share of days",0.9954303122619954,n=1313
+"KXHIGHNY settlement minus ACIS tmax, mean absolute (F)",0.007616146230007616,
+"corr(ladder centre, same-day ACIS tmax)",0.9841969302818988,the ladder is re-centred on the forecast every day
+sd of ACIS tmax minus ladder centre (F),3.1307175863773273,what the ladder can pay on
+sd of ACIS tmax anomaly from normal on the same days (F),8.194449141500677,what a business is exposed to
+share of the anomaly variance already in the ladder centre when the market opens,0.8540351593832851,1 - Var(tmax - centre) / Var(anomaly): the part no day-ahead contract can pay on at a fair price
+share of days the high lands outside the four brackets (a tail pays),0.16619318181818182,
+"NYC daily rain markets pulled (KXRAINNYC, legacy RAINNYC, KXRAIN-NYC)",999.0,2021-09-08 to 2026-11-27
+share settled Yes,0.3983983983983984,payout frequency = fair premium per $1 before any loading
+"rain market result matches the ACIS record under the rule in force, share",0.9578189300411523,trace counted as rain before 2026-07-15; n=972
+days where the result was Yes on a trace-only day,81.0,old rule
+KXHIGHNY NYC open markets with a two-sided quote at pull time,8.0,"snapshot, not a history"
+KXHIGHNY NYC median quoted spread ($ per $1 contract),0.010000000000000005,snapshot
+KXRAIN NYC open markets with a two-sided quote at pull time,2.0,"snapshot, not a history"
+KXRAIN NYC median quoted spread ($ per $1 contract),0.019999999999999993,snapshot
