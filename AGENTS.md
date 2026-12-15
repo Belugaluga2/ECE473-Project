@@ -1,13 +1,17 @@
-# ECE473 AgriHedge contribution guide
+# RainCheck contributor and reproduction guide
 
-Read this first, then [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) (index of every doc, headline numbers, next steps).
+For the final report, start with [docs/FINAL_REPORT_GUIDE.md](docs/FINAL_REPORT_GUIDE.md): it maps claims to fixed research snapshots and distinguishes the older paper draft from the submission being finalized in Overleaf. Read [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) for the milestone evidence index.
+
+## Final-report status (2026-12-14)
+
+Later drought-design, capital-cost, urban, Zambia, and local-settlement research is linked in the final-report guide. Most is in `research/kalshi-cover` at `efe6652`; PR 13 integrates the preceding research and PR 14 adds the Cover follow-up. They have not yet been merged into `main`. Do not treat the November status below as the final research scope, or the December 2 paper draft as the final manuscript.
 
 **Completion pass (2026-11-29).** Branch `claude/kalshi-research-completion-iuglq8` merges
 `maya-paper-evidence` (docs 25, 26, 30-34) and `research/capital-cost-and-outdoor-cover`
 (docs 35-37) into one tree and adds:
-- **Final report draft** in `docs/final/` (`final_paper.tex` / `.pdf`; `README.md` maps every
-  number to its source and lists four decisions for the team). Farming is the core; New York
-  restaurants are a short contrast case.
+- **Older working draft of the final report** in `docs/final/` (`final_paper.tex` / `.pdf`;
+  `README.md` maps every number in that draft to its source). The submission manuscript is in
+  Overleaf. Farming is the core; New York restaurants are a short contrast case.
 - **Doc 38:** the two capital-cost figures reconciled. Doc 35's 0.6% is the lock-up alone on the
   Companion hedges; doc 26's 12% is a stand-alone maker's season capital, 60% of it loss
   reserve. Quote them as different quantities.
@@ -51,7 +55,7 @@ add-on has a modest point-estimate gain; saved-depth and price stresses weaken i
 and primary selected add-on CVaR intervals include zero. No observed farm-income validation or
 seasonal market availability is established. Read doc 34 before citing the figures.
 
-## What the project is now (2026-11-13)
+## Merged implementation and milestone findings (2026-11-13)
 
 ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall insurance (PRF) with Kalshi monthly-rain contracts". That failed: Kalshi costs about 1.8x subsidized PRF, airport gauges sit 30-55 miles from the farm, and order books are thin (docs 08-09, 16).
 
@@ -72,7 +76,7 @@ ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall i
 | 2026-11-12 | Milestone II write-up and update | `docs/milestone2/milestone2.tex` / `.pdf`, `milestone2_update.tex` / `.pdf` |
 | 2026-11-16 11:59pm | Slides due | Deck linked from [docs/DEMO.md](docs/DEMO.md) |
 | From 2026-11-17 | Presentations | 10-minute talk plus 5-minute Q&A |
-| 2026-12-15 | Final paper | complete draft in `docs/final/` (2026-11-29); decisions for the team in `docs/final/README.md` |
+| 2026-12-15 | Final paper | Being finalized in Overleaf; evidence and versions in `docs/FINAL_REPORT_GUIDE.md`; older working draft in `docs/final/` |
 
 ## Where things are
 
@@ -128,11 +132,11 @@ In the Claude desktop app, `.claude/launch.json` defines the `agrihedge` preview
 - `kalshi_rain_orderbook_summary.csv` is the 2026-11-02 book that docs 22-24 are computed on. `pull_kalshi.py --orderbooks-only` overwrites it; restore it from git after taking a new dated snapshot unless you mean to recompute those docs.
 - State how a fact was checked. "Read" means the page was opened. A search-result summary is not a confirmation (doc 39).
 
-## Good first tasks for a new agent
+## Development follow-ups
 
-1. Ask Kalshi for a quote on a month of rain at a study farm (doc 40, "What to do next"). It needs a funded account and is the one-step test of whether the point-settled class can carry drought cover. Then rerun the Companion on MRMS.
+1. Ask Kalshi for a quote on a month of rain at a study farm (doc 40, "What to do next"). It needs a funded account and is the one-step test of whether the point-settled class can carry drought cover. Cover windows were generally limited to 24 hours when checked 2026-12-14 (`docs/FINAL_REPORT_GUIDE.md`), so a month may not be requestable yet. Then rerun the Companion on MRMS.
 1b. Pick up a roadmap item from DEMO.md. Most direct: the liquidity plan (simulate a market maker / pooled orders across ranches) and the two-month contract mock market.
 2. Take a fourth order-book snapshot a day or more after 2026-11-29 05:00 UTC (doc 12 explains why), and run `scripts/track_kalshi_weather.py` weekly.
 2b. Open the source pages behind docs 35-36 from a machine with web access (doc 39 lists them) and move those docs from DRAFT.
-3. Review and finish the final report in `docs/final/`: settle the four decisions in its README, and have someone who did not write it check Section 7 against doc 40.
+3. For submission maintenance, keep the final-report source guide aligned with the submitted manuscript; the older working draft and milestone write-ups are historical versions.
 4. Run the advisor (doc 24) against the live API with a key, read a dozen transcripts for real farmer phrasings, and tune `advisor.SYSTEM_PROMPT` and the crop table (`advisor.CROPS`, rough values, unverified). Then add a second month and the wet side to what it can design.

@@ -1,12 +1,14 @@
 # AgriHedge demo guide (Milestone II showcase)
 
+**Final report (December 2026):** use the [final-report source guide](FINAL_REPORT_GUIDE.md) for current findings and research versions. This walkthrough records the November presentation and app demo.
+
 **Paper follow-up (2026-11-22, experimental branch):** use the
 [paper evidence guide](PAPER_EVIDENCE_GUIDE.md) for actual-PRF curves, fixed-budget
 results, PRF-kept add-ons, direct risk optimization (doc 34), loss/capacity audits, source distinctions, and the optional
 public-data pilot. The app's product behavior is unchanged; injected advisor tests can
 now run without the optional SDK installed. The guide links outreach drafts and calculation sources.
 
-**Final report (2026-11-29):** a complete draft is in [final/](final/README.md). Its newest results are the reconciled capital cost (doc 38) and the farm-settlement test on Kalshi's new point-settled contract class (doc 40); the key numbers table below has both.
+**Completion pass (2026-11-29):** an older working draft of the report is in [final/](final/README.md). The newest results from that pass are the reconciled capital cost (doc 38) and the farm-settlement test on Kalshi's new point-settled contract class (doc 40); the key numbers table below has both.
 
 **One-line pitch:** keep USDA rainfall insurance (PRF), use Kalshi where a sample farmer left months unselected, then design a drought-weighted payout where the station signal and available book support it.
 

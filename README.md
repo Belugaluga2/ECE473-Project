@@ -1,101 +1,104 @@
-# ECE473 Project: Agricultural Risk Management & Weather Derivative Replicating Platform
+# RainCheck: Can Kalshi Rain Contracts Compete with USDA's PRF Insurance?
 
 [![tests](https://github.com/Belugaluga2/ECE473-Project/actions/workflows/tests.yml/badge.svg)](https://github.com/Belugaluga2/ECE473-Project/actions/workflows/tests.yml)
 
-Team: Maya, Evan, Jack.
+ECE473 research project by Maya, Evan, and Jack.
 
-**Completion pass (2026-11-29):** the [final report draft](docs/final/final_paper.pdf) is in
-`docs/final/`, with a [source for every number](docs/final/README.md). The same pass merged the
-research branches into one tree, reconciled the two capital-cost figures
-([doc 38](docs/analysis/38_capital_cost_reconciliation.md)), checked docs 35-37
-([doc 39](docs/analysis/39_fact_check_docs_35_37.md)), and tested Kalshi's new point-settled
-rain contracts against the farm's PRF grid
-([doc 40](docs/analysis/40_point_settled_rain_contracts.md)): settling at the farm lifts hedge
-effectiveness from 0.47 to 0.71 on 2020-2026 rainfall with nothing fitted, and from 0.58 to 0.73
-with a fitted hedge ratio per site. That is six years at eight sites and a comparison of
-settlement sources, not a traded contract.
+We study whether portfolios of rainfall event contracts can reproduce USDA's
+Pasture, Rangeland, Forage (PRF) insurance or offer different drought-focused
+payments. RainCheck is our prototype for constructing and comparing those portfolios.
 
-**Paper-evidence branch (2026-11-22):** start with
-[the paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) for the branch map, offline
-commands, actual PRF curves, matched-budget and PRF-kept comparisons, direct risk
-optimization, loss/liquidity audits, and the Chipata feasibility pilot. The latest
-[direct-optimization study](docs/analysis/34_direct_tail_optimization.md) selects methods
-using earlier years and reports all curve/price/loss sensitivities. These preserve the app and prior results;
-no new team direction is implied. The guide links outreach drafts and calculation sources.
+## Start here: final-report evidence
 
-We set out to build a platform that lets a farmer approximate USDA rainfall-index insurance
-(Pasture, Rangeland, Forage, or PRF) with a portfolio of Kalshi weather event contracts, and
-to measure where the remaining coverage error comes from.
+The **[final-report source guide](docs/FINAL_REPORT_GUIDE.md)** maps the report's
+main findings to analysis notes, runnable scripts, and saved results. Its links
+use fixed research commits so readers can find the evidence while branches are reviewed.
 
-**Status (2026-11-13):** Milestone I tested replacing USDA PRF with Kalshi rain contracts. That failed
-on cost, geographic fit and order-book depth. Milestone II therefore built the **PRF Companion**: keep
-PRF and use Kalshi for months a farmer did not select. It is recommended for 9 of 11 sample farms and
-tracks a rain-index payout with hedge effectiveness 0.61 on held-out years (doc 21). That fit is not a
-measured reduction in farm-income loss. The [Milestone II summary](docs/MILESTONE_2.md) and
-[November 12 update](docs/milestone2/milestone2_update.pdf) record the progression.
+The final manuscript is being finalized in Overleaf for the December 15, 2026
+submission. The older `docs/final/final_paper.tex` and PDF on the research branch
+are a December 2 working draft, not the final submission. See the guide before
+using their wording or figures.
 
-**Next question (2026-11-08):** the project now also designs **drought-weighted payoffs** on the same contracts
-([docs/analysis/23_exotic_payouts.md](docs/analysis/23_exotic_payouts.md)): convex, step-up, two-tailed and
-loss-matched shapes. A fully filled long-only portfolio of NO and YES contracts matches the chosen
-station-settled payout on the listed strike bins; it does not remove the farmer's station-to-farm basis risk.
-`platform.exotic_quote` writes the term sheet and the ticket.
+**Findings as of December 14, 2026:**
 
-**Correction and design result (2026-11-09):** [doc 24](docs/analysis/24_contract_design.md) re-tests the
-shapes at equal premium. The apparent convex depth advantage in doc 23 disappears (0 of 36 windows beat
-linear). Under the stated modeled farmer and price assumptions, exponential and quadratic shapes capture
-93% and 90% of the utility-optimal contract's value; linear captures 67%. These are modeled utility results,
-and the full Dallas example cannot be filled on the saved book. The app has a "Design a contract" tab and
-an advisor. Its rule-based path runs in the demo; the Claude path has scripted tests but no live API test yet.
+- **Replacing PRF:** the tested Kalshi portfolios cost about $109 per $100 of
+  expected payout, versus $61 paid by the PRF producer after subsidy. The
+  lowest-error optimizer achieves median out-of-sample hedge effectiveness
+  (HE) of 0.37 across 11 constructed farm profiles. These are modeled costs
+  and rain-index payment comparisons.
+- **Supplementing PRF:** the PRF Companion adds payments in months outside the
+  example policies' selected coverage. Its holdout median HE is 0.61, versus
+  0.23 for copying their selected PRF periods. A separate saved-order-book
+  capacity test reduces median HE from 0.67 to 0.18.
+- **Concentrating on severe drought:** at the same modeled producer budget,
+  a hypothetical farm-grid digital design pays more than PRF in nine of 12
+  severe farm-years and comes within 2% in a tenth. The tested replication
+  using listed airport contracts exceeds PRF in none of those cases. This
+  is an exploratory payment-design result, not demonstrated farm-income protection.
+- **Measuring nearer the farm:** using the same monthly PRF-style rule on a
+  common recent sample, HE rises from 0.47 with airport rain to 0.71 with
+  near-farm MRMS rain. The monthly design is a proposed extension: Cover's
+  available windows were generally limited to 24 hours when checked December 14.
 
-**Try the app:**
+Sources, assumptions, and the capital-cost, New York restaurant, and Zambia
+extensions are collected in the [source guide](docs/FINAL_REPORT_GUIDE.md).
 
-```bash
-.venv/bin/python scripts/run_app.py   # then open http://localhost:8473/?demo
-```
+## Which version contains what?
 
-**TA reading path:** [AGENTS.md](AGENTS.md) for status and deadlines; [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md)
-for the evidence index; [docs/MILESTONE_2.md](docs/MILESTONE_2.md) and the
-[November 12 update](docs/milestone2/milestone2_update.pdf) for the submitted milestone; then
-[docs/DEMO.md](docs/DEMO.md) for the presentation and app. Separate topic research is preserved in
-[archive/](archive/README.md).
+`main` contains the merged Milestone II work, contract designer, and app through
+November 13. Later research supporting the final report is still under review:
 
-## Layout
-
-| Path | Contents |
+| Reading path | Contents |
 |---|---|
-| `AGENTS.md` | Contribution and reproduction guidance |
-| `docs/00_OVERVIEW.md` | Milestone overview, status, headline findings |
-| `docs/DEMO.md`, `docs/MILESTONE_2.md` | Demo script + roadmap; Milestone II summary |
-| `docs/milestone2/` | Milestone II write-up, November 12 update, and PDFs |
-| `docs/final/` | Final report draft (TeX and PDF), its figures, and a source for every number |
-| `docs/presentation/` | Ten-minute presentation and handoff |
-| `docs/research/` | Sourced research documents, one topic each |
-| `docs/analysis/` | Results produced by our own code |
-| `docs/figures/` | Generated figures |
-| `src/agri_hedge/` | Python package (data clients, PRF calculator, analysis) |
-| `scripts/` | Runnable entry points that pull data and regenerate results |
-| `data/processed/` | Committed derived datasets for offline reproduction |
-| `data/scenarios/` | Representative farm definitions |
-| `data/raw/` | Raw downloads (gitignored, recreated by scripts) |
-| `tests/` | pytest checks |
-| `archive/` | Research for alternate topics, kept outside the AgriHedge reading path |
+| [Final-report source guide](docs/FINAL_REPORT_GUIDE.md) | Claim-to-evidence map and fixed research snapshots |
+| [PR 13](https://github.com/Belugaluga2/ECE473-Project/pull/13) | Integrated later research, including `maya-paper-evidence`, capital costs, and urban activity |
+| [PR 14](https://github.com/Belugaluga2/ECE473-Project/pull/14) | Cover and local-settlement follow-up, based on PR 13's branch |
+| [Paper evidence guide](docs/PAPER_EVIDENCE_GUIDE.md) | Docs 30-34: actual PRF curves, matched-budget and PRF-kept comparisons, direct risk optimization, loss and liquidity audits, Chipata pilot, offline commands |
+| [Doc 38](docs/analysis/38_capital_cost_reconciliation.md), [doc 39](docs/analysis/39_fact_check_docs_35_37.md), [doc 40](docs/analysis/40_point_settled_rain_contracts.md) | November 29 completion pass: capital-cost figures reconciled, independent check of docs 35-37, and the farm-settlement test |
+| [Older report draft](docs/final/README.md) | Working draft with a source for every number in it; not the final submission |
+| [Milestone overview](docs/00_OVERVIEW.md) | Earlier study index and project progression |
+| [Milestone II summary](docs/MILESTONE_2.md) / [submitted update](docs/milestone2/milestone2_update.pdf) | November milestone results |
+| [Demo guide](docs/DEMO.md) | Presentation and app walkthrough |
+| [Contributor guide](AGENTS.md) | Development conventions and reproduction guidance |
+| [Archive](archive/README.md) | Alternative-topic research and historical context |
 
-## Setup
+## Run the app and tests
 
-Requires Python 3.11+. Use a project virtual environment so the shared one stays untouched:
+Requires Python 3.11+. From the repository root:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
 .venv/bin/python -m pytest
+.venv/bin/python scripts/run_app.py
 ```
 
-Raw downloads default to `data/raw/`. Set `AGRI_HEDGE_RAW_DIR` to keep them outside OneDrive.
+On Windows PowerShell:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts/run_app.py
+```
+
+Open `http://localhost:8473/?demo` for the Companion, `?demo=exotic` for the
+designer, or `?demo=advisor` for the advisor. Without an API key, the advisor
+uses the rule-based path. Prices use committed estimates when live books are
+unavailable; proposed orders are not completed purchases.
+
+Raw downloads default to `data/raw/` (gitignored). Set `AGRI_HEDGE_RAW_DIR` to
+keep them outside OneDrive. Saved inputs and outputs are in `data/processed/`;
+example farms are in `data/scenarios/`; the package is in `src/agri_hedge/`.
+Later-study scripts and data require the research snapshot linked in the guide.
 
 ## Workflow
 
 - `main` is the shared branch. Don't commit to it directly.
-- Do each piece of work on its own branch (e.g. `maya/hedge-optimizer`), then open a pull request into `main`.
-- GitHub Actions runs the test suite on every pull request; merge only when it passes and a teammate has looked at it.
-- Every number in a doc needs a source in that doc's numbers table, or a note that it is unverified.
-- Update `docs/00_OVERVIEW.md` when you add a doc or change a headline finding.
+- Work on a branch and open a pull request into `main`.
+- GitHub Actions runs the test suite on every pull request; merge only when it
+  passes and a teammate has looked at it.
+- Every reported number needs a source or an explicit unverified label.
+- Update `docs/00_OVERVIEW.md` when adding a study or changing a headline finding.
+- Preserve research inputs, saved order books, and historical results; label
+  superseded drafts rather than treating them as the current report.

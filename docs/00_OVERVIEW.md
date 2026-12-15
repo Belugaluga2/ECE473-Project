@@ -1,7 +1,9 @@
 # Project Overview: Milestone 1 (Research Foundation), Milestone 2 (Contract Design & Platform), and the PRF Companion
 
-**Completion pass (2026-11-29).** Read this first if you are picking the project up now.
-- **Final report draft:** [final/final_paper.pdf](final/final_paper.pdf) ([TeX](final/final_paper.tex)), with a source for every number in [final/README.md](final/README.md). Due 2026-12-15.
+**Final-report reading path (2026-12-14):** [FINAL_REPORT_GUIDE.md](FINAL_REPORT_GUIDE.md) links the cost, Companion, matched-budget severe-drought, finer-strike, local-settlement, capital, urban, and Zambia results to their analysis notes, scripts, and saved data. It records which research is still in PRs 13–14 and which manuscript is an older draft. The November timeline and study tables below describe the merged milestone work; they are preserved for context.
+
+**Completion pass (2026-11-29).** Research added after the November milestone.
+- **Older working draft of the final report** (the submission is in Overleaf): [final/final_paper.pdf](final/final_paper.pdf) ([TeX](final/final_paper.tex)), with a source for every number in it in [final/README.md](final/README.md).
 - **One tree.** This branch merges the expansion and intermediary research (docs 25-26), the paper-evidence studies (docs 30-34) and the follow-up research (docs 35-37), which had been on three separate branches.
 - **New results:** the two capital-cost figures are reconciled ([doc 38](analysis/38_capital_cost_reconciliation.md)); docs 35-37 were independently checked ([doc 39](analysis/39_fact_check_docs_35_37.md)); Kalshi's new point-settled rain contracts are documented and tested against the farm's PRF grid ([doc 40](analysis/40_point_settled_rain_contracts.md)); a third order-book snapshot was added to [doc 12](analysis/12_post_rewards_liquidity.md).
 - **Direction:** farming stays the core. New York restaurants and shops are a short contrast case in the paper, not a second product.
