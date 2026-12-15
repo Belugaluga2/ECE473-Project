@@ -1,8 +1,12 @@
-# Agent handoff: ECE473 AgriHedge
+# RainCheck contributor and reproduction guide
 
-Read this first, then [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) (index of every doc, headline numbers, next steps).
+For the final report, start with [docs/FINAL_REPORT_GUIDE.md](docs/FINAL_REPORT_GUIDE.md): it maps claims to fixed research snapshots and distinguishes the older paper draft from the submission being finalized in Overleaf. Read [docs/00_OVERVIEW.md](docs/00_OVERVIEW.md) for the milestone evidence index.
 
-## What the project is now (2026-11-13)
+## Final-report status (2026-12-14)
+
+Later drought-design, capital-cost, urban, Zambia, and local-settlement research is linked in the final-report guide. Most is in `research/kalshi-cover` at `efe6652`; PR 13 integrates the preceding research and PR 14 adds the Cover follow-up. They have not yet been merged into `main`. Do not treat the November status below as the final research scope, or the December 2 paper draft as the final manuscript.
+
+## Merged implementation and milestone findings (2026-11-13)
 
 ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall insurance (PRF) with Kalshi monthly-rain contracts". That failed: Kalshi costs about 1.8x subsidized PRF, airport gauges sit 30-55 miles from the farm, and order books are thin (docs 08-09, 16).
 
@@ -19,7 +23,7 @@ ECE473 team project (Maya, Evan, Jack). It started as "replicate USDA rainfall i
 | 2026-11-12 | Milestone II write-up and update | `docs/milestone2/milestone2.tex` / `.pdf`, `milestone2_update.tex` / `.pdf` |
 | 2026-11-16 11:59pm | Slides due | Deck linked from [docs/DEMO.md](docs/DEMO.md) |
 | From 2026-11-17 | Presentations | 10-minute talk plus 5-minute Q&A |
-| 2026-12-15 | Final paper | not started; roadmap in DEMO.md |
+| 2026-12-15 | Final paper | Being finalized in Overleaf; evidence and versions in `docs/FINAL_REPORT_GUIDE.md` |
 
 ## Where things are
 
@@ -61,9 +65,9 @@ In the Claude desktop app, `.claude/launch.json` defines the `agrihedge` preview
 - Use the project `.venv` explicitly; don't touch shared environments.
 - Live Kalshi prices need internet; everything else falls back to the committed snapshots and is marked "estimated".
 
-## Good first tasks for a new agent
+## Development follow-ups
 
 1. Pick up a roadmap item from DEMO.md. Most direct: the liquidity plan (simulate a market maker / pooled orders across ranches) and the two-month contract mock market.
 2. Take a second post-rewards order-book snapshot and refresh doc 12 / doc 22 depth numbers.
-3. Start the final-paper outline from the Milestone II tex, framed as problem, Milestone I "no", diagnosis, companion, liquidity limit.
+3. For submission maintenance, keep the final-report source guide aligned with the submitted manuscript; the older working draft and milestone write-ups are historical versions.
 4. Run the advisor (doc 24) against the live API with a key, read a dozen transcripts for real farmer phrasings, and tune `advisor.SYSTEM_PROMPT` and the crop table (`advisor.CROPS`, rough values, unverified). Then add a second month and the wet side to what it can design.
