@@ -1,5 +1,7 @@
 # Project Overview: Milestone 1 (Research Foundation), Milestone 2 (Contract Design & Platform), and the PRF Companion
 
+**Final-report reading path (2026-12-14):** [FINAL_REPORT_GUIDE.md](FINAL_REPORT_GUIDE.md) links the cost, Companion, matched-budget severe-drought, finer-strike, local-settlement, capital, urban, and Zambia results to their analysis notes, scripts, and saved data. It records which research is still in PRs 13–14 and which manuscript is an older draft. The November timeline and study tables below describe the merged milestone work; they are preserved for context.
+
 **Project:** Agricultural Risk Management & Weather Derivative Replicating Platform (ECE473, Maya / Evan / Jack)
 > **Current direction (2026-11-13): the PRF Companion and drought-weighted contract design.** Milestone I ruled out replacing subsidized PRF with Kalshi's current rain contracts. Milestone II tested using Kalshi in months the sample farmers did not select under PRF: the companion's holdout rain-payout HE is 0.61 (doc 21), while saved order-book depth limits usable size (doc 22). The next study designed other payout shapes (doc 23), then corrected its apparent convex liquidity advantage with an equal-premium comparison and a modeled farmer-utility test (doc 24). This is a sequence of tests, not evidence yet that farm income improves. Read the [November 12 update](milestone2/milestone2_update.pdf), [demo guide](DEMO.md), and [agent handoff](../AGENTS.md) for the current presentation path.
 
